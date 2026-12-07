@@ -1,0 +1,81 @@
+{
+  "status": "passed",
+  "created_utc": "2026-11-29T16:04:36.900907+00:00",
+  "reference_census_sha256": "930547c7156974c7b6af6c52025c61bd93de01014f10c766d166a16bd4753ffc",
+  "scope": "Bounded terminal differential checks with observed fallback entries; no census replay.",
+  "source_sha256": {
+    "engine_src/terminal_fast.py": "6eed1861a695018296a646edcdfb7ab03f1a773d688c9ab1b6518fd29d6d8a1b",
+    "engine/denominators.py": "113efe938b13424a391cd4a43c2574912cd7786945e12547def693560a549571"
+  },
+  "script_sha256": "2abc15a72122790ed8e17589b81c82020079b3a109c91300ccb704cadf56fd81",
+  "terminal_comparisons": 19200,
+  "summed_solution_set_sizes": 189,
+  "terminal_fallback_entries": 3000,
+  "cap_zero_comparisons": 320,
+  "cap_zero_fallback_entries": 200,
+  "cap_zero_early_exits": 120,
+  "cap_zero_early_exit_reason": "Energy has forbidden residue 0, 4 or 7 modulo 8.",
+  "lcms": [
+    6,
+    12,
+    18,
+    30,
+    42,
+    60,
+    90,
+    120,
+    210,
+    315,
+    420,
+    840,
+    1260,
+    2520,
+    44100
+  ],
+  "energy_range": [
+    1,
+    160
+  ],
+  "intervals": [
+    [
+      1,
+      65
+    ],
+    [
+      1,
+      130
+    ],
+    [
+      7,
+      250
+    ],
+    [
+      65,
+      130
+    ]
+  ],
+  "fixed_support": [
+    false,
+    true
+  ],
+  "primes": [
+    2,
+    3,
+    5,
+    7
+  ],
+  "fallback_lcms": [
+    30,
+    210,
+    420,
+    44100
+  ],
+  "fallback_energy_range": [
+    1,
+    80
+  ],
+  "fallback_interval": [
+    1,
+    250
+  ]
+}

@@ -1,0 +1,677 @@
+{
+  "title": "A rank bound for simple integral modular data",
+  "authors": [
+    "Sebastian Burciu",
+    "Jingcheng Dong",
+    "Sébastien Palcoux"
+  ],
+  "rank_bound": 45,
+  "hypothetical_rank_max": 44,
+  "archive": {
+    "total": 18199,
+    "square": 7314,
+    "nonsquare": 10885,
+    "certificate_chunks": 285
+  },
+  "arithmetic_inputs": [
+    {
+      "id": "P44",
+      "label": "Rank-44 preprocessing",
+      "description": "The specified starting tables, root checks and exceptional divisor checks, used by the conventional source argument and the retained stronger formal interface."
+    },
+    {
+      "id": "Plo",
+      "label": "Lower-rank agreement",
+      "description": "The specified lower-rank preprocessing restrictions and source-table comparisons, still used by the conventional source argument."
+    },
+    {
+      "id": "C",
+      "label": "Retained stronger coverage (C)",
+      "description": "Retained stronger route: every accepted arithmetic leaf is archived. The revised direct proof uses H, coverage of hypothetical data, and does not assert C."
+    }
+  ],
+  "nodes": [
+    {
+      "id": "D",
+      "label": "Hypothetical datum",
+      "manuscript_labels": [
+        "alg:rank",
+        "alg:mod-data",
+        "cor:category-rank"
+      ],
+      "lean_symbols": [
+        "Rank45Theory.FusionTable",
+        "Rank45Theory.Drinfeld",
+        "Rank45Theory.ModularData",
+        "Rank45Theory.ModularData.RotationAdmissible"
+      ]
+    },
+    {
+      "id": "R",
+      "label": "Reciprocal-square coordinates",
+      "manuscript_labels": [
+        "lem:coordinates"
+      ],
+      "lean_symbols": [
+        "Rank45Theory.Drinfeld.exists_degree_search"
+      ]
+    },
+    {
+      "id": "S",
+      "label": "Structural restrictions",
+      "manuscript_labels": [
+        "sec:characters",
+        "sec:small-codegrees",
+        "sec:square-structure",
+        "lem:primitive-support",
+        "lem:row-fields",
+        "lem:conductor-one",
+        "block:min-fiber",
+        "block:admissible",
+        "block:witness",
+        "block:defectone",
+        "result:effective-four",
+        "block:packets",
+        "result:component-column",
+        "result:weyl",
+        "block:local-tensors",
+        "result:mixed",
+        "result:fiber-squares",
+        "result:mixed-twist-restrictions"
+      ],
+      "lean_symbols": [
+        "Rank45Theory.ModularData.primary_block_preservation",
+        "Rank45Theory.primitive_support_of_integral_trace"
+      ]
+    },
+    {
+      "id": "N",
+      "label": "The genuine datum reaches an emitted row",
+      "manuscript_labels": [
+        "prop:finite-recurrence",
+        "sec:coverage-contract"
+      ],
+      "lean_symbols": [
+        "Rank45.Search.mem_enumerate_initial_iff",
+        "Rank45Theory.ModularData.nonsquare_fixed_support_policy",
+        "Rank45Theory.ModularData.native_square_source_seed_path"
+      ],
+      "formal_correspondence": "These mathematical source models supply actual-data necessity, with finite preprocessing inputs on the square branch. Concrete program traversal and execution remain the subject of the conventional source review."
+    },
+    {
+      "id": "C",
+      "label": "Collection gives coverage of hypothetical data (H)",
+      "manuscript_labels": [
+        "prop:census-coverage",
+        "eq:arithmetic-coverage"
+      ],
+      "lean_symbols": [
+        "Rank45Theory.SpecializedCoverage"
+      ]
+    },
+    {
+      "id": "E",
+      "label": "Five direct archive obstructions",
+      "manuscript_labels": [
+        "thm:archive-exclusion"
+      ],
+      "lean_symbols": [
+        "Rank45Theory.no_represented_elementary_archived_row",
+        "Rank45Theory.conclusion_of_elementary_coverage"
+      ],
+      "lean_modules": [
+        "Rank45Theory.ElementaryArchive",
+        "Rank45Theory.ElementaryBlockTerminals",
+        "Rank45.ElementaryCaseChecks"
+      ]
+    },
+    {
+      "id": "Q",
+      "label": "Rank contradiction",
+      "manuscript_labels": [
+        "alg:rank",
+        "sec:assembly"
+      ],
+      "lean_symbols": [
+        "Rank45Theory.conclusion_of_elementary_coverage"
+      ],
+      "lean_modules": [
+        "Rank45Theory.ElementaryArchive"
+      ]
+    }
+  ],
+  "obstructions": [
+    {
+      "id": "E1",
+      "key": "mass",
+      "label": "Primary mass",
+      "count": 9992,
+      "short": "A prime packet requires more squared-degree mass than is available.",
+      "manuscript_labels": [
+        "eq:archive-primary"
+      ]
+    },
+    {
+      "id": "E2",
+      "key": "principal",
+      "label": "Principal-support gcd",
+      "count": 5922,
+      "short": "The allowed principal-block degrees have gcd greater than one, contradicting the primitive-support relation.",
+      "manuscript_labels": [
+        "eq:archive-principal-possible",
+        "eq:archive-principal-gcd",
+        "lem:primitive-support"
+      ]
+    },
+    {
+      "id": "E3",
+      "key": "primeSquare",
+      "label": "Effective prime-square gcd",
+      "count": 2013,
+      "short": "The allowed prime-free degrees have gcd greater than one, contradicting the effective trace relation.",
+      "manuscript_labels": [
+        "lem:archive-small-blocks",
+        "eq:archive-height-cut",
+        "lem:primitive-support",
+        "prop:effective-prime-square-support"
+      ]
+    },
+    {
+      "id": "E4",
+      "key": "isolatedTriple",
+      "label": "Isolated ternary triples",
+      "count": 28,
+      "short": "An isolated degree class must split into triples, but its multiplicity is not divisible by three.",
+      "manuscript_labels": [
+        "lem:archive-small-blocks"
+      ]
+    },
+    {
+      "id": "E5",
+      "key": "trace",
+      "label": "Four-column trace",
+      "count": 244,
+      "short": "Two trace shapes give impossible congruences modulo 81 or 9.",
+      "manuscript_labels": [
+        "sec:archive-exclusion"
+      ],
+      "shape_counts": [
+        226,
+        18
+      ]
+    }
+  ],
+  "formal_scope": {
+    "retained_stronger_arithmetic_inputs": [
+      "P44",
+      "Plo",
+      "C"
+    ],
+    "planner_receipt_needed": false,
+    "planner_receipt_scope": "The direct Lean implication has only H as a premise, with no separate planner-receipt parameter. Successful square planning and complete worker execution are still used conventionally to establish H.",
+    "preprocessing_inputs_used_conventionally": [
+      "P44",
+      "Plo"
+    ],
+    "successful_square_planning_used_conventionally": true,
+    "fresh_square_partition_regeneration_this_revision": false,
+    "fresh_nonsquare_partition_regeneration_this_revision": true,
+    "diagram_stage_C_meaning": "Stage C denotes collection; H denotes its actual-data coverage conclusion. The stronger arithmetic proposition C is a separate retained interface.",
+    "archive_exclusion_uses_arithmetic_inputs": false,
+    "categorical_interface_formalized": false,
+    "block_preservation_correspondence": "Same endpoint; basis congruences and positivity in the manuscript, coefficient congruences and block-projector lifts in Lean.",
+    "last_kernel_build_status": "passed",
+    "fresh_kernel_build_this_revision": false,
+    "lean_source_changed_this_revision": false,
+    "coverage_implementation_obligation": "The manuscript proves actual-data preservation using finite preprocessing; checks/coverage.md gives the concrete source review. Recorded complete square planning and worker execution supply the emitted rows. checks/coverage.py separately binds the preflight, regenerates nonsquare keys, checks receipts and verifies the full-multiset import. These establish H conventionally; no new Lean proof of H or assertion of the stronger C is made.",
+    "theorem_hypotheses_changed_this_revision": false,
+    "row_conductor_correspondence": "Uniform cyclotomic Fourier projection in the manuscript; retained local ramification, primary field and dyadic conductor endpoints in Lean.",
+    "formal_distribution_changed_this_revision": false,
+    "human_proof_corrections_change_Lean_sources": false,
+    "categorical_rotation_correspondence": "The category-to-datum construction is not formalized. The correction changes its human verification, not RotationAdmissible or any Lean theorem.",
+    "local_order_correspondence": "The retained relative-order route explicitly supplies its projection hypotheses: the first projection is onto the coefficient ring using the row-in-coefficient-ring assumption; the complementary codomain is its actual image. No Lean source change is required.",
+    "phase_count_correspondence": "EvenPrimaryGauss and EvenPrimaryPhaseImages already allow arbitrary q in D=q*M^2. ManuscriptPhaseBudget uses those phase quotas and disjoint single-prime activity sets; the human proof uses maximal supports. The endpoints agree without Lean source changes.",
+    "valuation_one_correspondence": "PresentPrimeGeneralData.present_prime_general_data_of_moments already derives gExact, normZ and the vacuum congruence before jLess. Its present-prime scope is retained; no fresh formalization of the full human lemma is claimed.",
+    "categorical_s_correspondence": "The categorical construction lies outside the Lean development. This fixes its human verification without changing RotationAdmissible, any theorem hypothesis, or Lean sources.",
+    "global_stabilizer_correspondence": "This repairs the human field-containment argument. Retained formal endpoints and hypotheses are unchanged; no new universal row-conductor proof or kernel build is claimed.",
+    "finite_kernel_correspondence": "The manuscript supplies the finite group argument used by its local tensor proof. Lean sources and the retained application endpoints are unchanged; this is not a fresh formalization of that group argument.",
+    "mixed_reservations_correspondence": "This clarifies the human necessity proof behind the structural restrictions; it does not add a new search cut, change the archive or alter Lean sources. Global implementation correspondence remains explicit.",
+    "coverage_preservation_recovered": true,
+    "square_policy_model": "Literal planner, grouped workers, native arithmetic paths and rank-dispatched exact continuation.",
+    "nonsquare_policy_model": "Complete-leaf audit of fixed support, prefix gates and terminal arithmetic, with separately reviewed source-loop correspondence.",
+    "direct_coverage_input": "H",
+    "direct_coverage_predicate": "Rank45Theory.SpecializedCoverage",
+    "direct_rank_endpoint": "Rank45Theory.conclusion_of_elementary_coverage",
+    "direct_endpoint_already_in_recorded_validation": true,
+    "stronger_arithmetic_C_asserted_by_this_revision": false
+  },
+  "logical_dependencies": [
+    [
+      "D",
+      "R"
+    ],
+    [
+      "D",
+      "S"
+    ],
+    [
+      "R",
+      "N"
+    ],
+    [
+      "S",
+      "N"
+    ],
+    [
+      "N",
+      "C"
+    ],
+    [
+      "C",
+      "Q"
+    ],
+    [
+      "S",
+      "E"
+    ],
+    [
+      "E",
+      "Q"
+    ]
+  ],
+  "trace_arithmetic": {
+    "method": [
+      "successive_moduli_3_9_81",
+      "direct_modulus_9"
+    ],
+    "lean_symbols": [
+      "Rank45.no_direct_trace",
+      "Rank45.first_direct_trace_congruence",
+      "Rank45.second_direct_trace_congruence"
+    ]
+  },
+  "certificate_guards": [
+    "Rank45.archived_entry_elementary_inputs",
+    "Rank45.census_elementary_inputs_checked"
+  ],
+  "visual_edges": [
+    [
+      "D",
+      "R"
+    ],
+    [
+      "D",
+      "S"
+    ],
+    [
+      "R",
+      "N"
+    ],
+    [
+      "S",
+      "N"
+    ],
+    [
+      "N",
+      "C"
+    ],
+    [
+      "C",
+      "Q"
+    ],
+    [
+      "S",
+      "E"
+    ],
+    [
+      "E",
+      "Q"
+    ]
+  ],
+  "reader_order": [
+    "D",
+    "R",
+    "S",
+    "N",
+    "C",
+    "E",
+    "Q"
+  ],
+  "primitive_support": {
+    "statement": "An algebraic-integer degree relation with weighted sum minus one forces every permitted degree set containing its support to have gcd one.",
+    "manuscript_labels": [
+      "lem:primitive-support"
+    ],
+    "lean_symbols": [
+      "Rank45Theory.primitive_support_of_integral_trace",
+      "Rank45Theory.Drinfeld.IntegralDegreeTrace",
+      "Rank45Theory.Drinfeld.IntegralDegreeTrace.gcd_dvd_one",
+      "Rank45Theory.Drinfeld.exists_familyIntegralDegreeTrace",
+      "Rank45Theory.Drinfeld.exists_rowIntegralDegreeTrace",
+      "Rank45Theory.Drinfeld.exists_equalBlockIntegralDegreeTrace"
+    ],
+    "applies_to": [
+      "E2",
+      "E3"
+    ],
+    "hypotheses_shared": false,
+    "conclusion_shared": "gcd of the permitted nonunit degrees is one"
+  },
+  "revision": {
+    "date": "29 November 2026",
+    "purpose": "Answer the two 28 November audits with concise local proof repairs, correct signature and test-coverage terminology, and the focused odd-dimension scope."
+  },
+  "pdf_pages": {
+    "compact.pdf": 38,
+    "expanded.pdf": 59,
+    "overview.pdf": 2,
+    "diagram.pdf": 1
+  },
+  "structural_simplifications": [
+    {
+      "id": "row_conductor",
+      "label": "One Fourier projection at every prime",
+      "manuscript_labels": [
+        "lem:row-fields",
+        "eq:row-conductor",
+        "eq:row-fourier-norm"
+      ],
+      "fresh_Lean_proof": false,
+      "correspondence": "Human proof refactoring; existing required local character-field endpoints in Lean are unchanged."
+    },
+    {
+      "id": "restricted_orthogonality",
+      "label": "One block-projector identity",
+      "manuscript_labels": [
+        "block:admissible",
+        "eq:restricted-orthogonality",
+        "block:witness"
+      ],
+      "fresh_Lean_proof": false,
+      "correspondence": "A common human lemma supplies the existing local block and principal-support endpoints."
+    },
+    {
+      "id": "packet_sparsity",
+      "label": "Pure-label sparsity used by the search",
+      "manuscript_labels": [
+        "result:packet-idempotent"
+      ],
+      "fresh_Lean_proof": false,
+      "correspondence": "The intermediate human lemma uses the pureSparse hypothesis already present in the formal application; the main theorem hypotheses are unchanged."
+    }
+  ],
+  "retained_proof_corrections": [
+    {
+      "id": "rotation_dual",
+      "label": "Dual central object for categorical rotation",
+      "stage": "D",
+      "manuscript_labels": [
+        "cor:category-rank",
+        "alg:mod-data"
+      ],
+      "overview_text": "The categorical corollary uses the dual central object U<sub>i,i*</sub> for rotation certificates; this category-to-datum interface remains outside Lean.",
+      "mathematical_route": "Use U_{i,i*}, of twist one. The reversed second modular factor gives the required dual index, and indicator additivity handles tensor powers.",
+      "formal_correspondence": "The category-to-datum construction is not formalized. The correction changes its human verification, not RotationAdmissible or any Lean theorem.",
+      "lean_source_changed": false
+    },
+    {
+      "id": "normalization_residue",
+      "label": "Common normalization residue field",
+      "stage": "S",
+      "manuscript_labels": [
+        "lem:conductor-one"
+      ],
+      "overview_text": "A common residue field supports local orders.",
+      "mathematical_route": "Take the maximal unramified subfield of a local cyclotomic splitting field as coefficient field. Every normalization branch is then totally ramified with residue field k, giving the projection and fiber-product step.",
+      "formal_correspondence": "The retained relative-order route explicitly supplies its projection hypotheses: the first projection is onto the coefficient ring using the row-in-coefficient-ring assumption; the complementary codomain is its actual image. No Lean source change is required.",
+      "lean_modules": [
+        "Rank45Theory.DefectOneFiberProduct",
+        "Rank45Theory.CoefficientBlockEvaluation",
+        "Rank45Theory.CoefficientComplementaryKernel"
+      ],
+      "lean_symbols": [
+        "Rank45Theory.DefectOneFiberProduct.complementary_kernel_iff",
+        "Rank45Theory.Drinfeld.coefficientBlockFirstProjection_surjective",
+        "Rank45Theory.Drinfeld.coefficientComplementary_zero_first_iff"
+      ],
+      "lean_source_changed": false
+    },
+    {
+      "id": "nonsquare_phase_count",
+      "label": "Exact complementary fibers for arbitrary q",
+      "stage": "S",
+      "manuscript_labels": [
+        "block:packets",
+        "eq:local-fiber-moment"
+      ],
+      "overview_text": "Exact fibers count phases for arbitrary q.",
+      "mathematical_route": "Positive equal masses give p-1 primitive phase choices; a higher-order square orbit gives at least p-1 choices. Vary coordinates with all other phases fixed, then sum disjoint maximal-support tuple sets. This uses no square-dimension hypothesis.",
+      "formal_correspondence": "EvenPrimaryGauss and EvenPrimaryPhaseImages already allow arbitrary q in D=q*M^2. ManuscriptPhaseBudget uses those phase quotas and disjoint single-prime activity sets; the human proof uses maximal supports. The endpoints agree without Lean source changes.",
+      "lean_modules": [
+        "Rank45Theory.EvenPrimaryGauss",
+        "Rank45Theory.EvenPrimaryPhaseImages",
+        "Rank45Theory.PrimePowerPhaseImages",
+        "Rank45Theory.SinglePrimeActivityCount",
+        "Rank45Theory.ManuscriptPhaseBudget"
+      ],
+      "lean_symbols": [
+        "Rank45Theory.ModularData.even_local_primitive_phase_mass_eq",
+        "Rank45Theory.ModularData.even_primary_active_phase_image_quota",
+        "Rank45Theory.ModularData.manuscript_phase_budget"
+      ],
+      "lean_source_changed": false
+    },
+    {
+      "id": "valuation_one_dependency",
+      "label": "Component columns before the packet bound",
+      "stage": "S",
+      "manuscript_labels": [
+        "result:component-column",
+        "eq:component-norm",
+        "result:weyl"
+      ],
+      "overview_text": "Component moments and congruences precede j &lt; p.",
+      "mathematical_route": "The unconditional component-column charge gives g=j/p before any j<p bound. The remaining positive norm gives j<=p; the vacuum congruence excludes equality.",
+      "formal_correspondence": "PresentPrimeGeneralData.present_prime_general_data_of_moments already derives gExact, normZ and the vacuum congruence before jLess. Its present-prime scope is retained; no fresh formalization of the full human lemma is claimed.",
+      "lean_modules": [
+        "Rank45Theory.PresentPrimeGeneralData"
+      ],
+      "lean_symbols": [
+        "Rank45Theory.ModularData.present_prime_general_data_of_moments"
+      ],
+      "lean_source_changed": false
+    }
+  ],
+  "proof_corrections": [
+    {
+      "id": "categorical_s_convention",
+      "label": "Dual-index categorical S convention",
+      "stage": "D",
+      "manuscript_labels": [
+        "cor:category-rank",
+        "alg:mod-data"
+      ],
+      "overview_text": "For categories use S<sub>ij</sub> = S<super>mon</super><sub>i*,j</sub> and the dual central object U<sub>i,i*</sub>; this interface is not formalized.",
+      "mathematical_route": "Use the monodromy trace with a dual in the first label. This symmetric Verlinde pairing satisfies the specified modular relation with the positive twist; the indicator second factor at j=i* gives the required product.",
+      "formal_correspondence": "The categorical construction lies outside the Lean development. This fixes its human verification without changing RotationAdmissible, any theorem hypothesis, or Lean sources.",
+      "lean_source_changed": false
+    },
+    {
+      "id": "global_stabilizer",
+      "label": "Full global row stabilizer",
+      "stage": "S",
+      "manuscript_labels": [
+        "block:admissible",
+        "lem:row-fields"
+      ],
+      "overview_text": "The full row stabilizer gives a real cyclotomic subfield; Fourier projection bounds conductors.",
+      "mathematical_route": "An automorphism of the full cyclotomic splitting field fixing the row field fixes the row label. Torus covariance at that label and the vacuum cancels gamma, forcing its multiplier to be plus or minus one modulo the odd phase order. Global Galois correspondence then gives the real cyclotomic subfield.",
+      "formal_correspondence": "This repairs the human field-containment argument. Retained formal endpoints and hypotheses are unchanged; no new universal row-conductor proof or kernel build is claimed.",
+      "lean_source_changed": false
+    },
+    {
+      "id": "finite_kernel",
+      "label": "Finite congruence-kernel descent",
+      "stage": "S",
+      "manuscript_labels": [
+        "block:local-tensors"
+      ],
+      "overview_text": "For q = 1, finite group descent gives local tensor factors.",
+      "mathematical_route": "For odd p, the normal closure of the pth upper unipotent spans every successive congruence quotient via three conjugate leading matrices in sl2(Fp). Descending through the finite filtration gives the kernel and hence descent to SL2(Fp).",
+      "formal_correspondence": "The manuscript supplies the finite group argument used by its local tensor proof. Lean sources and the retained application endpoints are unchanged; this is not a fresh formalization of that group argument.",
+      "lean_source_changed": false
+    },
+    {
+      "id": "mixed_reservations",
+      "label": "Disjoint mixed-prime activity reservations",
+      "stage": "S",
+      "manuscript_labels": [
+        "block:local-tensors",
+        "result:mixed",
+        "result:fiber-squares",
+        "result:mixed-twist-restrictions"
+      ],
+      "overview_text": "Disjoint activity sets justify mixed-prime mass bounds.",
+      "mathematical_route": "Maximal odd supports have simultaneous Hall reservations. After excluding larger odd edges, overlapping designated active sets would create a forbidden odd edge. The resulting disjoint sets justify each added rank and reciprocal-mass cost.",
+      "formal_correspondence": "This clarifies the human necessity proof behind the structural restrictions; it does not add a new search cut, change the archive or alter Lean sources. Global implementation correspondence remains explicit.",
+      "lean_source_changed": false
+    }
+  ],
+  "fresh_arithmetic_audit": {
+    "verification_directory": "third_audit_verification",
+    "retained_from_previous_revision": true,
+    "archive": "checks/history.zip",
+    "member_prefix": "history/third_audit_verification/",
+    "all_raw_multisets": 18199,
+    "represented_two_slot_prefixes": 18185,
+    "additional_terminal_completions": 1640,
+    "complete_four_slot_parent_leaves": 57,
+    "native_full_census_rerun": false,
+    "native_preprocessing_rerun": false,
+    "fresh_Lean_build": false,
+    "global_coverage_proved": false,
+    "scope": "This retained earlier bounded audit covers the fixed archive, every represented terminal prefix, and the stated complete local subtrees. It cannot detect an earlier prefix missing in its entirety. The current source argument and checking entry point are checks/coverage.md and checks/coverage.py."
+  },
+  "rendering": {
+    "overview_body_size_pt": 11,
+    "diagram_page": "A3 landscape",
+    "vector_pdf_outputs_only": true,
+    "overview_file": "overview.pdf",
+    "diagram_file": "diagram.pdf"
+  },
+  "coverage_recovery": {
+    "lean_sources_changed": false,
+    "fresh_kernel_build": false,
+    "fresh_native_census": false,
+    "historical_run_remains_external": true,
+    "actual_data_necessity_already_proved": true,
+    "historical_verification": {
+      "archive": "checks/history.zip",
+      "member_prefix": "history/coverage_recovery_verification/"
+    },
+    "current_verification": {
+      "directory": "checks/results/",
+      "verifier": "checks/verify.py"
+    },
+    "formalization_guide": "lean/scope.md"
+  },
+  "manuscripts": {
+    "compact": {
+      "source": "compact.tex",
+      "pdf": "compact.pdf",
+      "source_sha256": "30263638641ba817042d880a0cabcfe2d70806f976a680ef15ad32d34616dc70",
+      "pdf_sha256": "5e24d6e2a703cae7162a1341dec0119a64a5423fb528e78500854ea60b321374",
+      "pages": 38,
+      "reading_sections": {
+        "D–R": "2",
+        "S": "3–5",
+        "N–C": "6",
+        "E": "7",
+        "Q": "8"
+      }
+    },
+    "expanded": {
+      "source": "expanded.tex",
+      "pdf": "expanded.pdf",
+      "source_sha256": "154cbc2ef43f9d40272ca4f0bc31966dcb2295d0499339b1ccd1ba9bcfa7ef21",
+      "pdf_sha256": "0c60b91e70fc680a5f7d624a4be484ddb19fc480fdc7e1e681626e2cb49032eb",
+      "pages": 59,
+      "reading_sections": {
+        "D–R": "4",
+        "S": "5–7",
+        "N–C": "8",
+        "E": "9",
+        "Q": "10"
+      },
+      "background_sections": "2–3"
+    }
+  },
+  "shared_companions": {
+    "scope": "One shared overview and one shared diagram for both manuscripts and the unchanged Lean development.",
+    "source_files": [
+      "checks/source/build_proof.py",
+      "checks/source/proof.json"
+    ],
+    "mathematical_structure_unchanged": true,
+    "artifact_outputs": [
+      "overview.pdf",
+      "diagram.pdf"
+    ]
+  },
+  "current_source_review": {
+    "file": "checks/coverage.md",
+    "accounting_checker": "checks/coverage.py",
+    "release": "rank45-2026-11-29",
+    "theoretical_argument_location": "Both manuscripts, coverage section",
+    "lean_sources_changed": false,
+    "fresh_native_census": false,
+    "fresh_kernel_build": false,
+    "current_prose_overlay": "census/scope.py",
+    "scope_overlay_result": "checks/results/scope.json",
+    "new_referee_checker": "checks/referee.py",
+    "new_referee_result": "checks/results/referee.json"
+  },
+  "current_audit_responses": {
+    "audit_date": "2026-11-28",
+    "revision_date": "2026-11-29",
+    "local_text_repairs": [
+      "non-pointed hypothesis in abstract",
+      "full effective-row complement support",
+      "coordinate-plane irreducibility",
+      "generic and quadratic principal-series fixed-line counts",
+      "Hall reservations and denominator-six floor",
+      "mixed signatures versus complete degree profiles; explicit high-four range"
+    ],
+    "computational_documentation": [
+      "320 cap-zero comparisons: 200 fallback entries and 120 early exits",
+      "19200 ordinary comparisons include 3000 reference-fallback calls",
+      "current producer metadata excludes odd dimension through rank44; historical bytes retained"
+    ],
+    "focused_scope": "General rank45 theorem; only the odd-dimensional exclusion through44 used internally. Rank57 extension omitted; stronger odd217 and perfect-category results belong in broader work.",
+    "permanent_public_deposit": "Pending assignment of a permanent public URL or DOI before publication; exact current archive supplied.",
+    "release": "rank45-2026-11-29, checks/release.json",
+    "unfinished_draft_cited_or_used": false,
+    "formal_source_changes": false,
+    "manuscript_pages": {
+      "compact": 38,
+      "expanded": 59
+    }
+  },
+  "retained_audit_responses_20261127": {
+    "audit_date": "2026-11-27",
+    "local_text_repairs": [
+      "fixed primitive phase variance, including constant Weyl coefficient",
+      "positive even valuation at an odd supported prime in the six-packet score",
+      "positive vacuum entry in the effective-row principal-block argument",
+      "compact fiber-product duality and different calculation"
+    ],
+    "coverage": "Direct actual-data H argument, reviewed source, recorded preprocessing/planning/execution, and full-multiset import.",
+    "release": "rank45-2026-11-27, checks/release.json",
+    "unfinished_draft_cited_or_used": false,
+    "formal_source_changes": false,
+    "manuscript_pages": {
+      "compact": 38,
+      "expanded": 58
+    }
+  }
+}

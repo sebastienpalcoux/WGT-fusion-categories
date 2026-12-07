@@ -1,0 +1,3266 @@
+\documentclass[11pt]{amsart}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage[a4paper,textwidth=152mm,textheight=242mm,centering]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,enumitem,longtable,array}
+\usepackage{xcolor,xurl}
+\usepackage[colorlinks,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\setlength{\emergencystretch}{1.4em}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{plain}
+\newtheorem{mainthm}{Theorem}
+\newtheorem{maincor}[mainthm]{Corollary}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\FPdim}{FPdim}
+\DeclareMathOperator{\Irr}{Irr}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\C}{\mathcal C}
+\DeclareUnicodeCharacter{2212}{-}
+\setcounter{tocdepth}{1}
+\allowdisplaybreaks[2]
+
+\title[A rank bound for simple integral modular data]{A rank bound for simple integral modular data}
+\author{Sebastian Burciu}
+\address[S. Burciu]{Simion Stoilow Institute of Mathematics of the Romanian Academy, Bucharest, Romania}
+\email{sebastian.burciu@imar.ro}
+\author{Jingcheng Dong}
+\address[J. Dong]{College of Mathematics and Statistics, Nanjing University of Information Science and Technology, Nanjing, China}
+\email{jcdong@nuist.edu.cn}
+\author{S\'ebastien Palcoux}
+\address[S. Palcoux]{Beijing Institute of Mathematical Sciences and Applications, Beijing, China}
+\email{sebastien.palcoux@gmail.com}
+\date{}
+\hypersetup{pdftitle={A rank bound for simple integral modular data},pdfauthor={Sebastian Burciu, Jingcheng Dong and S\'ebastien Palcoux}}
+
+\begin{document}
+
+
+\begin{abstract}
+We prove that every non-pointed simple integral modular fusion category has
+rank at least $45$. More generally, the bound holds for non-pointed based-simple integral
+fusion rings with symmetric character pairing and rotation-admissible
+cyclotomic modular data. The proof combines residue blocks, primary twist
+phases, and integral character traces to constrain the largest degrees.
+A finite reciprocal-square search produces $18\,199$ archived occurrences,
+all excluded by five character and block tests. The accompanying Lean
+development verifies the structural implications and archive exclusion;
+source correspondence and completed computation supply the external
+coverage input.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+The existence of a non-pointed simple integral modular fusion category
+is open \cite[Question~1.3]{LPR}. By \cite[Theorem~5.8]{LPR}, every simple
+integral fusion category is weakly group-theoretical if and only if every
+such modular category is pointed. The classification of integral modular
+data through rank $13$ \cite{ABPP} uses Egyptian fractions with square denominators.
+Dong--Palcoux give the categorical lower bound $15$
+\cite[Corollary~1.2]{DP}. Character traces and local modular factors
+raise the bound to $45$ for abstract data, without assuming categorical
+realization.
+
+\begin{mainthm}\label{alg:rank}
+Let $R$ be a non-pointed based-simple commutative integral fusion ring
+whose probability basis admits a symmetric algebraic Drinfeld map.
+If $R$ carries rotation-admissible cyclotomic modular data
+\textup{(Definition~\ref{alg:mod-data})}, then
+$\operatorname{rk}(R)\ge45$.
+\end{mainthm}
+
+\begin{maincor}\label{cor:category-rank}
+Every non-pointed simple integral modular fusion category has rank at least $45$.
+\end{maincor}
+
+Section~\ref{sec:characters} supplies the categorical implications.
+
+\subsection*{Proof strategy}
+Suppose that a datum has rank $r\le44$, positive integral degrees
+$1,d_1,\ldots,d_{r-1}$, and dimension $D=qM^2$, with $q$ square-free.
+Its nonunit denominators $b_i=M/d_i$, in increasing order, satisfy
+\[
+ q=\frac1{M^2}+\sum_{i=1}^{r-1}\frac1{b_i^2},
+ \qquad M=\lcm(b_1,\ldots,b_{r-1}).
+\]
+Character orthogonality and primary phases force companion labels,
+limiting the rank budget. Rotation congruences preserve residue blocks;
+integral traces control characters and full equal-degree block averages.
+These restrictions exclude odd dimension through rank $44$ and bound denominator lists.
+
+A pruned recurrence without dimension cutoff records $18\,199$ full
+degree multisets, excluded by primary mass, principal support, two
+small-block consequences and a four-column trace:
+\[
+ \text{hypothetical datum}
+ \ \longrightarrow\ \text{accepted list}
+ \ \longrightarrow\ \text{archived occurrence}
+ \ \longrightarrow\ \bot .
+\]
+Lean proves archive exclusion and its implication from coverage of
+hypothetical data. The supplement supplies the programs, census,
+certificates and exact formal interfaces.\footnote{Source release
+\texttt{rank45-2026-11-29}, supplied in \texttt{rank45.zip}.
+Its \path{checks/release.json} has SHA-256
+\path{93dbc4ab141dcd8bb9053fae0977671e297f0600908e2a89be66154d66472edb}.}
+
+Sections~\ref{sec:characters}--\ref{sec:square-structure} develop structural
+restrictions; Sections~\ref{sec:verify}--\ref{sec:assembly} treat the census,
+its exclusion and formal boundary.
+\section{Character arithmetic and reciprocal-square coordinates}
+\label{sec:characters}
+\subsection{Algebraic and categorical input}
+All categories and character fields are considered over $\mathbb C$.
+A \emph{commutative fusion ring} is a unital ring with a finite
+$\mathbb Z$-basis $(x_i)_{i\in I}$, unit $x_0$, nonnegative integral
+structure constants $N_{ij}^k$, and a basis-preserving ring involution
+$x_i\mapsto x_{i^*}$ satisfying $N_{ij}^0=\delta_{i,j^*}$.
+Let $\tau$ denote the coefficient of the unit.
+Write $d_i$ for the value of its unique positive character at $x_i$, $r=|I|$, and
+$D=\sum_i d_i^2$. The ring is \emph{integral} if $d_i\in\mathbb Z$,
+\emph{pointed} if every $d_i=1$, and \emph{based-simple} if each
+nonunit basis element generates the whole based ring under products,
+duality, and passage to constituents.
+A \emph{symmetric algebraic Drinfeld map} is a bijection between the
+probability basis $c_i=x_i/d_i$ and the characters $\phi_i:R\to\mathbb C$
+such that $\phi_i(c_j)=\phi_j(c_i)$. Set
+\[
+ \chi_i(j)=\phi_i(x_j),\qquad S_{ij}=d_i\chi_i(j),\qquad s=S/\sqrt D.
+\]
+
+\begin{definition}\label{alg:mod-data}
+\emph{Cyclotomic modular data} are roots of unity $\theta_i$, with
+$\theta_0=1$, and a root of unity $\gamma$ of two-power order, satisfying
+the following conditions. Put $T=\operatorname{diag}(\theta_i)$,
+$N=\operatorname{ord}(T)$, $L=\operatorname{ord}(T/\gamma)$, and
+$\zeta_n=e^{2\pi i/n}$. The integers $N$ and $D$ have the same prime
+divisors, and the assignments
+\[
+ W=\begin{pmatrix}0&-1\\1&0\end{pmatrix}\longmapsto s,
+ \qquad U=\begin{pmatrix}1&1\\0&1\end{pmatrix}\longmapsto T/\gamma
+\]
+define a representation $\rho$ of $\mathrm{SL}_2(\mathbb Z/L)$ over
+$\mathbb Q(\zeta_L)$ for which
+\begin{equation}\label{alg:covariance}
+ \sigma_a\rho(g)=\rho(D_a gD_a^{-1}),\qquad
+ D_a=\operatorname{diag}(a,1),\quad \sigma_a(\zeta_L)=\zeta_L^a
+ \quad\bigl(a\in(\mathbb Z/L)^\times\bigr).
+\end{equation}
+For $m\ge1$, define the linear functional
+\begin{equation}\label{alg:rotation}
+ L_m^i(x_c)=\sum_{a,b}s_{ia}s_{ib}(\theta_a/\theta_b)^mN_{ab}^c.
+\end{equation}
+The data are \emph{rotation-admissible} if, for every $i,m,c$, there is
+a finite multiset of $m$th roots of unity whose $t$th power sum is
+$L_{m/t}^i(x_c^t)$ for every positive divisor $t$ of $m$.
+\end{definition}
+
+\begin{proof}[Proof of Corollary~\ref{cor:category-rank} from Theorem~\ref{alg:rank}]
+An integral fusion category has a canonical positive spherical structure
+\cite[Propositions~8.23--8.24]{ENOannals}. For a modular category use
+$S_{ij}=S^{\rm mon}_{i^*,j}$, where $S^{\rm mon}$ is the monodromy trace
+matrix. This is the symmetric Verlinde pairing of
+\cite[\S1.3]{DLNCongruence} and \cite[(1.6)]{NSind}; it gives the Drinfeld map.
+The equality of prime supports follows from the Cauchy theorem
+\cite[Theorem~3.9]{BNRW}.
+Put $\xi=p^+/\sqrt D$. The anomaly $\xi^2$ has order dividing four
+\cite[Proposition~6.7(ii)]{DLNCongruence}, so one can choose a
+two-power root $\gamma$ with $\gamma^3=\xi$.
+The congruence and Galois properties of this normalization are
+\cite[Theorem~II]{DLNCongruence}; its diagonal-matrix formula gives
+\eqref{alg:covariance} on $W,U$, hence on the whole group.
+
+For rotation take $Z_i=U_{i,i^*}$ in \cite[Section~6]{NSind}, of
+twist $\theta_i/\theta_{i^*}=1$. Put $E=E^{(m,1)}_{Z_i,X_c}$,
+where $X_c$ represents $x_c$. By
+\cite[Lemmas~2.5 and~2.7, Proposition~2.8(ii)]{NSind},
+$E^m=1$ and, for $t\mid m$,
+\[
+ \operatorname{Tr}(E^t)=\nu^{Z_i}_{m,t}(X_c)
+ =\nu^{Z_i}_{m/t,1}(X_c^{\otimes t})=L_{m/t}^i(x_c^t).
+\]
+In \cite[Proposition~6.1]{NSind} the second factor is $s_{j^*b}$;
+$j=i^*$ therefore gives $s_{ia}s_{ib}$. Additivity in
+\cite[Proposition~9.2]{NSind} permits the tensor power.
+The eigenvalues of $E$ supply the required multiset. Simplicity gives based
+simplicity, so Theorem~\ref{alg:rank} applies.
+\end{proof}
+
+Henceforth the algebraic datum satisfies the hypotheses of
+Theorem~\ref{alg:rank}; any further rank or dimension restriction will
+be stated where it is used.
+
+\subsection{Characters and degree arithmetic}
+
+
+\begin{lemma}[The normalized character table]\label{lem:normalized-table}
+The matrix $s$ is symmetric and unitary, $s^2$ is the duality
+permutation $C$, and
+\begin{equation}
+ \sum_j\chi_i(j)\overline{\chi_k(j)}=\delta_{ik}f_i,\qquad
+ f_i=D/d_i^2\in\ZZ,\qquad S_{ij}/\lcm(d_i,d_j)\in\overline{\mathbb Z} .
+\end{equation}
+Galois permutes the labels, preserving degree, with
+$\sigma S_{ij}=S_{\sigma i,j}=S_{i,\sigma j}$.
+\end{lemma}
+\begin{proof}
+Character orthogonality is \cite[\S2.1, (2.5)--(2.6)]{BPBurnside},
+with all fusion-basis weights equal to one.
+Symmetry gives $SS^*=S^*S=\operatorname{diag}(d_i^2f_i)$, where
+$f_i=\sum_j|\chi_i(j)|^2$. This diagonal commutes with $S$ and its
+vacuum column has no zero, so it is $DI$. Also $\bar S=CS$.
+The entries $\chi_i(j)$ are algebraic integers. This gives integrality
+of the rational $f_i$, and B\'ezout applied to $S_{ij}/d_i,S_{ij}/d_j$
+gives the lcm assertion. Galois permutes the characters. Their
+codegrees, hence their degrees, are fixed. Symmetry then gives
+covariance in both indices.
+Orthogonality also gives the primitive idempotents and coefficient trace:
+\begin{equation}\label{eq:character-idempotents}
+ f_ie_i=\sum_j\chi_i(j^*)x_j,\qquad
+ \tau(y)=\sum_i\chi_i(y)/f_i.
+\end{equation}
+\end{proof}
+
+\begin{lemma}[Primitive support]\label{lem:primitive-support}
+If finitely many positive integers $d_j$ and algebraic integers $a_j$ satisfy
+$\sum_j d_ja_j=-1$, then the degrees with $a_j\ne0$ have gcd one,
+as does every larger set of permitted degrees. A set of degrees greater
+than one, with gcd one and sharing a prime in pairs, contains at least
+three distinct degrees and three distinct prime divisors.
+\end{lemma}
+\begin{proof}
+A common positive divisor $g$ makes
+$-1/g=\sum_{a_j\ne0}(d_j/g)a_j$ a rational algebraic integer, so
+$g=1$. One or two pairwise noncoprime degrees cannot have gcd one;
+with only two primes, gcd one would require two coprime members.
+\end{proof}
+
+The modular relation and its vacuum entry give
+\[
+ sTs=\xi T^{-1}sT^{-1},\qquad
+ \xi=\gamma^3=\frac{\sum_i d_i^2\theta_i}{\sqrt D}.
+\]
+Diagonalizing the fusion matrices in this identity yields the balancing
+formula
+\[
+ \theta_i\theta_jS_{ij}=\sum_kN_{i^*j}^k d_k\theta_k.
+\]
+In particular $S_{ij}\in\QQ(\zeta_N)$.
+
+\begin{lemma}[Row fields]\label{lem:row-fields}
+For $K_i=\QQ(\chi_i(j):j\in I)$ one has
+\begin{equation}\label{eq:row-conductor}
+ \operatorname{cond}K_i\mid f_i.
+\end{equation}
+The field of $S_{ij}/\lcm(d_i,d_j)$ consequently has conductor
+ dividing $\gcd(f_i,f_j)$.
+\end{lemma}
+\begin{proof}
+For $p^a\Vert\operatorname{cond}K_i$, write the row values in
+$F(\zeta)$, where $F$ is the full complementary cyclotomic field of
+conductor prime to $p$ and $\zeta$ has order $p^a$. If $a=1$,
+two distinct inertia conjugates of the row coincide modulo a prime
+above $p$. Their orthogonality gives $p\mid f_i$.
+(The least conductor never has $a=1$ at two.)
+
+Suppose $a\ge2$ and put $m=p^{a-1}$. Coprimality of the
+conductors gives the integral power-basis expansion
+\[
+ \chi_i(j)=\sum_{r=0}^{m-1}\sum_{t=0}^{p-2}
+                 c_{rtj}\zeta^{r+tm},\qquad c_{rtj}\in\mathcal O_F.
+\]
+Set $c_{tj}=c_{1tj}$, append $c_{p-1,j}=0$, and put
+$y_{tj}=pc_{tj}-\sum_{s=0}^{p-1}c_{sj}$.
+These integral coefficients sum to zero and agree
+modulo $p\mathcal O_F$. For $G=(\ZZ/p^a)^\times$ and its row
+stabilizer $H$, summing the roots of unity gives
+\begin{equation}\label{eq:row-fourier-norm}
+ \begin{aligned}
+ y_{0j}&=\frac1m\sum_{g\in G}\zeta^{-g}\chi_{g i}(j),\\
+ \sum_j|y_{0j}|^2
+ &=\frac{f_i}{m^2}\sum_{h\in H}\sum_{g\in G}\zeta^{g(h-1)}
+ =\frac{(p-1)f_i}{m}.
+ \end{aligned}
+\end{equation}
+Indeed the inner sum vanishes unless $h\equiv1\pmod m$;
+minimality of the conductor gives
+$H\cap\{1+tm:0\le t<p\}=\{1\}$, leaving the term
+$|G|=m(p-1)$. The middle equality is row orthogonality.
+
+Lift $\zeta\mapsto\zeta^{1+m}$ to a $p$-power-order
+automorphism $\sigma$ of the cyclotomic splitting field, fixing
+the complementary roots. Rewriting $\sigma(\chi_i(j))$ in the
+same basis replaces $c_t$ by $c_{t-1}-c_{p-2}$, with indices modulo
+$p$. Column covariance gives $y_{t,\sigma j}=y_{t-1,j}$.
+On a fixed column all $y_{tj}$ are equal, hence zero.
+Every other column orbit has length divisible
+by $p$, and its squared norms are congruent modulo $p\mathcal O_F$.
+Thus the displayed rational norm belongs to
+$p\mathcal O_F\cap\QQ=p\ZZ$, proving $p^a\mid f_i$.
+Finally symmetry places the crossing field in both row fields.
+\end{proof}
+
+For $h_a=\rho(\operatorname{diag}(a,a^{-1}))$, covariance gives
+$h_as=\sigma_a(s)$. Thus $h_a$ is the Galois permutation up to the
+common sign $\sqrt D/\sigma_a(\sqrt D)$ and fixes the vacuum line.
+Conjugating $U$ to $U^{a^2}$ gives $\gamma^{a^2-1}=1$ for every
+unit $a$ modulo $L$. At a level prime outside $D$, the two generating
+local unipotents act by scalars. Also $\rho(-I)=C$, so dual labels
+have the same twist.
+
+\begin{lemma}[Vanishing and divisibility]\label{lem:basic-table}
+Only the unit has degree one. The dimension is square-full, with
+at least three prime divisors, and every nonunit degree has at least
+two prime divisors. For nonunits $i,j$ one has $|S_{ij}|<d_id_j$,
+with $S_{ij}=0$ when $(d_i,d_j)=1$. After deleting any single nonunit
+Galois orbit the remaining nonunit degrees have gcd one.
+If $D$ is odd, every nonunit has a distinct dual.
+\end{lemma}
+\begin{proof}
+The invertibles form a based subring, hence consist only of the unit.
+For a nonunit character, the labels satisfying
+$|\chi_i(j)|=d_j$ form a based subring: equality in the triangle
+inequality propagates to every constituent of a product. Simplicity
+would make equality everywhere, forcing $f_i=D$ and $d_i=1$.
+Thus the inequality is strict off the vacuum. If $(d_i,d_j)=1$,
+then $S_{ij}/(d_id_j)$ is an algebraic integer with every conjugate
+of modulus less than one; it is zero.
+
+Every nonunit row has a zero. Otherwise the mean norm and lcm
+integrality would give
+\[
+ f_i\ge\sum_j\bigl(d_j/\gcd(d_i,d_j)\bigr)^2
+       >\sum_jd_j^2/d_i^2=f_i,
+\]
+where the vacuum makes the inequality strict; compare
+\cite[Theorem~1.2]{BPBurnside}.
+For $Q=\prod_jx_jx_j^*$ all nonunit characters now vanish, so
+$\tau(Q)=\prod_jd_j^2/D$ is an integer. A prime occurring only once
+in $D$ divides no $d_j$, contradicting this integrality. Hence $D$
+is square-full. A degree $p^a>1$ could meet only $p$-divisible
+nonunit degrees by coprime vanishing, contradicting
+$1+\sum_{j\ne0}d_j\chi_i(j)=0$ modulo a prime over $p$.
+
+To delete a prescribed nonunit Galois orbit, choose a row vanishing
+on one of its columns. Covariance makes it vanish on the whole
+orbit. Its vacuum orthogonality and Lemma~\ref{lem:primitive-support}
+give the gcd assertion. As every nonunit degree has at least two
+prime divisors, this also forces at least three dimension primes.
+Finally, when $D$ is odd, all $f_i$ are odd, and the coefficient
+trace gives $\tau(y)\equiv\operatorname{Tr}(N_y)\pmod2$.
+Apply this to $y=x_i^2,x_i$ and use
+$\operatorname{Tr}(N_{x_i}^2)\equiv\operatorname{Tr}(N_{x_i})\pmod2$.
+The result is $\delta_{i,i^*}\equiv\delta_{i,0}\pmod2$.
+\end{proof}
+
+\subsection{Reciprocal-square coordinates}
+Write $D=qM^2$ with $q$ square-free.  For a prime $p$ write
+$M_p=p^{v_p(M)}$.  A degree is \emph{$p$-free} if it is prime to
+$p$, and a \emph{pure $p$-denominator} is a power of $p$.
+Primes dividing $q$ are called ramified; the other primes of $D$
+are unramified.
+
+\begin{lemma}[The arithmetic coordinates]\label{lem:coordinates}
+Every $d_i$ divides $M$.  Set $b_i=M/d_i$, and order the nonunit
+denominators increasingly, with repetitions.  Then
+\begin{equation}\label{eq:reciprocal-mass}
+ q=M^{-2}+\sum_{i=1}^{r-1}b_i^{-2},\qquad
+ M=\lcm(b_1,\ldots,b_{r-1}).
+\end{equation}
+For the least nonunit denominator $B=b_1$, the greatest degree
+is $M/B$, its codegree is $qB^2$, and
+\begin{equation}\label{eq:first-codegree}
+ qB^2\le r-2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Since $d_i^2\mid qM^2$ and $q$ is square-free, $d_i\mid M$.
+Dividing $D=1+\sum_{i\ne0}d_i^2$ by $M^2$ gives the mass
+identity.  The nonunit degrees have gcd one by
+Lemma~\ref{lem:basic-table}, so the lcm of their complementary
+divisors $M/d_i$ is $M$.
+
+Multiplication of the mass identity by $B^2$ gives $qB^2<r$:
+every nonunit term is at most one, while the vacuum contributes
+$(B/M)^2<1$.  Put $n=M/B>1$.  If $qB^2=r-1$, then
+\[
+ \sum_{i\ne0}(n^2-d_i^2)=1.
+\]
+Each summand is a nonnegative integer, and each positive summand
+is at least $n^2-(n-1)^2=2n-1>1$.  This is impossible, proving
+\eqref{eq:first-codegree}.
+\end{proof}
+
+The \emph{reciprocal-square mass} of a label set $J$ is
+$\sum_{i\in J}b_i^{-2}=M^{-2}\sum_{i\in J}d_i^2$.
+
+For mutually orthogonal character rows $v$ perpendicular to the
+degree row $d$, regarded as columns, orthogonal projection gives
+\begin{equation}\label{eq:projection-budget}
+ I-\sum_v vv^*/\|v\|^2\succeq dd^*/D.
+\end{equation}
+Coordinate restriction preserves the inequality, giving the row and
+column budgets below.
+
+Write $\langle z\rangle$ for the mean of the Galois conjugates of $z$
+and $C(z)=\langle |z|^2\rangle$. We use $v_p(p)=1$.
+The algebraic norm bound gives $C(z)\ge1$ for a nonzero cyclotomic
+integer \cite[Remark~2.0.3]{CMSCyclotomic}; hence
+$C(z)\ge|\Re\langle z\rangle|$. Equality $C(z)=1$ forces all
+conjugates to have modulus one.
+
+\section{Rotation, residue blocks, and primary phases}
+\label{sec:rotation-blocks}
+Reduction of character values at a prime controls which rows can meet.
+The basis certificates of Definition~\ref{alg:mod-data} make this reduction
+compatible with the modular representation; local factors then count phases.
+
+\begin{lemma}[Arithmetic of the basis rotation certificates]
+\label{alg:rotation-arithmetic}
+All power traces of a rotation certificate for a basis element
+belong to $\QQ(\zeta_N)$.  The functional $L_m^i$ takes
+algebraic-integer coefficient vectors to algebraic integers.  If
+$p\mid m$, then
+\[
+ (L_m^i(y))^p\equiv L_{m/p}^i(y^p)
+\]
+at every place above $p$, for every $y$ with algebraic-integer
+coefficients.  Finally, for $m=N_{p'}=N/p^{v_p(N)}$,
+$L_m^0(x_c)\in\ZZ$.
+\end{lemma}
+\begin{proof}
+For a divisor $t\mid m$, the certificate gives the power trace
+$L_{m/t}^i(x_c^t)$.  This belongs to $\QQ(\zeta_N)$ by
+\eqref{alg:rotation}, because
+$s_{ia}s_{ib}=S_{ia}S_{ib}/D$.  Every other power trace is a
+cyclotomic Galois conjugate of one of these divisor traces, and
+$\QQ(\zeta_N)$ is Galois-stable.  The trace at $t=1$ shows that
+$L_m^i(x_c)$ is an algebraic integer; linearity gives the assertion
+for algebraic-integer coefficients.
+
+If $p\mid m$, reduction of the roots in the certificate gives
+$(L_m^i(x_c))^p\equiv L_{m/p}^i(x_c^p)$.  The Frobenius identity
+in the commutative fusion algebra and the linearity of the two
+functionals extend this congruence to $y$.
+
+For the last assertion, the certificate places the integral
+number $L_m^0(x_c)$ in $\QQ(\zeta_m)$.  Its defining formula,
+with rational vacuum weights $s_{0a}s_{0b}=d_ad_b/D$, places it
+in $\QQ(\zeta_{p^{v_p(N)}})$.  These two cyclotomic fields have
+intersection $\QQ$, so the number is an integer.
+\end{proof}
+
+The higher congruence needed below also concerns only basis elements.
+
+\begin{lemma}[Higher basis rotation congruence]\label{alg:rotation-higher}
+Let $p$ be prime, put $m=N_{p'}$, and choose
+$b\ge\max\{1,v_p(N)\}$ with $p^b\equiv1\pmod m$.
+For every basis element $x_c$, label $i$, and $k\ge2b$,
+\begin{equation}\label{eq:rotation-higher}
+ p^{k+1-2b}\mid
+ L_m^i(x_c^{p^k})-L_{mp^b}^i(x_c^{p^{k-b}})
+\end{equation}
+in the ring of algebraic integers.
+\end{lemma}
+\begin{proof}
+Use the certificate of order $mp^k$ for $x_c$.
+Its power sums lie in $\QQ(\zeta_N)$ by
+Lemma~\ref{alg:rotation-arithmetic}; hence Newton's identities make
+its root multiplicities invariant under automorphisms fixing that
+field. The two terms in \eqref{eq:rotation-higher} are the power
+sums at exponents $p^k$ and $p^{k-b}$ of this same multiset.
+They agree on a root whose $p$-part has order at most $p^{k-b}$,
+since $p^b\equiv1\pmod m$. For a root of $p$-part order $p^t$
+with $t>k-b$, the units equal to one modulo $p^b$, acting trivially
+on the $m$-part, form an orbit of size $p^{t-b}$ and fix
+$\QQ(\zeta_N)$. Both indicated powers are constant on that orbit.
+Its contribution is therefore divisible by
+$p^{t-b}$, hence by $p^{k+1-2b}$. Summing proves the assertion.
+\end{proof}
+
+\subsection{Principal blocks and height}
+At a place above $p\mid D$, labels form a $p$-block when their
+characters have the same reduction on $R$. The partition is independent
+of the place by covariance on columns. Over the completed valuation
+ring $\mathcal O$ of a splitting field the block idempotent
+$e_B=\sum_{j\in B}e_j$ is integral by idempotent lifting
+\cite[Tags 04GH and 09XI(3)]{Stacks}. The character transform identifies $e_j$ with the $j$th coordinate vector, also denoted $v_j$.
+The coefficient trace therefore satisfies
+\begin{equation}
+ \sum_{j\in B} d_j^2\chi_j(y)=D\tau(e_By)\in D\mathcal O
+ \qquad(y\in R\otimes\mathcal O).
+\end{equation}
+We use $\chi_j(y)$ also for the linear extension of $\chi_j$.
+
+\begin{lemma}[A local order of conductor length one]\label{lem:conductor-one}
+Choose a local cyclotomic splitting field $K/\QQ_p$ and let
+$\mathcal O_0$ be the integer ring of its maximal unramified
+subfield, with residue field $k$. For one block
+$A=e_B(R\otimes\mathcal O_0)$, every normalization factor has fraction
+field in $K$. These integer rings $\mathcal O_i$ are totally ramified over
+$\mathcal O_0$, all with residue field $k$. Write $e_i,\delta_i$ for their ramification
+indices and different exponents. The conductor exponent is
+\[
+ c_i=e_i v_p(f_i)-\delta_i.
+\]
+If $c_i=0$, that factor is the entire block. If $c_i=1$, there
+are exactly two factors and
+$A=\mathcal O_1\times_k\mathcal O_2$; both conductor exponents
+are one. Consequently a block containing a defect-one character
+cannot contain an unramified character of defect greater than one.
+At odd $p$ its two branches are tame and both have defect one.
+At two its defect-one branch is unramified.
+\end{lemma}
+\begin{proof}
+The coefficient pairing makes $A$ self-dual. The conductor is the
+trace dual of its normalization, namely
+$\prod_i f_i\mathfrak D_i^{-1}$, giving the displayed exponents.
+Exponent zero puts the factor idempotent in the local order and
+separates that factor. If $c_1=1$, its maximal ideal is already
+contained in $A$ on the first coordinate alone. Since $\mathcal O_0$
+surjects onto $k$, the first projection is all of $\mathcal O_1$.
+A single branch would give $A=\mathcal O_1$ and $c_1=0$.
+Write $B$ for the projection to the other coordinates.
+Locality makes the residues agree in $k$; subtraction in the first
+coordinate then gives $A=\mathcal O_1\times_k B$.
+
+In these coordinates, $y\in B^\#$ exactly when $(0,y)\in A^\#=A$,
+hence when $y\in\mathfrak m_B$. Dualizing gives
+$\mathfrak m_B^\#=B$. Every multiplier preserving $\mathfrak m_B$
+preserves its dual $B$ and thus belongs to $B$.
+If $B$ were not normal, a nonzero socle element of its normalization
+modulo $B$ would give $z\notin B$ with $z\mathfrak m_B\subseteq B$.
+Some $a\in\mathfrak m_B$ has $za$ a unit; otherwise $z$
+would preserve $\mathfrak m_B$.
+Now $b/a=(zb)/(za)\in B$ for every $b\in\mathfrak m_B$, so
+$\mathfrak m_B=aB$. Since $za$ is a unit, $a$ is a nonzerodivisor.
+Krull intersection writes every nonzero element
+as a power of $a$ times a unit, making $B$ a discrete valuation
+ring, a contradiction. Thus $B$ is normal and local, hence a single
+valuation ring. The fiber product has both conductor exponents one.
+
+For defect one, Lemma~\ref{lem:row-fields} makes the first branch
+tame at odd $p$ and unramified at two, so $c_1=1$.
+For an odd wild branch of index $e=e_0p^s$, $s>0$, the full
+$p^{s+1}$-cyclotomic extension has different exponent
+$p^s((s+1)(p-1)-1)$. Its degree over the branch is the tame
+number $(p-1)/e_0$, so transitivity gives
+\[
+ (\delta+1)/e=s+1-(1-p^{-s})/(p-1),
+\]
+which is not integral and therefore cannot equal $v_p(f)$.
+The other odd branch is tame of defect one. An unramified branch
+always has $c=v_p(f)$, proving the exclusion of higher defect.
+\end{proof}
+
+\begin{lemma}\label{block:height}\label{block:principal-height-direct}
+The principal block $P=P_p$ contains the vacuum and is Galois-stable.
+One has
+\begin{equation}\label{eq:principal-trace}
+ p^{v_p(f_i)}\mid\sum_{j\in P}|\chi_i(j)|^2,\qquad
+ p^{v_p(D/d_i)}\mid\sum_{j\in P}d_j\chi_i(j)
+\end{equation}
+in $\ZZ$. A row of $p$-power codegree is supported in $P$, with
+support equal to $P$ if $p\nmid d_i$. If $p^2\mid D$, then
+$p^2\mid f_i$ for every $i\in P$.
+\end{lemma}
+\begin{proof}
+Column covariance transports the principal congruences to every
+place over $p$, and makes $P$ Galois-stable. Symmetry and the
+integral block idempotent give, for
+$\alpha=\sum_{j\in P}|\chi_i(j)|^2$,
+\[
+ \frac{\alpha}{f_i}=\tau(e_Px_ix_i^*)\in\mathcal O.
+\]
+Galois invariance makes $\alpha$ a rational integer, proving the
+first divisibility. If $f_i$ is a power of $p$, its vacuum term
+and $\alpha\le f_i$ force $\alpha=f_i$, so the row vanishes off
+$P$. When $p\nmid d_i$, the congruence $\chi_j(i)\equiv d_i$
+for $j\in P$ gives the reverse inclusion of supports.
+The weighted trace is $(D/d_i)\tau(e_Px_i)$ and is again a
+rational integer, proving the second divisibility.
+
+A character of defect zero has an integral primitive idempotent,
+so is a singleton block. A defect-one block cannot contain the
+unramified vacuum, whose defect is $v_p(D)\ge2$, by
+Lemma~\ref{lem:conductor-one}.
+\end{proof}
+
+Contracting the rotation formula with a primitive character
+idempotent gives
+\begin{equation}\label{eq:rotation-entry}
+ L_a^i(e_z)=|(sT^as^{-1})_{iz}|^2,
+\end{equation}
+Indeed, substitute \eqref{eq:character-idempotents} in \eqref{alg:rotation}.
+Multiplicativity of $\chi_z$ turns the sum over $c$ into a product;
+symmetry and $\chi_z(b^*)=\overline{\chi_z(b)}$ give the two
+conjugate entries of $sT^as^{-1}$.
+
+\begin{proposition}[Block preservation from basis certificates]
+\label{block:rotation-preservation}
+Let $p$ be prime and let $B$ be a full $p$-block at a specified
+place above $p$. For $m=N_{p'}$, the operator $sT^ms^{-1}$
+preserves the coordinate subspace spanned by $B$.
+\end{proposition}
+\begin{proof}
+Put $A=sT^ms^{-1}$ and $w_{ij}=|A_{ij}|^2$. Since $A$ is unitary,
+$w$ has nonnegative entries and every row and column sums to one.
+Choose a number field $K$ containing the character values and $w_{ij}$,
+with residue field of size $p^h$ at the specified place. Choose $b$ as in
+Lemma~\ref{alg:rotation-higher}, also divisible by $h$.
+
+Fix a basis element $x_c$. In the completion of $K$ at this place,
+the powers $\chi_j(c)^{p^{\ell b}}$ converge as $\ell\to\infty$
+to the unique zero or $(p^h-1)$st root of unity $t_j$ with the same
+residue as $\chi_j(c)$. Taking $k=\ell b$ in
+\eqref{eq:rotation-higher} and using
+\eqref{eq:rotation-entry}, together with $N\mid mp^b$, gives
+\[
+ \sum_jw_{ij}t_j=t_i.
+\]
+The algebraic limits $t_j$ let us view this identity over $\mathbb C$
+in an embedding extending the original one on $K$.
+The row and column sums of $w$ now give
+\[
+ \sum_{i,j}w_{ij}|t_i-t_j|^2
+ =2\sum_i|t_i|^2-2\Re\sum_i\overline{t_i}
+       \sum_jw_{ij}t_j=0.
+\]
+Every summand is nonnegative. Thus $A_{ij}\ne0$ implies $t_i=t_j$,
+and hence $\chi_i(c)\equiv\chi_j(c)$ at the chosen place.
+Applying this to every basis element shows that $A$ has no entry
+between distinct $p$-blocks.
+
+Since $p\nmid m$, a suitable power of $T^m$ is the $p$-primary twist
+operator, whose conjugate by $s$ therefore also preserves $B$.
+\end{proof}
+
+\subsection{Local factors and phases}
+The Chinese remainder theorem factors $\mathrm{SL}_2(\ZZ/L)$ as the product of its prime-power groups. For $p\mid D$ this gives local Weyl, unipotent
+and torus operators $W_p,U_p,H_p(a)$, the last corresponding to
+$\operatorname{diag}(a,a^{-1})$. The $p$-phase of $i$ is its twist's
+$p$-part $\theta_{i,p}$; $i$ is active at $p$ when $\theta_{i,p}\ne1$.
+Row $i$ meets $j$ when $S_{ij}\ne0$. A phase fiber fixes specified
+primary phases. Its mass is the sum of squared degrees, and its
+projector commutes with every unspecified local factor.
+The local torus is the corresponding $h_a$ above; it raises
+normalized phases to square-unit powers.
+
+\begin{lemma}[Local block rules]\label{block:admissible}
+Every full $p$-block spans a local invariant subspace. A row meets
+a $p$-active label precisely when $p\mid f_i$. Its coordinate line
+is $W_p$-invariant precisely when $p\nmid f_i$. Activity of $i$
+requires $p\mid f_i$, and for odd $p$ its $p$-phase order divides
+$f_i$. A label of $p$-power codegree belongs to the principal block
+$P_p$. Then every $p$-free degree belongs to $P_p$ and has
+$p$-power twist. A local invariant coordinate plane on which the
+Weyl moves one coordinate line occurs only at two, with equal degrees
+and phase ratio of order four.
+\end{lemma}
+
+\begin{proof}
+The coordinate projector $E_B$ of a full block $B$ commutes with
+the diagonal primary unipotent
+and, by Proposition~\ref{block:rotation-preservation}, with its
+conjugate by $s$. They generate the local factor, proving invariance.
+Since $s$ normalizes that factor, $Q=sE_Bs^{-1}$ also commutes
+with $T_p$. Expanding its entries between different phases gives
+\begin{equation}\label{eq:restricted-orthogonality}
+ \sum_{j\in B}S_{Xj}\overline{S_{Yj}}=0
+ \qquad(\theta_{X,p}\ne\theta_{Y,p}).
+\end{equation}
+If $p\nmid f_i$, the integral idempotent $e_i$ makes $\{i\}$ a
+full block. Its vacuum/active entry in
+\eqref{eq:restricted-orthogonality} shows that row $i$ misses
+every $p$-active label.
+
+Conversely suppose $W_p$ preserves the line of $i$. Choose $k$
+divisible by the $p$-part of $L$ and equal to one modulo its
+complement. The Bruhat identity on the complementary factors and
+\eqref{eq:rotation-entry} give
+$L_k^0(f_ie_i)=f_i|s_{0i}|^2=1$.
+The element $y=f_ie_i$ has integral coefficients and
+$y^p=f_i^{p-1}y$. Lemma~\ref{alg:rotation-arithmetic} therefore
+gives $1\equiv f_i^{p-1}L_{k/p}^0(y)\pmod{\mathfrak p}$,
+so $p\nmid f_i$.
+If row $i$ misses every active column, then $sT_ps^{-1}$ fixes
+its coordinate vector. Both generating unipotents preserve its
+line, and conjugacy makes their scalar eigenvalues equal; hence
+$\theta_{i,p}=1$ and $W_p$ preserves the line. This proves the
+row and activity criteria.
+
+If $p$ is odd and $\theta_{i,p}$ has order $p^a$, every
+$\sigma_u\in\operatorname{Gal}(\QQ(\zeta_L)/K_i)$ fixes label $i$,
+since the characters are distinct. Thus $h_u$ preserves its line.
+Conjugating $U$ there and at the vacuum gives
+$(\theta_i/\gamma)^{u^2-1}=\gamma^{u^2-1}=1$,
+so $u\equiv\pm1\pmod{p^a}$. Every such automorphism therefore fixes
+$\QQ(\zeta_{p^a})^+$, and Galois correspondence puts this field in
+$K_i$. Its conductor is $p^a$ except at $p^a=3$.
+Lemma~\ref{lem:row-fields} gives $p^a\mid f_i$; the exception follows
+from the activity criterion.
+For $p$-power codegree every complementary local Weyl preserves
+the line. Thus its $s$-column lies in its full $p$-block, and the
+nonzero vacuum entry makes that block principal. Reduction shows
+that every $p$-free degree meets this row. Such labels belong to
+$P_p$ and, by the row criterion at every other prime, have
+$p$-power twist.
+
+Finally consider an invariant coordinate plane on which $W_p$
+moves a coordinate line. If $U_p$ were scalar there, its opposite
+conjugate would also be scalar. Since these unipotents generate the
+local factor, $W_p$ would be scalar, a contradiction. Thus $U_p$
+has distinct eigenvalues, and its invariant lines are the coordinate
+axes. By unitarity, $W_p$ preserves either axis only if it preserves
+both. Hence the plane is irreducible. After a scalar
+normalization the Weyl is a Hermitian involution
+\[
+ \begin{pmatrix}a&b\\\bar b&-a\end{pmatrix},
+ \qquad a\in\mathbb R,\quad b\ne0,\quad a^2+|b|^2=1.
+\]
+If $\omega$ is the ratio of its unipotent eigenvalues,
+$(W_pU_p)^3=W_p^2$ gives $a^2|1-\omega|^2=1$.
+Let $E_H$ project onto the plane and $V$ be the complementary
+Weyl. Since $V$ commutes with $U_p$, $E_HVv_0$ has the vacuum
+eigenvalue and is nonzero because
+$W_pE_HVv_0=E_Hsv_0$ has positive coordinates. Thus exactly one
+of the two phases is neutral. The ratio of these coordinates makes
+$|a|/|b|$ or its inverse a ratio of positive integral degrees.
+Hence $a^2$ is rational, and $\omega+\omega^{-1}$ is a rational
+algebraic integer. The possible nontrivial prime-power orders are
+$2,3,4$, giving $a^2=1/4,1/3,1/2$. The first two give irrational
+degree ratios; the last gives $p=2$, equal degrees, and exactly
+one neutral phase.
+\end{proof}
+
+\begin{lemma}[Principal support]\label{block:witness}
+For $p\mid D$, the principal block $P=P_p$ contains at least three
+distinct nonunit degrees. They share a prime in pairs, have gcd one, and every one
+meets each $p$-free nonunit degree in a common prime. For any
+partition of the primes of $M$ into two or more nonempty parts,
+at least three distinct nonunit denominators meet two parts, and
+their lcm is $M$.
+
+The $p$-free nonunits of $P$ occupy at least two Galois orbits.
+\end{lemma}
+\begin{proof}
+Take the vacuum and a $p$-active row $X$ in
+\eqref{eq:restricted-orthogonality} for $B=P$. Dividing by $d_X$
+and removing the unit term gives
+$\sum_{0\ne Y\in P}d_Y\chi_X(Y)=-1$.
+A principal character is nonzero on every $p$-free degree by
+reduction. Coprime vanishing gives the asserted intersections, and
+Lemma~\ref{lem:primitive-support} gives gcd one and three distinct
+degrees. On $P$,
+$p\mid b_Y$ by Lemma~\ref{block:height}. Given a prime $t\mid M$,
+choose $p$ in another part. Some nonunit in $P_p$ has $t$-free
+degree, proving the lcm assertion. If only two crossing degrees
+occur they are coprime. For $p$ in one part $J$ all other nonunit
+degrees in $P_p$ are multiples of the part of $M$ outside $J$.
+Thus exactly one crossing degree belongs to $P_p$, and it is
+supported on $J$. Repeating in another part gives a coprime
+$p$-free degree, contradicting principality.
+
+For every row $X$, the principal trace
+$\sum_{Y\in P}d_Y\chi_X(Y)=D\tau(e_Px_X)/d_X$ is zero modulo $p$.
+Its vacuum term is one, so $X$ meets a $p$-free nonunit of $P$.
+Burnside vanishing supplies a row vanishing on any one chosen
+nonunit orbit, proving the two-orbit assertion.
+\end{proof}
+
+\begin{lemma}[Counting phases]\label{block:packets}
+Fix an odd prime $p$. In a complementary phase fiber, also after
+restriction to a full $p$-block, primitive $p$th roots have equal
+mass when $v_p(D)$ is even. For odd valuation the mass at order $p$ is
+$(p-1)$ times the neutral mass. At fixed degree and complementary
+phases an order-$p^e$ orbit has $p^{e-1}h_p$ distinct phases, where
+$h_p=(p-1)/2$.
+Put $A=\{t\mid q:t\text{ odd prime}\}$,
+$C=\prod_{t\in A}(h_t+1)$, and
+\[
+ B(q)= C\max\bigl(\{2^{\mathbf1_{2\mid q}}\}
+               \cup\{(h_t+2)/(h_t+1):t\in A\}\bigr).
+\]
+Every nonempty fiber fixing odd-primary phases outside $A$ has
+at least $B(q)$ labels. For a set $J$ of odd primes of positive even
+valuation, at least $\sum_{p\in J}(p-1)$ nontrivial $J$-phase tuples
+occur. At every prime $p\mid D$, including two, the $p$-active mass $V_p$ satisfies
+$2pxV_p\ge(p-1)D$ for every active degree $x$ and for the degree
+of every based generator.
+\end{lemma}
+\begin{proof}
+Let $E$ project onto the chosen complementary fiber, possibly
+intersected with a full $p$-block, and put $Q=sEs^{-1}$.
+The projector $E$ commutes with the local factor by block invariance
+and commutation of distinct factors. So does $Q$, because conjugation
+by $s$ normalizes each local factor. For a unit $u$ at
+$p$, the local Bruhat identity and the vacuum torus character give
+\begin{equation}\label{eq:local-fiber-moment}
+ \frac1D\sum_{i\in E}d_i^2\theta_{i,p}^{u}
+   =(QW_pU_p^uW_p^{-1})_{00}
+   =\varepsilon_p(-u)(QW_p)_{00},
+ \qquad
+ \varepsilon_p(u)=\left(\frac up\right)^{v_p(D)}.
+\end{equation}
+Here the outer unipotents in
+$W_pU_p^uW_p^{-1}=U_p^{-1/u}W_pH_p(-u)U_p^{-1/u}$
+fix the vacuum. At even valuation the moment is fixed by all
+cyclotomic automorphisms. Trace it to $\QQ(\zeta_p)$, killing the
+higher-order roots; the unique rational relation among the $p$th
+roots equates all primitive masses. At odd valuation, averaging
+\eqref{eq:local-fiber-moment} over units gives zero on the right
+and $D^{-1}(M_0-M_1/(p-1))$ on the left, where $M_0,M_1$
+are the neutral and order-$p$ masses. Thus $M_1=(p-1)M_0$.
+
+The torus square action gives $p^{e-1}h_p$ distinct phases at
+order $p^e$. At an odd ramified prime a nonempty fiber therefore
+has at least $h_p+1$ different phases and at least $h_p+2$ labels.
+Indeed a higher orbit already has that many labels; otherwise the
+mass identity supplies a neutral phase and an active square orbit.
+Equality with $h_p+1$ labels would give $h_pv^2=(p-1)u^2$,
+or $v^2=2u^2$, for integral positive degrees. If $2\mid q$,
+every complementary fiber has at least two labels: an invariant
+coordinate line would have odd codegree, contrary to
+$v_2(f_i)=v_2(D)-2v_2(d_i)>0$.
+Refine successively by the odd ramified phases. Multiplying the
+$h_t+1$ phase counts, and using the stronger label count at any
+one prime (or at two), gives $B(q)$.
+
+For the simultaneous count, fix all phases except the $p$-phase.
+Any occurring active phase has at least $p-1$ nontrivial replacements
+in this same fiber: at order $p$, equal positive masses give all
+primitive phases; at order $p^e$, $e\ge2$, the square orbit has
+$p^{e-1}(p-1)/2\ge p-1$ phases. Vary the coordinates successively,
+keeping all other $J$-phases fixed at each step. An occurring active
+support $F\subseteq J$ therefore supplies at least
+$\prod_{p\in F}(p-1)$ distinct tuples of support exactly $F$.
+Take the maximal occurring supports. They cover $J$, since every
+$p\in J$ divides $N$ and hence occurs actively, and their sets of
+tuples are disjoint. Since
+$\prod a_i\ge\sum a_i$ for at least two integers $a_i\ge2$,
+the total is at least $\sum_{p\in J}(p-1)$, with no assumption on
+the valuations outside $J$.
+
+Finally, for a label $X$ of degree $x$, $L^0_{N_{p'}}(x_X)$
+is an integer at most $x$.
+Equality would make every fusion edge preserve the $p$-phase.
+This fails at the vacuum for an active label, and fails by
+connectedness for a based generator, so the deficit is at least
+one. The Galois mean of a nontrivial $p$-power root is
+$-1/(p-1)$ at order $p$ and zero at higher order. An unequal-phase
+pair thus contributes at most $p/(p-1)$ times its weight
+$N_{ab}^{X}d_ad_b/D$. At least one endpoint is active, and
+reciprocity bounds the sum of these weights by $2xV_p/D$.
+This proves the mass inequality, also when $p=2$.
+\end{proof}
+A packet consists of $h_p$ equal-degree labels on a square orbit.
+Degree $d$ of multiplicity $m_d$ supplies at most $n_d=\lfloor m_d/h_p\rfloor$
+packets. Suppose $p$ is odd and $v_p(D)>0$ is even, equivalently
+$p\mid M$ and $p\nmid2q$. The differences $k_d$ of the two primitive
+packet counts satisfy $|k_d|\le n_d$ and $\sum k_dd^2=0$. If
+$n_d-|k_d|$ is odd and either $<p$ or $p^2\nmid f_d$, at least
+one place is unused: further primitive packets come in pairs and
+a higher orbit costs $p$ places. Two packets alone therefore have
+equal degree. If also $2\mid q$, then
+$\sum_d(n_d+\lfloor n_d/2\rfloor)\ge6$.
+Indeed each fixed odd-phase fiber has at least two labels, and a
+two-label fiber has equal degrees by the plane rule. A higher
+$p$-orbit already supplies at least $2p$ packets. Otherwise each of
+the two primitive square classes supplies either three packets or
+two equal-degree packets, which contribute an additional unit to
+$\lfloor n_d/2\rfloor$.
+
+\begin{corollary}[Minimum ramified fibers]\label{block:min-fiber}
+At a ramified odd prime $p$, a complementary fiber of minimum
+size $h_p+2$ has degrees $u,u,(2u)^{[h_p]}$, or, only at three,
+$u,u,u$.
+\end{corollary}
+\begin{proof}
+Choose a generator $a$ of the local unit group. Its torus
+$H_p(a)$ acts as minus a permutation. Its determinant is
+one: a determinant character has odd order, because the local
+group is a quotient of $\mathrm{SL}_2(\ZZ)$, whose abelianization
+is generated by the upper unipotent, of odd order in this quotient.
+Thus the permutation has an even number of cycles. The only higher
+orbit fitting $h_p+2$ labels has $p=3$, order nine, and three
+labels; the generator makes it a single cycle, which is impossible.
+The remaining possibilities are one active square orbit and two
+neutral labels, or, at three, two active labels and one neutral
+label. In the first case the active orbit is one cycle, so the
+neutral labels are exchanged; the mass identity gives degree $2u$
+on the active orbit. In the second case the active labels are
+exchanged, and the same identity makes all three degrees equal.
+\end{proof}
+
+\begin{lemma}[Local tensor factors]\label{block:local-tensors}
+Assume $q=1$. For a set $P$ of primes of $M$, let $F$ run over
+the maximal subsets occurring together in a twist. For each
+$K\subseteq F$ one may simultaneously reserve $\prod_{p\in K}(p-1)$
+labels active within $P$ exactly on $K$ whose denominator is
+divisible by $\prod_{p\in F}p$. If a label active on $J\subset P$
+has $\ell\in P\setminus J$ dividing its denominator, a twist is
+active throughout $J\cup\{\ell\}$.
+\end{lemma}
+\begin{proof}
+Decompose the vacuum cyclic module into irreducible tensor products.
+Each factor contains a vector $v$ with the vacuum Borel character.
+At an unramified odd $p$ this character is trivial. An eigenvalue
+of order at least $p^2$ has at least $p(p-1)/2\ge p-1$
+square-unit translates. Otherwise $U_p^p=1$ on the factor.
+In $G_e=\mathrm{SL}_2(\ZZ/p^e)$ let $H$ be the normal closure of
+$U^p$, and put $K_j=\ker(G_e\to\mathrm{SL}_2(\ZZ/p^j))$.
+For $1\le j<e$, the map $1+p^jA\mapsto A\bmod p$ embeds
+$K_j/K_{j+1}$ in $\mathfrak{sl}_2(\mathbb F_p)$.
+Conjugates of $U^{p^j}\in H$ give $E_{12}$, $-E_{21}$ and
+$E_{12}-E_{21}-\operatorname{diag}(1,-1)$, which span this space.
+Hence $K_j\subseteq HK_{j+1}$; $K_e=1$ gives $H=K_1$.
+The factor therefore descends to $G=\mathrm{SL}_2(\mathbb F_p)$.
+The decomposition
+$\operatorname{Ind}_B^G\mathbf1=\mathbf1\oplus\mathrm{St}$
+\cite[\S2.5, following Proposition~2.14]{PrasadSL} makes an active
+Borel-fixed irreducible factor Steinberg. Its restriction to the
+unipotent is regular, giving $p-1$ active dimensions and a neutral
+line. At two one active and one neutral dimension suffice.
+
+Every phase occurs in the cyclic module since $sv_0$ has positive
+entries. Local phases combine independently in a tensor product,
+so distinct maximal sets $F$ require orthogonal summands. Each
+summand witnessing $F$ is supported where $\prod_{p\in F}p\mid b_i$,
+by orthogonality to the invariant coordinate lines with $p\nmid b_i$.
+Its simultaneous active and neutral spaces have the asserted product
+dimensions. Their unions of coordinate supports dominate the
+corresponding sums of dimensions, giving the reservations by Hall's
+theorem \cite{Hall}. Finally a fixed $J$-phase space without $\ell$-activity
+has scalar upper and lower $\ell$-unipotents, hence scalar Weyl.
+The line criterion forbids $\ell\mid b_i$ there.
+\end{proof}
+\paragraph{Integral Weyl columns.}
+For odd unramified primes $J$, put $F=\prod_{t\mid M,\,t\nmid q,\,t\notin J}t$
+(the product is over primes) and $z=(\prod_{p\in J}W_p)v_0$.
+Write $z'=W_J^{-1}sv_0$ for the complementary Weyl column.
+Under Galois conjugation each local Weyl acquires a torus factor.
+On $J$ the vacuum character is trivial and on the complement it
+is the character of $\sqrt q$. Thus $z,\sqrt q\,z'$ are rational.
+For either column $x$ the selecting CRT exponent $k$ gives
+$f_i|x_i|^2=L_k^0(f_ie_i)$ by Bruhat. This is integral and is
+divisible above $t$ for each complementary $t\mid f_i$, by
+\eqref{eq:rotation-entry} and $(f_ie_i)^t=f_i^{t-1}(f_ie_i)$.
+Since $q$ is square-free, $a_i=b_i z_i$ and $a'_i=\sqrt q\,b_i z'_i$
+are integers. The complementary Weyl takes $z$ to $sv_0$ while
+preserving each $J$-phase fiber $E$, whence
+\begin{equation}\label{eq:phase-column}
+ (b_i,F)\mid a_i,\qquad
+ \sum_{i\in E}d_i^2=q\sum_{i\in E}d_i^2a_i^2 .
+\end{equation}
+In each fiber, divide by the squared degree gcd. If some $b_i$ is
+divisible by $t\mid F$, the terms at maximal $v_t(b_i)$ sum to
+zero modulo $t^2$. They number at least four for $t=2$, three
+for $t\equiv3\pmod4$, and two otherwise.
+
+\begin{lemma}[Moments on a fiber]
+Let $p$ be odd and unramified. In any complementary fiber, write $J$
+for the $p$-active mass in weights $w_i=b_i^{-2}$ and $C_0$ for
+the weight at one primitive $p$th root. On the neutral labels with
+$p\mid b_i$ there are $a_i\in p\ZZ$ satisfying
+\[
+ \sum_i(1-a_i)w_i=C_0,\qquad\sum_i(a_i^2-1)w_i=J.
+\]
+\end{lemma}
+\begin{proof}
+Take $J=\{p\}$ above and use the complementary coefficients $a'_i$,
+writing them as $a_i$. They vanish at active labels and are divisible
+by $p$ where $p\mid b_i$. On singleton blocks $p\nmid b_i$ the
+local Bruhat relation gives $a_i=1$. Set $v=sv_0$, $z=W_p^{-1}v$.
+For the complementary projector $E$, the norm equality
+$\|Ez\|=\|Ev\|$ gives the second identity. The vacuum Bruhat
+identity for $s^{-1}Es$ identifies $\langle z,Ev\rangle$
+with the Galois mean of $\sum_{i\in E}w_i\theta_{i,p}/q$.
+The root means $1,-1/(p-1),0$ at orders $1,p,>p$ and equality
+of primitive masses give the first identity.
+\end{proof}
+\begin{corollary}\label{result:mixed}
+If two unramified primes $p,t$ occur together, with $p$ odd, at least
+$h(t)(p-1)$ active denominators are multiples of $pt$, where $h(2)=4$
+and $h(t)=3$ or $2$ as $t\equiv3$ or $1\pmod4$. 
+\end{corollary}
+\begin{proof}
+In a nontrivial $t$-phase, equal primitive masses or the orbit of a
+higher phase give at least $p-1$ nontrivial $p$-phases. In each
+apply \eqref{eq:phase-column} with $J=\{p\}$ at its maximal
+$t$-valuation.
+\end{proof}
+\begin{corollary}\label{result:fiber-squares}
+In square dimension simultaneous activity at three and at $p=5$ or
+$7$ requires at least $18$ or $22$ labels, respectively, active at
+one of these primes and with $3p\mid b_i$.
+\end{corollary}
+\begin{proof}
+Adding twice the first fiber moment to the second expresses $J+2C_0$
+as $\sum((1-a_i)/b_i)^2$ over the eligible neutral labels.
+In each complementary fiber meeting $p$-activity there are at least $p-1+s_p$ eligible
+labels, where $s_5=3$, $s_7=2$. Indeed a higher phase costs
+$p(p-1)/2$ labels. Otherwise each primitive phase has positive equal
+mass $C_0$. If each contains at least two labels the required count
+already holds. A singleton gives $C_0=b^{-2}$, and the neutral
+terms then express $p+1$ as a sum of rational squares. Eight is
+not a square, and six is not a sum of two rational squares
+(reduce a primitive integral representation modulo three).
+At least two nontrivial three-phases meet $p$-activity by equal
+primitive masses or the higher-phase orbit. Each gives $p-1+s_p$
+labels divisible by $3p$. Conversely at least $p-1$ nontrivial
+$p$-phases meet three-activity, and the three-fiber norm in each
+requires a further three-neutral label with $3\mid b_i$. This gives
+$2(p-1+s_p)+(p-1)$. At equality for $p=7$ the two nontrivial
+three-phases each contain six singleton primitive seven-phases and
+two seven-neutral labels. The other six are seven-active and three-neutral.
+\end{proof}
+In square dimension a $p$-phase fiber of at most two
+members has $|a_i|=1$ throughout by \eqref{eq:phase-column}.
+A vanishing coefficient on a two-label fiber would make $a^2-1$
+a nonzero rational square for an integer $|a|\ge2$. Thus without
+a $p$-power codegree there are at least $3p$ labels. If $W$ denotes
+the mass at each primitive phase and $H$ the mass at higher phases,
+$G=\sum d_i^2\theta_{i,p}=D-pW-H$, by square-unit sums.
+The vacuum Bruhat identity $|G|=D|z_0|$ gives $MF\mid G$.
+
+\begin{lemma}[Small blocks]\label{block:defectone}
+\label{cor:equal-block-size}
+A full $p$-block containing a label with $v_p(f)=1$ has two
+defect-one tame inertia orbits with equal complementary phases.
+At two it is an equal-degree pair. At odd $p$, let the sizes
+and degrees of the neutral and active orbits be $(a,u),(b,v)$.
+Then $a,b\mid p-1$, $(p-1)/2\mid b$, and $bv^2=(p-1)au^2$.
+At three the blocks have denominators $(z,z,z)$ or $(z,2z,2z)$.
+At five $(a,b,v/u)$ is $(1,4,1),(2,2,2)$ or $(4,4,2)$.
+An equal-degree defect-one block has exactly $p$ labels and a unique neutral label.
+\end{lemma}
+\begin{proof}
+Lemma~\ref{lem:conductor-one} gives two tame branches of defect
+one at odd $p$. Their phases have order dividing $p$ by
+Lemma~\ref{block:admissible}. The odd-valuation mass identity of
+Lemma~\ref{block:packets}, applied also on each complementary
+fiber, forces one neutral and one active orbit, with the same
+complementary phase and $bv^2=(p-1)au^2$.
+Tame inertia gives $a,b\mid p-1$, and square-unit covariance gives
+$h_p\mid b$. Solving this equation in rational positive $v/u$
+gives the displayed lists.
+
+At two the first branch is unramified. If the other has index
+$e=2^k$, integrality of $\tau(e_B)=1/f_1+e/f_2$ gives
+$v_2(f_2)=k+1$. Its conductor exponent is one. If $k>0$,
+Lemma~\ref{lem:row-fields} places its degree-$2^k$ field in
+$F(\zeta_{2^{k+1}})$, so the fields are equal. The latter has
+different exponent $ke$, giving conductor exponent
+$e(k+1)-ke=e>1$, a contradiction. Thus both branches are
+singletons, and the plane calculation in
+Lemma~\ref{block:admissible} gives equal degrees and exactly one
+neutral phase. For equal degrees at odd $p$ the equation is
+$b=(p-1)a$; as $b\mid p-1$, it forces $a=1$, $b=p-1$.
+\end{proof}
+\section{Small codegrees and effective rows}
+\label{sec:small-codegrees}
+One integral-trace argument controls ordinary characters and full
+equal-degree block averages. Its support and height restrictions
+exclude small codegrees and odd dimension through rank $44$ before the census.
+
+For a nonunit row of degree $n$, codegree $f$, let $c_Y$ be the
+Galois mean of $|\chi_X(Y)|^2$. The vacuum modular relation,
+orthogonality and lcm integrality give
+\begin{equation}\label{st}
+ \sqrt f\le n^{-1}\sum_Yd_Y\sqrt{c_Y},\qquad
+ \sum_Yc_Y=f,\qquad c_Y\ge(d_Y/(d_Y,n))^2\quad(c_Y>0).
+\end{equation}
+
+\begin{lemma}[Square-free codegrees]\label{result:squarefree-codegree}
+No formal codegree is square-free.
+\end{lemma}
+\begin{proof}
+For codegree one the vacuum entry exhausts the row norm, contradicting
+orthogonality. Suppose $f>1$ is square-free. Apply the local Weyls
+at the primes of $f$ in increasing order; complementary factors preserve
+the coordinate line. At each defect-one step the degree changes by
+$k^{\pm1}$, with $k^2\mid2(\ell-1)$, or $k=1$ at two, by
+Lemma~\ref{block:defectone}. Such a factor introduces no prime
+larger than $\ell$, so defect one persists at each later prime.
+Some path reaches the vacuum because
+its entry in the full $s$-column is nonzero. Thus $n$ divides a
+product of these $k$'s. The largest prime of $f$ divides none of
+those factors, and therefore occurs only once in $D=fn^2$, contrary
+to square-fullness.
+\end{proof}
+
+\subsection{Rows obtained from full equal-degree blocks}
+\begin{lemma}[A two-column Gram bound]\label{lem:congruent-rows}
+Let a Galois-stable family of $m$ orthogonal rows of cyclotomic integers have norm
+squared $f=p^a$ and vacuum entry one, and suppose they are perpendicular to the degree
+row. Suppose they vanish off a common coordinate set $F$ and are
+congruent to the degree row above $p$ on $F$. Then
+$m\le f-\lceil\sqrt p\rceil$ and, for $a\ge2$, $m\ne f-p$.
+\end{lemma}
+\begin{proof}
+Some $p$-free nonunit $Y\in F$ occurs, by degree orthogonality modulo $p$.
+Let $w,A$ be the sums of the entries and their squared moduli there.
+Both are integers and $A\ge m$ by the norm inequality. Set $k=f-m$,
+$l=f-A$. The Gram matrix of $e_0,e_Y$ after projection off the rows,
+multiplied by $f$, has diagonal $k,l$ and off-diagonal $-w$.
+It is positive definite because proportionality would give a norm ratio
+$\sqrt{l/k}\le1$, whereas the ratio of the degree components is $d_Y>1$.
+Since $w\equiv-kd_Y$, $l\equiv kd_Y^2\pmod p$, one obtains
+\begin{equation}\label{eq:saturation-gram}0<p\mid kl-w^2\le k^2.\end{equation}
+If $k=p$, then $l>0$, $p\mid l$ and $l\le p$, whence $l=p$, $w=0$.
+This holds at every $p$-free nonunit. At every other coordinate the
+row sum is divisible by $p$, contradicting degree orthogonality modulo
+$p^2$, since the vacuum sum is $p^a-p$.
+\end{proof}
+
+\begin{proposition}[Rows obtained from a defect-one block]\label{result:effective}
+Let $B$ be a full equal-degree $\ell$-block of common codegree
+$\ell p^a$, where $p\ne\ell$. It has exactly $\ell$ labels and a
+unique $\ell$-neutral label $X$. Its character
+restricted to $F=\{Y:\theta_{Y,\ell}=1\}$, extended by zero, equals
+$v_B=\ell^{-1}\sum_{i\in B}\chi_i$. These rows have squared norm $p^a$,
+are pairwise orthogonal, supported on $P_p$, and have character field
+$K_X\subseteq\QQ(\zeta_{p^a})$. Every Galois-stable family of these
+rows satisfies the hypotheses of Lemma~\ref{lem:congruent-rows}. Their vacuum Gauss identity is
+\begin{equation}
+\sum_Yd_Y\theta_Yv_B(Y)=\eta_B\sqrt{D/\ell}\,\theta_X^{-1},
+\qquad |\eta_B|=1 .
+\end{equation}
+The factor is constant on dual pairs and under odd $p$-inertia.
+\end{proposition}
+\begin{proof}
+Lemma~\ref{cor:equal-block-size} gives the size and the unique
+neutral label $X$; complementary phases are constant on $B$.
+Write $s=W_\ell W_pV$ and $c=\ell^{-1/2}\sum_{i\in B}e_i$. The projection
+of $se_0$ on $B$ spans $c$. Its inverse $W_\ell$-image is neutral,
+so $W_\ell^{-1}c$ spans $e_X$. The central square $W_\ell^2$ preserves
+that line, hence $W_\ell c\parallel e_X$. The factors of $V$ preserve it too, by
+Lemma~\ref{block:admissible}. Thus $sc\parallel W_pe_X$.
+Its vacuum entry $(sc)_0=\ell^{-1/2}\sum_{i\in B}s_{0i}>0$
+places $X$ in $P_p$ by block invariance. The $p$-factor preserves
+the $\ell$-neutral space, so $sc$ is supported on $P_p\cap F$.
+Unitarity and block invariance give
+\[
+ W_\ell(c^\perp\cap\mathbb C B)
+ =e_X^\perp\cap\mathbb C B\subseteq(\mathbb C F)^\perp,
+\]
+since $X$ is the unique neutral label in $B$. The complementary
+factors preserve the $\ell$-phase spaces. Thus
+$1_Fse_i=sc/\sqrt\ell$ for every $i\in B$; symmetry and their common
+degree give the claimed restriction. Unitarity gives its norm.
+The Galois stabilizers of $X,B,v_B$ coincide, as $s$ separates
+the block sums. Inertia at $\ell$ preserves the residue block and fixes its unique
+neutral label. Equation~\eqref{eq:row-conductor} then removes
+$\ell$ from the character conductor. Average the vacuum
+Gauss equations over $B$. The local inverse twist sum is $1\pm i$
+at two and a signed quadratic Gauss sum at odd $\ell$, each of modulus
+$\sqrt\ell$. The other factors are fixed under odd $p$-inertia.
+\end{proof}
+
+\subsection{One trace argument for ordinary and effective rows}
+An ordinary row and a full-block average will be treated together.
+Let $B$ be either a singleton nonunit label, with $\kappa=1$, or a
+full equal-degree $\ell$-block with exactly $\ell$ labels, with
+$\kappa=\ell$. Write $n>1$ for the common degree and set
+\[
+ u_B(c)=\frac1\kappa\sum_{i\in B}\chi_i(c),\qquad
+ f=\frac{D}{\kappa n^2}.
+\]
+Let $\mathcal B$ be the set of distinct Galois conjugates of $B$,
+put $H=|\mathcal B|$, and define
+\[
+ A_c=\sum_{B'\in\mathcal B}u_{B'}(c),\qquad
+ J_x=\{c:d_c=x\},\quad m_x=|J_x|,\quad
+ t_x=\sum_{c\in J_x}u_B(c).
+\]
+All sums over $x$ below run over the occurring degrees.
+The blocks in $\mathcal B$ are disjoint, so character orthogonality
+makes their averages orthogonal, each of squared norm $f$.
+If $f=p^a$, a full equal-degree $p$-block cannot occur: its ordinary
+codegree would be $p^{a+1}$, so Lemma~\ref{block:admissible} would
+make it the principal block, containing the degree-one vacuum.
+Thus the block prime is automatically different from $p$.
+
+\begin{lemma}[Integral traces and moments]
+\label{result:prime-square-traces}\label{lem:effective-block-moment}
+The numbers $A_c$ and the trace of $u_B$ on every Galois-stable
+column set are integers. In particular,
+\begin{align}
+ A_0&=H,&\sum_c A_c^2&=Hf,
+ &\sum_{c\in J_x}A_c&=Ht_x,
+ \label{eq:effective-saturated-trace}\\
+ t_1&=1,&\sum_xxt_x&=0,
+ &H\sum_x\frac{t_x^2}{m_x}&\le f.
+ \label{eq:effective-block-moment}
+\end{align}
+If $x>1$ and $(x,n)=1$, then $t_x=0$.
+The nonunit degrees in the support of $A$ have gcd one.
+\end{lemma}
+\begin{proof}
+For a singleton, integrality is Galois invariance of character traces.
+For a full $\ell$-block, $\ell A_c$ is an integer and is zero modulo
+$\ell$: each conjugate block has $\ell$ characters with a common
+residue on $x_c$. Thus $A_c\in\ZZ$. If $J$ is a Galois-stable
+column set, each $\sum_{c\in J}\chi_i(c)$ is an integer by column
+covariance. These integers have a common residue for $i\in B$;
+their sum is divisible by $\ell$, proving integrality of
+$\sum_{c\in J}u_B(c)$ as well.
+
+Galois invariance makes the class trace the same on every conjugate
+block, giving $\sum_{c\in J_x}A_c=Ht_x$.
+Orthogonality gives the other identities, and Cauchy--Schwarz on
+degree classes gives the norm bound. Coprime vanishing gives $t_x=0$
+when $(x,n)=1$, $x>1$. Finally $1+\sum_{x>1}xt_x=0$ and the class
+identity place every degree with $t_x\ne0$ in the support of $A$;
+Lemma~\ref{lem:primitive-support} gives gcd one.
+\end{proof}
+
+\begin{proposition}[Prime-square support]
+\label{prop:effective-prime-square-support}
+\label{result:prime-square-proper-support}
+Suppose $f=p^2$, and in the block case assume $\ell\ne p$.
+Then $A_c=0$ whenever $p\mid d_c$. The trace of $u_B$ on any
+Galois-stable set of $p$-divisible degrees is also zero.
+The nonunit degrees in the support of $A$ are $p$-free divisors
+of $n$, share a prime in pairs, and have gcd one. These properties
+still hold after deleting the degree $n$; thus at least three
+distinct proper nonunit degrees occur, and at least three primes
+other than $p$ divide $D$.
+
+In the ordinary case every $p$-free label lies in the principal
+block, its degree divides $n$, and there are at most $p^2$ such
+labels.
+\end{proposition}
+\begin{proof}
+An ordinary row of codegree $p^2$ is principal at $p$ and supported
+on $P_p$. In the block case, Proposition~\ref{result:effective}
+expresses $u_B$ as the restriction of a principal $p$-character to
+the $\ell$-neutral columns. Thus in both cases $u_B$ is supported
+on $P_p$, has algebraic-integer entries, and reduces to zero at every
+$p$-divisible degree. The same holds for its conjugates.
+
+Let $J$ be the Galois orbit of such a column $c$, and put
+$k=|J|$, $a=A_c$, and $u=\sum_{z\in J}u_B(z)$.
+The preceding lemma gives $a,u\in p\ZZ$. Double counting and the
+vacuum contribution to the norm give
+\[
+ ka=Hu,\qquad H^2+ka^2\le Hp^2.
+\]
+Hence $0\le au\le p^2-H<p^2$, whereas $p^2\mid au$.
+Therefore $a=u=0$. Decomposing a stable set into column orbits
+proves both vanishing assertions.
+
+Since $D=\kappa p^2n^2$ and $\kappa$ is square-free,
+$d_c^2\mid D$ implies $d_c\mid pn$; a $p$-free $d_c$ therefore
+divides the $p$-free part of $n$. Gcd one was proved in the preceding
+lemma. For two nonunit support labels $c,z$, principality gives
+$\chi_c(z)\equiv d_z\ne0$ above $p$; coprime-degree vanishing
+therefore forces $(d_c,d_z)>1$. Removing copies of $n$ preserves
+gcd one, since every remaining degree divides $n$.
+Lemma~\ref{lem:primitive-support} supplies three proper degrees
+and three primes other than $p$.
+
+Finally, for an ordinary row every $p$-free label meets it by
+principality and has degree dividing $n$. Each such entry spends
+at least one in the Galois-mean norm $p^2$, proving the last bound.
+\end{proof}
+
+\begin{lemma}[Norm four]
+\label{result:effective-four}\label{result:codegree-four}
+Neither an ordinary row nor an effective row has squared norm four.
+In particular no full equal-degree block at an odd prime $\ell$
+has common codegree $4\ell$.
+\end{lemma}
+\begin{proof}
+The three proper support degrees of the preceding proposition are
+nonzero in $u_B$, since vanishing is Galois invariant. Together with
+the vacuum they exhaust the mean norm four, so all four entries have
+modulus one and the others vanish. The Gauss identity now gives
+\[
+ 2n\le\sum_c d_c|u_B(c)|\le1+3n/2<2n,
+\]
+since each proper degree divides $n$ and $n\ge6$.
+\end{proof}
+
+\begin{lemma}[Tame order at a prime square]
+\label{result:prime-square-tame}\label{result:effective-tame}
+For odd $p$, an ordinary row of codegree $p^2$ has twist of order
+dividing $p$. The same holds for the unique $\ell$-neutral label
+of a full equal-degree block of common codegree $\ell p^2$, where
+$\ell\ne p$.
+\end{lemma}
+\begin{proof}
+Write $X$ for the row label or the neutral label of the block.
+The local order criterion gives $\operatorname{ord}(\theta_X)\mid p^2$.
+The field of $u_B$ is $K_X\subseteq\QQ(\zeta_{p^2})$, by
+\eqref{eq:row-conductor} in the ordinary case and
+Proposition~\ref{result:effective} in the block case. In both cases
+column covariance holds; for the latter it follows from
+$u_B=\chi_X\mathbf1_{\{\theta_{c,\ell}=1\}}$, since the neutral
+column set is Galois-stable.
+
+Suppose $\theta_X$ has order $p^2$. Square covariance puts
+$\QQ(\zeta_{p^2})^+\subseteq K_X$, so write
+$[K_X:\QQ]=pm$ with $m\ge(p-1)/2$. Orthogonality of the conjugate
+rows makes their wild and full Galois means $v,w$ satisfy
+$\|v\|^2=p$ and $\|w\|^2=p/m$. Wild averaging maps
+$\ZZ[\zeta_{p^2}]$ into $\ZZ[\zeta_p]$ by fixing or killing each
+root. For $\beta=\sum_{k=1}^{p-1}c_k\zeta_p^k$, the standard
+cyclotomic trace calculation gives
+\[
+ \frac{C(\beta)+(p-1)|\langle\beta\rangle|^2}{p}
+ =\frac1{p-1}\sum_{k=1}^{p-1}c_k^2.
+\]
+On a column orbit $J$, multiply by $|J|$. If $e=[\QQ(\beta):\QQ]$,
+the coefficient vector is constant on the cosets of a subgroup of
+order $(p-1)/e$, and $e\mid |J|$ by column covariance. The resulting
+quantity is therefore a nonnegative integer, positive wherever
+$w$ is nonzero. Prime-square support supplies three nonunit degree
+values in that support, besides the vacuum. Summing over column
+orbits yields
+\[
+ 4\le\frac{\|v\|^2+(p-1)\|w\|^2}{p}
+ =1+\frac{p-1}{m}\le3,
+\]
+a contradiction.
+\end{proof}
+
+\begin{lemma}[Height at a prime square]\label{result:height}
+An ordinary row of codegree $p^2$, or an effective row from a full
+equal-degree $\ell$-block of common codegree $\ell p^2$, has degree
+$n$ prime to the odd prime $p$; here $\ell\ne p$.
+Consequently a denominator $p$ in square dimension, or in such a
+block at dimension $\ell M^2$, forces $p\Vert M$.
+\end{lemma}
+\begin{proof}
+Let $A$ be the integral sum of the $H$ conjugate rows. Its vacuum
+entry is $H$ and its squared norm is $Hp^2$. Its support degrees
+divide the $p$-free part of $n$, and all support twists are
+$p$-primary. These facts follow from prime-square support and the
+local row criterion; in the block case the restriction has already
+removed the $\ell$-active columns.
+
+By the tame-order lemma the row twists $\phi_j$ are either all one
+or all primitive $p$th roots in one square class. Summing the Gauss
+identities gives
+\begin{equation}\label{eq:height-trace-gauss}
+ \sum_c d_c\theta_c A_c=\eta pn\sum_j\phi_j^{-1},\qquad |\eta|=1.
+\end{equation}
+For an ordinary row $\eta=\gamma^3$ is the dyadic anomaly, hence is
+fixed by the odd inertia group at $p$. For an effective row,
+Proposition~\ref{result:effective} gives this invariance, and all
+conjugate blocks can be reached by $p$-inertia because
+$K_X\subseteq\QQ(\zeta_{p^2})$; hence the same $\eta$ occurs
+throughout the sum.
+
+Suppose $p\mid n$. If all $\phi_j=1$, take absolute values in
+\eqref{eq:height-trace-gauss}. Otherwise first average it over
+$p$-inertia with the quadratic character modulo $p$. This kills
+one and roots of order greater than $p$, and sends $\zeta_p^k$ to
+$\left(\frac kp\right)\tau/(p-1)$ for the nonzero quadratic Gauss
+sum $\tau$. The inverse row twists have one sign, so this common
+factor cancels. In both cases the integral norm budget gives
+\[
+ pnH\le H+\frac np\sum_{c\ne0}|A_c|
+ \le H+\frac np(Hp^2-H^2)<pnH:
+\]
+every nonvacuum support degree is at most $n/p>1$, and
+$|A_c|\le A_c^2$.
+Thus $p\nmid n$. In the denominator formulation $M=pn$.
+\end{proof}
+
+\subsection{Consequences for small codegrees}
+\begin{lemma}[Exclusion of codegree nine]\label{result:codegree-nine}
+No formal codegree equals nine.
+\end{lemma}
+\begin{proof}
+The vacuum codegree has at least three prime divisors. If a nonunit
+has degree $n$ and codegree nine, then $D=9n^2$ and
+$3\nmid n$ by Lemma~\ref{result:height}. Every $3$-active label
+has $3\mid f_c$, hence $3\nmid d_c$, and therefore has pure
+$3$-power twist by Lemma~\ref{block:admissible}. Thus three is
+isolated and occurs once in $\sqrt D$.
+
+Apply the valuation-one Weyl identities of Lemma~\ref{result:weyl},
+whose proof requires only square dimension, not the rank bound or
+even dimension. For $p=3$ they give $j\in\{1,2\}$ and
+\[
+ \sum_{Y\ne0}\left(a_Y^2-\frac{d_Y}{n}a_Y\right)
+ =j(3-j)-\frac{\epsilon j}{n}\le2+\frac2n.
+\]
+Every nonzero coefficient is at a degree dividing $n$, so every
+term on the left is nonnegative. Prime-square support supplies
+three distinct proper $3$-free degrees, with nonzero integral
+coefficients $a_Y$; each contributes at least $1-d_Y/n$.
+Their indices $n/d_Y$ are distinct integers greater than one and
+prime to three, so their reciprocal sum is at most
+$1/2+1/4+1/5$. The left side is therefore at least $41/20$.
+The same support result gives $n\ge2\cdot5\cdot7=70$, whereas
+$2+2/n<41/20$, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{result:small-effective}
+At codegree $4\ell$, where $\ell$ is an odd prime, the degree
+multiplicity is one of $h,2h,\ldots,7h$, with
+$h=(\ell-1)/2$, and no full $\ell$-block containing such a
+label has equal degrees.  At codegree eighteen the degree
+is prime to three, its multiplicity is at most ten, and at
+least four dimension primes occur.
+\end{lemma}
+\begin{proof}
+Let $n$ have codegree $4\ell$, so $D=\ell(2n)^2$.
+Every degree divides $2n$.  A larger degree would have
+denominator one and hence the forbidden prime codegree
+$\ell$.  Thus $n$ is a greatest degree.
+
+An equal block is excluded by Lemma~\ref{result:effective-four}.
+If a degree-$n$ label were $\ell$-neutral, let $a,b$ and
+$n,v$ be the neutral and active branch sizes and degrees
+of its full defect-one block.  The local shape theorem gives
+\[
+ b v^2=(\ell-1)a n^2,
+ \qquad a,b\mid\ell-1,
+ \qquad v\le n.
+\]
+Since $a\ge1$ and $b\le\ell-1$, equality forces
+$a=1$, $b=\ell-1$, and $v=n$, producing the excluded equal
+block.  Every degree-$n$ label is therefore active.  Square
+covariance makes its total multiplicity $m$ divisible by $h$.
+The blocks containing these labels have total mass
+$mn^2\ell/(\ell-1)$.  They omit the vacuum, since principal
+$\ell$-height excludes a codegree of $\ell$-valuation one.
+Consequently
+\[
+ \frac{mn^2\ell}{\ell-1}<D=4\ell n^2,
+\]
+so $m<4(\ell-1)=8h$, proving the asserted list.
+
+At codegree eighteen the dyadic blocks are equal pairs, and
+effective height gives $3\nmid n$. An effective row meets their
+$m/2$ neutral degree-$n$ labels by principality. The vacuum and
+three proper degrees supplied by prime-square support use at least
+four further units of mean norm. Thus $1+m/2+3\le9$, so $m\le10$;
+the same support proposition supplies three primes besides three.
+\end{proof}
+
+\begin{corollary}\label{cor:quinary-height}
+For $D=5M^2$ with $9\mid M$, every denominator-three label lies
+in an unequal quinary block. Each such block has equally many
+denominator-three and denominator-six labels.
+\end{corollary}
+\begin{proof}
+The degree is $n=M/3$, divisible by three, and its codegree is
+$45=5\cdot3^2$. An equal quinary block would contradict
+Lemma~\ref{result:height}. In the unequal alternatives of
+Lemma~\ref{block:defectone}, the two degrees have ratio two
+and equal multiplicities. The larger degree cannot be $2n$,
+since $2n\nmid M$. Thus the degrees are $n,n/2$, with
+denominators three and six, respectively.
+\end{proof}
+
+\subsection{The odd-dimensional branch}
+\begin{lemma}[Reduction to even dimension]\label{general:odd-small}
+If $r\le44$, then $D$ is even.
+\end{lemma}
+\begin{proof}
+Suppose $D=qM^2$ is odd and let $B$ be the least nonunit denominator.
+All denominators are odd, and
+\begin{equation}\label{eq:odd-least-denominator}
+ qB^2\le r-2\le42.
+\end{equation}
+If $B=1$, its codegree $q$ is square-free, impossible. Thus $B\ge3$
+and $q\in\{1,3\}$.
+
+For $q=1$, codegree nine is excluded, so $B=5$. Prime-square support
+at codegree $25$ supplies three dimension primes other than five.
+There are therefore at least four odd dimension primes. The
+phase-counting lemma gives at least
+$(3-1)+(5-1)+(7-1)+(11-1)=22$ nontrivial phase tuples.
+Duality preserves twists and has no nonunit fixed point in odd
+dimension. Each of these tuples contains at least two labels;
+with the vacuum this gives $r\ge45$.
+
+For $q=3$, every denominator is at least three. Choose two distinct
+dimension primes $p<t$ different from three; they satisfy $p\ge5$
+and $t\ge7$. The phase-counting lemma gives at least
+$(p-1)+(t-1)\ge10$ nontrivial $(p,t)$-phase tuples, each containing
+at least $B(3)=3$ labels. Thus $s\ge30$ labels are active at $p$ or
+$t$. Their codegrees $3b_i^2$ are divisible by the active prime,
+so their denominators are at least five. Including the vacuum,
+\[
+ 3=\sum_i b_i^{-2}\le\frac{r-s}{9}+\frac{s}{25}
+ \le\frac{14}{9}+\frac{30}{25}<3.\qedhere
+\]
+\end{proof}
+
+
+
+\section{Weyl columns and multiplicity bounds}
+\label{sec:square-structure}
+The square-dimensional arguments use rational local Weyl columns to
+turn phase information into integer norm budgets. The component-column,
+sparse-activity and valuation-one identities below require only $q=1$;
+in particular their use in the preceding codegree-nine proof is
+independent of the reduction to even dimension. From the prime-denominator
+proposition onward we impose $r\le44$, hence $D$ is even.
+The cyclotomic cancellation and codegree-eight arguments also allow $q>1$.
+
+\subsection{Weyl columns in square dimension}
+Assume $q=1$. Join two primes when they divide the order of a common
+twist. We call the connected components the \emph{twist components}.
+On a nontrivial phase space of one component, each complementary
+unipotent acts by its vacuum scalar. The whole complementary group
+preserves that phase space, so every conjugate has the same scalar.
+Bruhat makes the complementary Weyls scalar as well. The local line
+criterion therefore places the active codegrees on that component.
+
+\begin{lemma}[Component columns]\label{result:component-column}
+Let $J$ be a nonempty union of odd twist components, $W=W_J$, $w=Wv_0$.
+Write $M_J$ and $u_i$ for the $J$-parts of $M$ and $b_i$,
+respectively. Then $\epsilon=\gamma^3=\pm1$ and $g=1-w_0$ obeys
+\[
+ g=\sum_{\theta_{i,J}\ne1}b_i^{-2}
+     \left(1-\frac{\mu(m_i)}{\varphi(m_i)}\right)>0,\qquad
+ (M/M_J)(M_Jg)\equiv-\epsilon\pmod {M_J},
+ \quad m_i=\operatorname{ord}(\theta_{i,J}).
+\]
+Its reduced denominator is $M_J$. At $i\ne0$,
+$\epsilon w_i=A_i/u_i$ with $|A_i|<u_i$ and
+$A_i(b_i/u_i)\equiv1\pmod{u_i}$. When $b_i$ is supported on $J$,
+$\epsilon w_i=1/b_i$. Moreover
+\begin{equation}\label{eq:component-norm}
+ \sum_{i\ne0}w_i^2=2g-g^2,\qquad
+ \sum_{i\ne0}w_i/b_i=g(\epsilon+1/M).
+\end{equation}
+For $J=\{p\}$ the principal $p$-block is $\{i:p\mid b_i\}$.
+\end{lemma}
+\begin{proof}
+The integral Weyl column calculation preceding
+\eqref{eq:phase-column}, specialized to $q=1$, makes both $Wv_0$
+and the complementary column $Vv_0$ rational, with integral
+coordinates after multiplication by $b_i$. Also $W^{-1}v_0=Wv_0$,
+since $W^2$ is a torus fixing the vacuum.
+
+Let $m$ select $J$ by the Chinese remainder theorem. Up to diagonal
+roots of unity, $w_i$ is the $i$th coordinate of
+$sT^ms^{-1}v_0$. Subtracting the untwisted coordinate
+expresses it through
+$\sum_Y(\theta_{Y,J}-1)\chi_Y(i)/f_Y$.
+Only $J$-active labels occur, whose codegrees are supported on $J$.
+Thus $w_i$ is integral outside $J$; the complementary column is
+integral at every prime of $J$.
+
+Let $E$ be the span of the local translates of all nontrivial
+$J$-phase spaces. The preceding scalar argument gives
+$V=\gamma^3 I$ on $E$ and $W=I$ on $E^\perp$.
+Thus $(W-I)(V-\gamma^3I)=0$ and
+\begin{equation}\label{eq:split-component-column}
+ s=WV=V+\gamma^3(W-I).
+\end{equation}
+On an active coordinate, $s_{i0}=\gamma^3w_i\ne0$;
+rationality makes $\epsilon=\gamma^3$ a sign.
+The vacuum Bruhat identity is
+$w_0=\sum_i\theta_{i,J}/b_i^2$. Taking its Galois mean gives
+the formula for $g$, and activity makes $g>0$.
+
+At the vacuum, \eqref{eq:split-component-column} reads
+$1/M=(Vv_0)_0-\epsilon g$. Since $g$ has denominator dividing
+$M_J$ and $(Vv_0)_0$ is integral at its primes, reduction gives
+$(M/M_J)(M_Jg)\equiv-\epsilon\pmod{M_J}$; in particular the
+denominator is exactly $M_J$. Similarly $b_iw_i\in\ZZ$ and
+local integrality give $\epsilon w_i=A_i/u_i$ and the displayed
+coordinate congruence. The vacuum entry $w_0$ is nonzero, so
+unitarity gives $|A_i|<u_i$ for $i\ne0$. If $b_i$ is supported
+on $J$, every complementary factor preserves the $i$-line, so
+$(Vv_0)_i=0$ and $\epsilon w_i=1/b_i$.
+
+For $J=\{p\}$ the nonzero coordinates with $p\mid b_i$ belong
+to $P_p$ by block invariance; the reverse inclusion follows from
+principal height. Finally $\|w\|^2=1$ and
+$\langle(W-I)v_0,sv_0\rangle=\epsilon g$ give
+\eqref{eq:component-norm} after removing the vacuum coordinate.
+\end{proof}
+
+\begin{corollary}\label{result:mixed-neutral-rank}
+With at least two twist components, at least three distinct nonunit
+degrees occur on twist-one labels whose denominators meet two
+components.
+\end{corollary}
+\begin{proof}
+Apply Lemma~\ref{block:witness} to the partition by components.
+An active label has its entire codegree supported on its own component.
+\end{proof}
+
+At an isolated odd prime $p$, let $E$ be the reciprocal-square
+mass of its $h$ active labels, all of denominator at least $B$. The
+active entries use $E$ of the squared norm $2g-g^2$, where
+$0<g\le pE/(p-1)$. On a mixed denominator with $p$-part $u_i>1$
+the entry has magnitude at least $1/u_i$. Thus
+\begin{equation}\label{eq:weyl-mixed-mass}
+ \sum_{i\ne0:\ 1<u_i<b_i}u_i^{-2}
+       <\frac{p+1}{p-1}\frac{h}{B^2}.
+\end{equation}
+
+\begin{lemma}[Sparse activity]\label{result:activity-height-gap}
+If $h<p(p-1)$ and $p^a$ is the largest active denominator, then
+\begin{equation}\label{eq:sparse-height}v_p(M)=2a-1.\end{equation}
+Each nontrivial $p$-part of a nonunit denominator is at least the
+least active denominator $B$.
+\end{lemma}
+\begin{proof}
+At the largest level where the multiplicities of the two primitive
+square classes differ, their difference is divisible by $p^2$ by
+equality of their masses. This costs at least $p^2(p-1)/2>h$ labels.
+Thus all levels are balanced. A higher orbit has size at least
+$p(p-1)/2$, so at most one occurs, at order $p^2$. At each level
+$p^i$ the charge (its contribution to $g$) is $pc_i/p^{2i}$, where
+$c_i=h_{i,1}/(p-1)+h_{i,>}/p$, with counts at order $p$ and above.
+Balance and orbit sizes give $c_i\in\ZZ$ and $(p-1)c_i\le h$.
+In particular $0<c_a<p$, so the highest level is the unique term
+of lowest valuation. The denominator of $g$ proves \eqref{eq:sparse-height}.
+
+Write $h=(p-1)j+p(p-1)k/2$, where $k=0$ or $1$. Then
+$j\le p-1$ or $(p-1)/2$, respectively, so
+$2g-E\le((p+1)j+p(p-1)k/2)/B^2\le(p^2-1)/B^2$.
+An inactive denominator with $p$-part $1<u<B$ would use at least
+$1/u^2\ge p^2/B^2$ of the remaining norm $2g-g^2-E$.
+\end{proof}
+
+\begin{lemma}[Valuation one]\label{result:weyl}
+Suppose $p\Vert M$ is odd and isolated, and set $n=M/p$. The
+$p$-active labels are of degree $n$. Each primitive phase has the
+same multiplicity $0<j<p$. Off the vacuum set $a_i=p\epsilon(w_p)_i$.
+Then
+\begin{equation}
+ a_i\equiv d_i/n,\quad nj\equiv-\epsilon\pmod p,\qquad
+ \sum a_i^2=2pj-j^2,\quad \sum (d_i/n)a_i=pj+\epsilon j/n .
+\end{equation}
+The nonzero coefficients occur exactly at $p$-free degrees. Their
+proper nonunit degrees have gcd one and share a prime in pairs.
+\end{lemma}
+\begin{proof}
+An active codegree is supported on $p$, and $p\Vert M$ makes it
+$p^2$. Thus every active degree is $n$. Its phase is primitive by
+Lemma~\ref{result:prime-square-tame}; equal primitive masses give
+the same positive multiplicity $j$ at each phase.
+Lemma~\ref{result:component-column} gives
+$g=(p-1)j\,p^{-2}(1+1/(p-1))=j/p$, without a bound on $j$.
+Its vacuum congruence gives
+$nj\equiv-\epsilon\pmod p$, and its coordinate formula and
+moments give all the displayed identities. The coordinate bound
+$|a_i|<p$ and the congruence show that $a_i\ne0$ exactly when
+$p\nmid d_i$.
+
+Prime-square support gives at least three distinct proper degrees
+there. Removing the $(p-1)j$ active coordinates, whose coefficients
+are one, leaves squared norm $j(p+1-j)>0$. Hence $j\le p$, and
+the vacuum congruence excludes $j=p$. The gcd and pairwise-prime
+assertions are Proposition~\ref{result:prime-square-proper-support}.
+\end{proof}
+
+\begin{proposition}[A prime denominator]\label{result.One-packet}
+\label{result:square-prime-support}
+Under the standing bound $r\le44$, if a prime denominator $p$ occurs then $p\ge5$, $p\Vert M$ and
+$p$ is isolated. At least four primes divide $M$, and every $p$-active
+label has denominator $p$. In the notation of Lemma~\ref{result:weyl}, $j$ is
+a proper divisor of $p-1$ and exactly $pj$ labels have degree $n$.
+Their $j$ neutral members form a single Galois orbit. At every
+proper nonunit $p$-free degree let $k_Y=n/d_Y$. Then
+\[
+ \sum a_Y^2=j(p-j),\quad \sum a_Y/k_Y=\epsilon j/n,\quad
+ k_Ya_Y\equiv1\pmod p,\quad \lcm_Y k_Y=n .
+\]
+For
+each fixed primitive phase, with label set $A$, and each neutral nonunit $Y$,
+\begin{equation}\label{eq:packet-trace}
+ \sum_{X\in A}\chi_X(Y)=-\epsilon a_Y.
+\end{equation}
+For a neutral $p$-inertia orbit of length $h\le(p-1)/2$ one has
+$j\mid h a_Y$.
+\end{proposition}
+\begin{proof}
+Codegrees four and nine are excluded, so $p\ge5$. The height bound
+(Lemma~\ref{result:height}) gives $p\Vert M$. Every active label
+has $p$-free degree, whence $p$-primary twist by the prime-power
+row rule. Prime-square support supplies three dimension primes other
+than $p$. Lemma~\ref{result:weyl} now gives the active denominators
+and local level $p$.
+All $m$ coefficients of degree $n$ equal one by the pure-denominator
+identity of Lemma~\ref{result:component-column}.
+Put $H=j(p-j)$ and $z=pj-m$. After removing this class,
+\begin{equation}\label{eq:weyl-cost}
+ \sum a_Y^2=H+z,\qquad \sum a_Y/k_Y=z+\epsilon j/n,\qquad
+ -\frac{H+z}{p-1}\le z+\epsilon j/n\le\frac{H+z}{p+1}.
+\end{equation}
+The bounds use $k_Ya_Y\equiv1\bmod p$ and $k_Y>1$.
+
+Write $Q$ for the neutral projector and $u=\sum_{X\in A}v_X$.
+The phase projection of $W_pv_0$ is $\epsilon u/p$. Thus $u$
+lies in the Steinberg summand of the local vacuum cyclic module,
+a quotient of the permutation module on $\mathbb P^1(\mathbb F_p)$,
+whose nonconstant part is irreducible by double transitivity. The Steinberg neutral line
+is spanned by $g=Q(W_p-I)v_0$, with $g_0=-j/p$. The complementary
+Weyl is scalar $\epsilon$ on $u$, so $Qsu$ lies on this line.
+Its vacuum entry $j/p$ gives $Qsu=-g$, proving \eqref{eq:packet-trace}.
+
+For an inertia orbit $O$ of neutral labels of degree $d$ and
+size $h\mid p-1$, put $b_X=\sum_{Y\in O}\chi_X(Y)$.
+Torus covariance on the vacuum Weyl column makes $a_Y$ constant on $O$.
+The $b_X$ are integers since the active row fields lie in $\QQ(\zeta_p)$,
+and are all $hd\bmod p$ by principality. At each fixed primitive
+phase their $j$-term sum is $-\epsilon h a_Y$.
+If $j\nmid h a_Y$, at least $j-1$ pairs differ by at least $p$,
+so the variance identity gives a squared sum of at least
+$((h a_Y)^2+(j-1)p^2)/j$. Summing over the $p-1$ primitive phases,
+unitarity bounds the total by $hp^2-h^2(d/n)^2$.
+Thus $j\mid h a_Y$ for $h\le(p-1)/2$.
+If $d=n$, $a_Y=1$, $h=p-1$, the opposite assumption would give
+$(p-1)^2+(j-1)p^2\le j(p^2-p+1)$, hence $j\le2$, but both possible values divide
+$p-1$. Consequently every such $h$ is divisible by $j$, and $j\mid m$.
+
+By \eqref{eq:weyl-cost}, $|z|<2j$. At $z=\eta j$, $\eta=\pm1$,
+its signed bound forces $\epsilon=-\eta$ and $jn\le p+\eta$,
+hence equality by $jn\equiv\eta\bmod p$ and $n>2$.
+Equality in the bound gives $a_Y=-\epsilon j d_Y$, contrary to
+\eqref{eq:packet-trace} and $|\chi_X(Y)|<d_Y$. Thus $m=pj$.
+The $j$ neutral members form one inertia orbit, so $j\mid p-1$.
+If $j=p-1$, a proper orbit $h<j$ costs
+$ha_Y^2\ge j^2/h>j$ by divisibility, while $h=j$ alone exhausts
+the budget $H=j$. At least three proper degrees occur, so $j<p-1$.
+\end{proof}
+
+\begin{lemma}[Pure denominators and minimal activity]
+\label{result:pure-denominators}\label{result:packet-idempotent}
+An isolated odd prime $p$ has at least $p$ nonunit labels of pure
+$p$-power denominator. If $p\ge5$, denominator $p$ is absent and
+at most $2(p-1)$ nonunit labels have pure $p$-power denominator,
+exactly $p-1$ labels are active. Whenever exactly $p-1$ labels are
+active, they have a common denominator $B$ and $M_p=B^2/p$;
+moreover:
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item If $B\ne p$ and fewer than $p(p-1)$ nonunit labels have
+pure $p$-power denominator, exactly $p$ labels have denominator $B$.
+\item If $B=p$, exactly $p$ labels have denominator $p$, and all
+of their rows take the value $-\epsilon a_Y$ at every proper
+$p$-free label $Y$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+A present denominator $p$ already supplies $pj\ge p$ pure labels
+by Proposition~\ref{result.One-packet}. Otherwise there are at least
+$p-1$ active labels; only equality needs consideration. Equality
+forces one label at each primitive phase, all at a common denominator
+$B\ge p^2$. Thus $g=p/B^2$ and $M_p=B^2/p$.
+The remaining Weyl norm is less than $(p+1)/B^2$, so no inactive
+pure denominator is smaller than $B$.
+
+Let $H=B^2\sum b_i^{-2}$ over the inactive pure nonunits.
+On a mixed denominator $uk$, where $u>1$ is its $p$-part,
+Lemma~\ref{result:activity-height-gap} gives $u\ge B$, while
+$|A_i|k\ge u-1$. Hence $|w_i|/b_i\le w_i^2/(B-1)$.
+Subtracting the pure contributions in \eqref{eq:component-norm} gives
+\begin{equation}\label{eq:packet-shell}
+ |1-H+\epsilon p/M|
+ \le\bigl(p+1-H-(p/B)^2\bigr)/(B-1).
+\end{equation}
+Since $B\ge p^2$ and $M\ge6B$, this gives
+\[
+ \left(\frac{p-1}{p}\right)^2<H<2.
+\]
+The positive lower bound supplies an inactive pure label. Under
+(i) there are fewer than $(p-1)^2$ such labels; if all were away
+from $B$, each would contribute at most $1/p^2$, contradicting
+the lower bound. The upper bound permits exactly one at $B$.
+
+For (ii), Proposition~\ref{result.One-packet} gives $j=1$ and a
+unique neutral member $X$ of degree $n=M/p$. The active rows have
+the asserted values by \eqref{eq:packet-trace}. For the neutral row
+no further field statement is needed. The packet trace at $X$ gives
+$\chi_Z(X)=-\epsilon$ for every active $Z$, while $\chi_Z(0)=1$.
+Thus the vector $v_X+\epsilon v_0$ and its $W_p$-image both vanish
+on the active coordinates. The upper and conjugate lower unipotents
+therefore fix this vector, and so does $W_p$. Hence
+\[
+ (W_p-I)v_X=-\epsilon(W_p-I)v_0.
+\]
+The complementary Weyl acts by $\epsilon$ on the $X$-line by
+the local row criterion and Bruhat. Applying
+\eqref{eq:split-component-column} at a proper nonunit $Y$ gives
+$\chi_X(Y)=-p w_Y=-\epsilon a_Y$.
+
+For the additional activity claim, a higher phase would require
+$p(p-1)/2>2(p-1)$ labels. Primitive balance at each level makes
+the active count $p-1$ or $2(p-1)$. In the latter case every pure
+nonunit is active. Let $E>0$ be their mass and $B\ge p^2$ their
+least denominator. Then $g=pE/(p-1)$ and $M\ge6B$. The same mixed
+moment estimate applied to \eqref{eq:component-norm} gives
+\[
+ \frac{E}{p-1}\left(1-\frac pM\right)
+ \le\frac{(p+1)E/(p-1)-g^2}{B-1},
+ \quad\text{so}\quad
+ 1-\frac pM<\frac{p+1}{B-1}\le\frac1{p-1},
+\]
+contrary to $1-p/M\ge1-1/(6p)>1/(p-1)$.
+\end{proof}
+
+\subsection{Cyclotomic cancellation and multiplicity}
+Here $q$ is arbitrary again; only the standing rank bound is retained.
+\begin{lemma}\label{result:coupled-gap}
+Let $A$ be a sum of an even number of roots of two-power order. If $A\ne0$, then $C(A)\ge2$.
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item If $B$ is a sum of at most $k$ roots, $u>k/2$ is rational,
+and $(A,B)\ne(0,0)$, then $C(uA+B)\ge\min\{1,2(u-k/2)^2\}$.
+\item Suppose the roots in $B$ have orders supported on $\{2,3\}$.
+If $B$ has at most eight terms and $9A+4B$ is a rational linear
+combination of roots with total absolute coefficient less than two,
+then $A=B=0$.
+\item If $B$ as in \textup{(ii)} has at most five terms, $E$ has zero
+or two dyadic terms, and the same coefficient bound for $36A+16B+9E$
+is less than six, then $(A,B,E)$ is zero or $(0,-\eta,2\eta)$ for
+a dyadic root $\eta$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Use the prime-power averaging identity in the proof of
+\cite[Lemma~5.2.1]{CMSCyclotomic}, which does not require the
+integer to be real. In a dyadic cyclotomic field its
+integral power basis is orthonormal for $C$. The coefficient vector
+$a$ of $A$ has even sum, so $C(A)=\|a\|_2^2\ge2$ when $A\ne0$.
+Normalized trace onto this field sends $B$ to a vector of
+$\ell^1$-norm at most $k$. If $a$ has $m\ge2$ nonzero coordinates,
+Cauchy--Schwarz gives
+$C(uA+B)\ge(um-k)^2/m\ge2(u-k/2)^2$; for $m=1$ it gives
+$(2u-k)^2$, and for $A=0$ use $C(B)\ge1$. This proves (i).
+
+For (ii)--(iii), a nondyadic $B$ has squared distance at least $3/4$
+from the dyadic field. Indeed the higher cubic layers are orthogonal,
+and $P+Q\zeta_3$ has orthogonal remainder of norm $3C(Q)/4$.
+The resulting bounds $12$ and $192$ exceed $C(Z)<4$ and $C(Z)<36$
+for the respective displayed combinations $Z$. Thus $B,Z$ are
+dyadic integers; write $a,b,e,z$ for their integral coefficient vectors.
+
+In (ii), $\|z\|_1<2$ and the even coordinate sum force $z=0$.
+Hence $A=4\delta$, $B=-9\delta$ for an algebraic integer $\delta$.
+All conjugates of $\delta$ have modulus at most $8/9$, so $\delta=0$.
+
+In (iii), $36a+16b+9e=z$, $\|b\|_1\le5$ and $\|z\|_1<6$.
+Coordinates with $e=z=0$ vanish in $a,b$. If $e=0$, a nonzero $z$
+has one coordinate $\pm4$, forcing the sole nonzero $a$-coordinate
+odd, a contradiction. If $e$ has one coordinate $2$ after a sign
+change, then $z$ has only that coordinate, equal to $\pm2$.
+The even sum of $a$ gives $9a_j+4b_j=-4$, hence $a_j=0$, $b_j=-1$.
+If $e$ has two coordinates of magnitude one, the corresponding
+absolute $z$-values are $(1,1)$ or $(1,3)$. The congruence
+$16b_j\equiv z_j-9e_j\pmod{36}$ requires respectively
+$|b_j|\ge4$ or $3$, contradicting $\|b\|_1\le5$.
+\end{proof}
+
+Equality in $\langle |z|^2\rangle\ge1$ for a nonzero cyclotomic integer
+holds precisely for roots of unity. For a row principal at two, if all its entries on an odd-degree
+class of size $s$ have modulus one, their sum is an integer of absolute value
+at most $s$ and parity $s$. It is therefore a sum of $s$ signs. If it
+equals $\pm s$, every entry equals that sign.
+
+\begin{lemma}\label{result:saturation}
+At degree $n$ of prime-power codegree $f=p^a$, the multiplicity bounds of Lemma~\ref{lem:congruent-rows}
+apply. For odd $n$ and dyadic $f$ one has $m\le f-6$ at $f=8$
+and $m\le f-8$ at $f\ge16$. For odd $n$ at $f=16$, either $\omega(n)=3$ or $r<38$ implies $m\le6$.
+\end{lemma}
+\begin{proof}
+Use Lemma~\ref{block:admissible} for the first assertion. Suppose
+$f-m\le5$ at eight or $f-m\le7$ at $f\ge16$. Every even hit costs
+at least $4m\ge f$ in its column, by lcm integrality, besides the
+vacuum. Thus $P_2$ is exactly the odd-degree set, all of whose degrees
+divide $n$. Its mass is integral at two, so $8\mid |P_2|$, since
+odd squares are one modulo eight. The proper nonunit hit degrees have
+gcd one and are pairwise noncoprime. Hence at least three distinct
+ones occur. In particular $f-8<|P_2|\le f$. Thus $|P_2|=f$ and
+every entry is a root of unity.
+
+Put $h=f-1-m\in\{3,4,5,6\}$. Degree orthogonality has the form
+$1+nt+\sum_{i=1}^h\epsilon_i a_i=0$, with
+$t\equiv m\pmod2$, $3\le a_i\le n/3$ and $n\ge15$.
+If $h$ is odd, then $t=0$. Two sign solutions differ in an even
+number of positions; four differences would leave a signed degree
+$-1$, and two differences only exchange equal degrees. Thus each
+proper degree class has a fixed signed sum $t_b$, with
+$\sum b t_b=-1$. Consequently $\sum|t_b|\ge3$: one signed
+degree cannot equal $-1$, and two would force coprime proper degrees.
+Bessel and Cauchy--Schwarz give
+\[
+ m(1+9/h)\le m\left(1+\sum_b t_b^2/s_b\right)\le f,
+\]
+which is impossible for $h=3,5$ in the asserted ranges.
+
+If $h$ is even, then $t$ is odd. At least three proper degrees are
+distinct, so at most $h-2$ positions have degree $n/3$, and the
+other two have degree at most $n/5$. Applying Bessel to the degree
+vector restricted to the vacuum and proper positions gives
+\[
+ \frac mf\le\frac{1+\sum_i a_i^2}{n^2}
+ \le\frac1{225}+\frac{h-2}{9}+\frac2{25}
+ <\begin{cases}3/8,&h=4,\\9/16,&h=6.\end{cases}
+\]
+But $m=f-1-h$ gives the opposite weak inequality, since $f\ge8$
+when $h=4$ and $f\ge16$ when $h=6$.
+
+For the final bound assume $m\ge7$. Again $4m>16$ gives the same
+sixteen odd labels. Four odd primes would reserve at least
+$2+4+6+10$ more labels, so precisely three occur under either
+hypothesis. The proper labels omitting each of these primes form
+three disjoint nonempty sets. On a set omitting $p$, its signed
+degree sum is $-1\pmod p$. On one or two labels this fixes the
+signs, since changing both negates the sum. Actual entries are
+fixed as well. Two fixed columns would give $3m\le16$. With at
+most eight proper positions the remaining possibility includes a
+singleton and a triple. On a triple two solutions differ in exactly
+two positions, exchanging equal residues after orienting them up to
+sign. Thus each oriented residue class has fixed sum. At least one
+is nonzero. Projection onto the vacuum, singleton and these class
+lines gives $m(2+1/3)\le16$.
+\end{proof}
+
+\begin{lemma}[Exclusion of codegree eight in small rank]\label{result:codegree-eight}
+The greatest degree $x$ cannot have codegree eight in rank at most $44$.
+\end{lemma}
+\begin{proof}
+Here $D=8x^2=2M^2$. Its row meets all odd labels, with degrees dividing
+$x$. Their number is divisible by four. If $x$ is odd this is the
+whole support, with at least three distinct proper divisors, whence
+$x\ge105$. There are eight entries, all roots of unity. There are
+$m\le2$ maximal labels by Lemma~\ref{result:saturation}. At $m=1$ the
+vacuum Gauss bound would give $\sqrt8\le1/x+1+4/3+1/5+1/7$.
+At $m=2$ each maximal row field lies in $\QQ(\zeta_8)$ and has
+at most two conjugates, so its root entries belong to $\{\pm1,\pm i\}$.
+The rows are rational or complex conjugate, hence agree or oppose at
+each hit. In each row the two maximal entries have even integral sum,
+zero since all other degrees total at most $1+5x/3<2x$.
+By symmetry both maximal hits belong to the half-difference.
+Row orthogonality gives four hits in each half-row. Degree orthogonality
+on the half-difference makes its two proper degrees equal to some $y$.
+The half-sum has three proper degrees with signed sum $-1$. A repeated
+degree $a$ would force the third to be $1$ or $2a\pm1$, contrary to
+pairwise noncoprimality. The two Gauss half-sums are therefore bounded
+by $1+(1/3+1/5+1/7)x<7x/10$ and $2x+2y\le8x/3$. Their squared
+moduli must sum to $8x^2$, a contradiction.
+
+Suppose $x$ is even; then $x\ge30$, since $D=8x^2$ has at least
+three prime divisors. Principal height and $d_Y^2\mid8x^2$ make
+every hit degree divide $x$. We first determine a maximal row
+without any rank assumption. A rational such row has integral nonunit entries
+of squared sum seven. At a sign entry its degree divides $a=x/2$:
+symmetry and principality make the opposite character value even.
+At a double entry its degree divides $x$. If that degree were $x$,
+three sign entries could not cancel it in the weighted trace; otherwise
+the Gauss bound would give $\sqrt8x\le1+5x/2$. Both are impossible.
+There remain seven signs at divisors of $a$. Their two signed degree
+sums differ by one, and each exceeds $5a/2$ by the Gauss bound.
+One side has three positions, all of degree $a$. The four positions
+on the other side must include exactly two of degree $a$, leaving
+proper divisors $u,v$ with $u+v=a-1$. They cannot both equal $a/2$,
+so $u+v\le5a/6$, contrary to $a\ge15$.
+
+The row field lies in $\QQ(\zeta_8)$. Its nontrivial orbit length
+$h$ is two or four, and its rational mean $A$ is integral because
+normalized traces of powers of $\zeta_8$ are $0,1,-1$.
+Orthogonality gives $\|A\|^2=8/h$ and $A_0=1$. At $h=4$ the
+single remaining sign contradicts the weighted trace. Thus $h=2$
+and $A$ has three nonunit signs, at degrees dividing $x$ by lcm
+integrality. An imaginary quadratic field would pair dual rows with
+equal twists; averaging their Gauss identities would give
+$\sqrt8x\le1+5x/2$, since at least one of those degrees is proper.
+The field is therefore $\QQ(\sqrt2)$, and the two conjugate rows
+are $A\pm B\sqrt2$, with integral $A,B$ and
+\[
+ \sum A_Y^2=4,\qquad \sum B_Y^2=2.
+\]
+The two nonzero $B$-entries lie in conjugate columns of equal degree
+and have opposite signs. If a nonzero $A_Y$ had
+$v_2(d_Y)\ge v_2(x)$, lcm integrality and
+$\chi_Y(X)\equiv x\equiv0$ above two would make $A_Y$ even.
+Hence the three degrees in $A$ divide $x/2$.
+
+Every maximal row meets a maximal column. Otherwise every hit degree
+$y$ is a proper divisor of $x$. Put $c_Y=A_Y^2+2B_Y^2$; their
+nonunit sum is seven. For $y\le x/4$ one has
+$y\sqrt{c_Y}\le xc_Y/4$. At $y=x/3$ the rational part vanishes,
+so $c_Y=2$ and the same bound holds. At $y=x/2$ use
+$2\sqrt{c_Y}\le c_Y+1$. If there are $k$ hits of degree $x/2$,
+\eqref{st} gives $\sqrt8\le1/x+(7+k)/4$, hence $k\ge5$.
+The nonunit support has gcd one, is pairwise noncoprime, and contains no prime-power degree,
+so at least two other hits are required. All seven nonunit norm
+units would then be signs, contradicting the quadratic field.
+
+The two irrational entries are consequently at maximal columns.
+The row is principal and meets every odd label. Their number is
+a positive multiple of four, so they are exactly the four rational
+coordinates. The three nonunit odd degrees are pairwise noncoprime,
+have gcd one, and are distinct; a repeated degree in their signed
+sum $-1$ would be coprime to the third. Their signs are uniquely
+determined by that sum. All maximal rows thus have the same
+projection of squared norm four on these coordinates. Orthogonality
+allows at most two rows, and the quadratic conjugation gives exactly
+two. At least three odd primes divide $x$. All six labels just
+identified have purely dyadic twist by the local row criterion.
+
+By Lemma~\ref{block:packets}, every set $J$ of odd dimension primes
+has at least $\sum_{p\in J}(p-1)$ nontrivial phase tuples, each with
+at least two labels. Hall's theorem therefore assigns $2(p-1)$
+disjoint $p$-active positions per prime. These avoid the two maximal
+and four odd labels. Thus the odd primes are $3<l<t$.
+Four primes cost at least $44$ places, and $(5,7,11)$ costs $40$.
+Each odd nonunit omits a different prime by gcd one and pairwise
+noncoprimality, giving odd denominator floors $12,4l,4t,12lt$.
+
+Write $2k$ for the multiplicity of denominator three. If $k>0$ then
+$3\Vert M$. The $k$ dyadic pairs yield orthogonal effective norm-nine
+rows, all meeting exactly the dyadic-neutral three-free labels, of
+degrees dividing $n=M/3$. At $0$ and the unique three-free odd
+nonunit $U$ their entries are $1,-A_U$ by orthogonality to $A$,
+the mean of the maximal rows. Their Galois-invariant sum is integral,
+congruent to $k d_Y$ modulo three at every hit $Y$, and has squared
+norm $k(9-2k)$ off $0,U$. Thus $k\le4$. At $k=4$ the four neutral
+$n$-labels exhaust this norm, yet any further hit would be nonzero
+modulo three. The nonunit hit degrees would then have common divisor
+$d_U\mid n$. At $k=3$ every entry is divisible by three, so the
+sole remaining hit has degree $|1-A_Ud_U|$ by degree orthogonality,
+coprime to $d_U$ in the principal three-block. Thus $k\le2$.
+
+The $2k$ denominator-three labels cannot serve the $l$- or $t$-quotas.
+Of the four positions assigned to three, at least $4-2k$ have a
+different denominator, hence a multiple of three at least six.
+Reserve these positions and the $2k$ actual threes, even if some
+threes are neutral. For $s=l,t$ reserve $2(s-1)$ floors $s$,
+doubled if denominator $s$ is absent. Fill
+the remaining places to $44$ at floor four. The mass bound decreases
+with each prime and increases with $k$. For $(l,t)\ne(5,7)$ it is
+at most $11977/6600$ (take $5,11$, $k=2$). For $(5,7)$ with at
+most one of $3,5,7$ occurring as denominators, its maximum is
+$3681/1960$ at $k=0$ and $57959/29400$ at $k>0$. All are below two.
+
+Thus two primes $a,b$ in $\{3,5,7\}$ occur as denominators and
+have valuation one in $M$. Writing $t$ for the third, the odd
+degrees are $ab,at^i,bt^j$, with $|at^i\pm bt^j|=ab\pm1$.
+For $(a,b)=(3,5),(3,7),(5,7)$ the $t$-divisible right side is
+$14,20,36$, respectively. If $i\ne j$, dividing by the full $t$-part
+leaves $2,4,4$, respectively, each less than $at-b$. Thus $i=j=1$. The signs are $-,-,+$ at $15,21,35$.
+Choose $p\in\{5,7\}$ among the denominators. Every degree in $P_p$
+is $p$-free by height, and their nonunit gcd is one. Some $Y\in P_p$
+therefore omits both five and seven. Its prime support is $\{2,3\}$.
+The singleton odd rows are rational. By symmetry, integrality and
+coprime vanishing, $\chi_Y(15)=5u$, $\chi_Y(21)=7v$, $\chi_Y(35)=0$,
+where $u,v\in\ZZ$ and $|u|,|v|<3$. Orthogonality to the maximal
+mean gives $5u+7v=1$, impossible modulo seven.
+\end{proof}
+
+\subsection{Prime denominators in square dimension}
+Assume again $q=1$.
+\begin{lemma}[Support of denominator-four rows]\label{result:four-row-hits}
+A denominator-four row of even degree or multiplicity at least four
+hits only $4\mid b_Y$. Every full prime power in $M$ divides the
+denominator of some nonunit hit. With three support primes a denominator
+$p^a$ forces $p^2\mid M$, and four fours force $8\mid M$.
+\end{lemma}
+\begin{proof}
+Write $n=M/4$. Principal height already excludes odd $b_Y$ from
+the support. If $b_Y\equiv2\pmod4$ and $n$ is even, then
+$\alpha=2s_{XY}$ is an algebraic integer and
+$(b_Y/2)\alpha=\chi_Y(X)\equiv n\equiv0$ above two.
+Let $e$ be the degree of a nonzero $\alpha$. Its conjugates occur
+in distinct columns by Galois covariance, and its norm is a nonzero
+even integer. Their contribution to the normalized row norm is at
+least $e\,2^{2/e}/4\ge1$ (here $e$ is a power of two), before the
+positive vacuum contribution. This is impossible.
+
+If $n$ is odd, every degree-$n$ row has support exactly $P_2$ by
+symmetry and principality. A nonzero column with
+$b_Y\equiv2\pmod4$ would therefore meet all $m\ge4$ such rows.
+Lcm integrality makes each Galois-mean contribution at least $1/4$
+to that column's normalized norm, again leaving no room for the
+vacuum. Thus all hit denominators are divisible by four in either
+case. Their nonunit degrees have gcd one, so their denominators
+have lcm $M$, proving the full-prime-power assertion.
+
+On three-prime support, a set of nonunit degrees with gcd one and
+with no prime-power member must collectively contain all three
+primes. A denominator-$p^a$ row is supported on degrees dividing
+$M/p$ by principal height, so $p\mid M/p$. For four fours the
+stronger support just proved puts those degrees among the divisors
+of $M/4$, hence $2\mid M/4$.
+\end{proof}
+
+\begin{lemma}\label{result:five-reduction}
+If $v_p(D)>0$ is even, $p$ odd, and all $p$-phases have order at most
+$p$, the number of active labels is at least $(p-1)(1+c/2)$, where
+$c$ is the number of neutral labels less their number of inertia orbits.
+For a prime denominator write $j$ for its multiplicity per primitive
+phase. At five, $j=1$ and the four proper Weyl coefficients are signs.
+At seven, $j=1$ or $2$. At $j=2$ the proper coefficients have magnitudes
+$1,1,2,2$, the first two on a moved pair and the last two on distinct
+singleton degree classes.
+\end{lemma}
+\begin{proof}
+The normal-generation argument in Lemma~\ref{block:local-tensors}
+applies since $U_p^p=1$. For $G=\mathrm{SL}_2(\mathbb F_p)$, with
+unipotent $U$ and Borel $B$, the torus permutation action gives
+$c=\dim V^U-\dim V^B$.
+For a torus character $\chi\ne\chi^{-1}$, the principal series
+$\operatorname{Ind}_B^G\chi$ has dimension $p+1$ and two $U$-fixed
+lines of weights $\chi,\chi^{-1}$. Its $p-1$ active dimensions are
+counted once for this pair. For the nontrivial quadratic character,
+the two constituents have dimension $(p+1)/2$; Frobenius reciprocity
+and multiplicity one give one fixed line in each
+\cite[Proposition~2.14 and \S2.5]{PrasadSL}, \cite[Lemma~4.3]{Nevins}.
+Thus every nontrivial torus line costs at least $(p-1)/2$ active
+dimensions. The vacuum Steinberg has trivial fixed-line weight and
+contributes another $p-1$, proving the bound.
+
+The neutral degree-$M/p$ orbit uses $j-1$ of the at most $2(j-1)$
+units of deficit. Choose proper orbits at three distinct degrees,
+of lengths $h_i$ and nonzero coefficients $a_i$. Then
+$\sum h_i\le j+2$ and $j\mid h_i a_i$ by
+Proposition~\ref{result.One-packet}, so Cauchy--Schwarz gives
+\[
+ j(p-j)\ge\sum_{i=1}^3h_i a_i^2
+ \ge j^2\sum_{i=1}^3h_i^{-1}\ge\frac{9j^2}{j+2}.
+\]
+This excludes $(p,j)=(5,2),(7,3)$. Since $j$ is a proper divisor
+of $p-1$, five has $j=1$, whose norm four on at least three degrees
+forces four signs. At $(7,2)$ the remaining deficit is at most one:
+norm ten on at least three degrees forces one moved pair of signs
+and two fixed coefficients of magnitude two.
+\end{proof}
+
+
+
+\begin{lemma}\label{result:cross-weyl}
+At a prime denominator $p$, let $a_Y$ be its proper coefficients.
+For any nonunit row $X$ with $p\nmid b_X$,
+$\sum a_Y\chi_X(Y)=\epsilon j$. If $m$ such rows of equal codegree
+$f$ have all their proper hits in $Z$, then
+$\sum_Z a_Y^2\ge mj^2/(f-m)$. With twelve denominator-four rows
+and a denominator seven, or eleven such rows and exactly seven sevens,
+there are six proper seven-free labels, with denominators $7k$,
+$k\equiv\pm1\pmod7$, $k\ge6$.
+\end{lemma}
+\begin{proof}
+At coprime denominators the nonunit entry of $s$ vanishes by lcm
+integrality and strict unitary modulus at every embedding.
+$W_pe_X=e_X$ by admissibility and Bruhat. Expanding
+$\langle W_pe_0,se_X\rangle=1/b_X$ gives the identity.
+Project $\sum_Za_Ye_Y$ and $\epsilon j e_0$ off the $m$ normalized
+rows and apply Cauchy--Schwarz. Equality forces
+$\sum_Za_Yd_Y=-\epsilon jm/(f-m)$ by taking the degree component.
+Thus at twelve fours all four proper five-signs satisfy $4\mid b_Y$.
+Three would be equality and the omitted signed degree would be
+$\pm4$, impossible.
+
+At twelve fours mass forces $j=1$ at seven. The norm six on at
+least three degrees permits six signs or $2,1,1$ in magnitude.
+In the latter case all three are singletons, hence their columns
+are rational. Exactly one sign column $A$ has odd degree by the
+signed degree sum. Call the other $B$. The four-row entries at $A$
+are odd integers and the column norm forces signs. Their sum $w$
+satisfies $|w|<16-m$ by \eqref{eq:saturation-gram}, so both signs
+occur at least $m-7\ge4$ times. Column $B$ is even and at most
+three entries can be nonzero. The double coefficient times its
+column has fixed residue modulo four by dyadic principality, so
+the cross identity modulo four forces a $B$-entry for every occurrence
+of one sign at $A$, a contradiction. The congruence $ka_Y\equiv1$
+gives the asserted indices.
+\end{proof}
+
+\begin{lemma}[Intersecting prime packets]\label{result:five-seven-support}
+If $M$ has prime support $2,t,5,7$, five and seven occur as denominators,
+seven has one packet, and at least eight fours occur, their proper
+supports have respectively four and six signs and meet in a singleton.
+\end{lemma}
+\begin{proof}
+The local columns give $\sum_{H_5\cap H_7}a_{5,Y}a_{7,Y}=-1$, where
+$H_p$ is the proper support. Two five-free witnesses omit two and $t$
+and are outside $H_7$, as nonunit degrees are no prime powers. Hence
+at most two labels are shared. With signs, the identity gives one.
+If the seven-coefficients are $2,1,1$ in magnitude, their singleton
+columns omit $2,t,5$, respectively in some order, and the shared
+column $C$ has magnitude one. The double $Y$ has even degree, since
+eight odd integer entries together with its seven-packet mass $4/7$
+would exceed unit column norm. Let $A$ be the odd sign column.
+There is a unique odd five-free witness $U$ by parity of its signed
+degree sum and the two distinct even witnesses omitting $7,t$.
+
+Multiply each of these four columns $V$ by $\epsilon\operatorname{sgn}a_{p,V}$
+at its respective prime ($C$ at seven). By Lemma~\ref{result:packet-idempotent},
+in coordinates $(e_0,e_A,e_Y,e_U)$ the seven- and five-packets give the rows
+$v=(1,-1,-2,0)$ and $w=(1,0,0,-1)$.
+On eight four-rows the $A,U$ entries are signs, and the even $Y$
+column has at most one nonzero entry, of magnitude two, by the column
+norm. Write $r_i=(1,a_i,y_i,u_i)$ for these rows, with $y_2=\cdots=y_8=0$.
+Removing them and the packets gives
+\[
+ G=560I-80v^tv-112w^tw-35\sum_{i=1}^8r_i^tr_i\succeq0.
+\]
+Put $\alpha=\sum_i a_i$, $\beta=\sum_i u_i$ and
+$\kappa=\sum_i a_iu_i$. The principal minors on coordinates
+$\{0,Y\}$ and $\{A,Y\}$ force $y_1=2$ and $a_1=-1$.
+The Schur complement at $Y$ is
+\[
+ \begin{pmatrix}
+ 7&161-35\alpha&112-35\beta+63u_1\\
+ 161-35\alpha&119&-35\kappa-63u_1\\
+ 112-35\beta+63u_1&-35\kappa-63u_1&119
+ \end{pmatrix}\succeq0.
+\]
+Its first-row off-diagonal entries have absolute value at most
+$\sqrt{7\cdot119}<29$. Since $\alpha,\beta$ are even, this forces
+$\alpha=4$, $u_1=-1$ and $\beta=2$. The next Schur complement is
+\[
+ \begin{pmatrix}56&126-35\kappa\\126-35\kappa&56\end{pmatrix}
+ \succeq0,
+\]
+so $2\le\kappa\le26/5$. But
+$\kappa-\alpha-\beta+8$ is four times the number of pairs
+$(a_i,u_i)=(-1,-1)$, hence $\kappa\equiv2\pmod4$ and $\kappa=2$.
+The last matrix has equal entries, giving
+$G(6,-1,-7,1)^t=0$.
+Pairing with the vacuum row gives
+$6-\tilde d_A-7\tilde d_Y+\tilde d_U=0$ for the signed degrees,
+and the seven-column identity gives $\tilde d_A+2\tilde d_Y+\tilde d_C=1$.
+Elimination contradicts $t\mid\tilde d_A,\tilde d_C,\tilde d_U$ and
+$t\ne5$.
+\end{proof}
+
+\begin{lemma}\label{result:small-Gauss}
+Write $T_b=\sum_{b_i=b}\theta_i$. For complete classes indexed by
+$J$, of denominator lcm $L$, let $R$ be the complementary reciprocal
+mass after deleting classes with $T_b=0$. Then
+$L^2(R+1/M)<1$ implies $\sum_{b\in J}T_b/b^2=0$.
+With denominator five present, eleven fours permit at most three
+sixes. Twelve fours permit no six and at most two eights. In the
+latter case the four proper five-free denominators are multiples of
+twenty at least eighty. Two eights then give $T_8=0$ and preclude a
+singleton nine.
+\end{lemma}
+\begin{proof}
+Every conjugate of the integral sum $\sum(L/b)^2T_b$ is bounded by
+$L^2(R+1/M)$ in the vacuum Gauss identity. Now $T_5=0$, $M\ge420$,
+and eleven fours and four sixes leave $1/720$, forcing
+$9T_4+4T_6=0$ contrary to reduction at two. With twelve fours the
+remaining mass is $1/20$, giving $T_4=0$. A six would require
+$1/M\ge2/36-1/20$. The indices $k_i$ of the five-signs are
+multiples of four, congruent to the signs modulo five. Below sixteen
+only $k_i=4$ with sign minus is possible, and even three terms of
+size $1/16$ cannot offset $-1/4$ to $\pm1/n$. Three eights
+would give $T_8=0$ with odd cardinality. With two eights the house
+of $T_8$ is at most $64(3/160+1/420)<\sqrt2$, forcing zero by the
+dyadic mean bound. A singleton nine then requires
+$2/81\le3/160+1/M$.
+\end{proof}
+When $m_4$ is even, Lemma~\ref{result:coupled-gap} gives $T_4=T_6=0$ for
+$m_6\le3,\ 36(R+1/M)<1$, or $m_6\le8,\ 72(R+1/M)<1$.
+It gives $T_4=0$ for $m_6\le5,\ m_8\in\{0,2\},\ 96(R+1/M)<1$.
+Here $R$ omits exactly the classes under consideration together with
+known zero sums.
+
+\begin{lemma}\label{result:joint-projection}
+Let $m$ rows have denominator four, $p$ be an odd prime dividing $M$,
+and $U$ comprise the $p$-free nonunit hits of nonzero Galois mean
+on these rows, or any larger Galois-stable set of $p$-free nonunits.
+For positive orbit-constant integer weights $w_Y$ prime to $p$ put
+$c_Y=w_Y[ad_Y/w_Y]_p$ on $U$, zero elsewhere, for $1\le a\le(p-1)/2$.
+Brackets denote least absolute residues. The sums
+$z_X=\sum c_Y\chi_X(Y)$ all have the same parity on the selected
+rows. This parity is even if $2\mid w_Yd_Y$ for every $Y$. Let $l<0<u$ be the
+neighboring integers of that parity congruent to $-a\pmod p$.
+For $0\le j\le m$ integral put $S_j=(m-j)l+ju$,
+$Q_j=(m-j)l^2+ju^2$. Then
+\[
+ B_a=\frac1{16}\min_j\left(Q_j+\frac{S_j^2}{16-m}\right)
+ \le\|c\|^2,
+ \qquad
+ H_{16}(p;2,m):=
+ \left\lceil\frac{\sum_a\lceil B_a\rceil}{\sum_a a^2}\right\rceil
+ \le\sum_U w_Y^2 .
+\]
+With unknown parity take the minimum over both choices of $l,u$.
+If $U$ contains every $p$-free nonunit and $w_Y=1$, a stronger
+bound uses the piecewise-linear interpolant $L$ of the square on
+$-a+p\ZZ$:
+\begin{equation}\label{eq:full-census}
+ \|c\|^2\ge\frac1{16}\min_j
+       \{Q_j+(16-m)L(-S_j/(16-m))\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Each $z_X$ is integral by Galois symmetry, $-a\pmod p$ by degree
+orthogonality, and $\sum_Y c_Yd_Y\pmod2$ by dyadic principality.
+Apply Bessel on these $m$ normalized rows to $c+te_0$ and optimize
+over $t$, giving $16\|c\|^2\ge\sum z_X^2+(\sum z_X)^2/(16-m)$.
+At fixed sum the least square cost uses adjacent lifts. If all
+are on one side of zero they can be moved towards zero. Summing
+over $a$ permutes the absolute residues at each $Y$, giving the
+second bound. In the full case every row, including the vacuum,
+has residue $-a$. With weights $1/f_X$ they have mean zero and
+second moment $\|c\|^2$, so the remaining rows cost at least $L$ at
+their mean. The neighboring lifts still suffice. Below $ml$ the
+remaining mean is positive, where $L$ increases. Above $mu$ a
+step of $2p$ costs at least $2p(2u+2p)$ in squares, exceeding
+its saving since the slope of $L$ at negative mean is at most $p-2a$.
+\end{proof}
+In particular, taking weights one at even and two at odd $p$-free
+nonunit hits yields $e_p+4o_p\ge H_{16}(p;2,m)$, where $e_p,o_p$
+are the corresponding numbers of hits.
+
+\subsection{The support of an even square dimension}
+Assume $D=M^2$, $r\le44$ and even $M$; let $m$ count denominator-four
+labels. A reservation $(h,b)$ charges $h$ distinct positions of denominator
+at least $b$. After disjoint reservations $(h_i,b_i)$, with floor $c$
+elsewhere, the upper mass is
+\[
+ U((h_i,b_i);c)=\sum h_i/b_i^2+(44-\sum h_i)/c^2.
+\]
+A negative remaining count or an upper mass below one excludes the
+profile. Padding by unreserved positions covers every smaller rank.
+
+\begin{lemma}[Three-prime support]\label{result.Three-prime-rank}
+At least four primes divide $M$.
+\end{lemma}
+\begin{proof}
+Suppose the primes of $M$ are $2<p<t$. Each occurs to
+exponent at least two. A $u$-free witness in $P_v$ ($u\ne v$)
+has both other primes in its degree and $v$ in its denominator.
+Thus $M\ge900$ and no prime denominator occurs. Write $m\le13$ for
+the multiplicity of four. Other nonunit denominators have floor six
+(eight if $p>3$). We use the following position counts to bound the
+sum of reciprocal squares, padding to $44$ places.
+
+Put $A=4$ if $v_2(M)=2$, and $A=8$ otherwise. The first case has
+$m\le3$. Odd degrees occupy $3\bmod4$ nonunit places. These include
+the $m$ fours when $A=4$, and one further denominator divisible by
+$At$ from $P_t$. The other odd places have floor $4p$ if $A=4$,
+and $8$ otherwise. For $s=p,t$ let $n_s$ count the $s$-free
+nonunits. At least $k_s=H_{16}(s;2,m)$ have denominators divisible
+by $4s^{v_s(M)}$ if $m\ge4$. Put $k_s=0$ otherwise. Use
+$n_s\ge\max(2,k_s)$, $n_3\equiv2\pmod3$, $n_5\ge3$, and the
+stronger bound \eqref{eq:full-census} at five and seven when $m\ge4$.
+The three omission sets are disjoint. When $m<4$ one $p$-free
+denominator is divisible by $p^{v_p(M)}t$ and one $t$-free denominator
+by $t^{v_t(M)}p$, by principal witnesses.
+
+If $t$ mixes with two or $p$, reserve respectively $4(t-1)$ or
+$p(t-1)$ active multiples of $2t$ or $pt$. These avoid the four-row
+hits and, when $m>0$, the odd degrees, whose twists are dyadic. For
+the odd interaction with $m\le3$ simply reserve the entire $pt$
+places of the spherical summand, allowing the vacuum among them.
+If $t$ is isolated, first test $t(t-1)$ pure places of floor $t^2$,
+allowing them to supply $t$-free places other than four-row hits or
+the principal-$p$ witness. Below this count sparse height gives
+$M_t=t^{2c-1}$, $c\ge2$, and every nontrivial $t$-part has size
+at least $t^2$. Nonminimal activity then reserves $2(t-1)$ pure
+$t$-divisible degrees, by primitive balance or a higher orbit.
+With fewer than $t(t-1)$ pure labels, minimal activity gives $t$
+such degrees at the common denominator $t^c$ by
+Lemma~\ref{result:packet-idempotent}.
+Adding the reciprocal squares of these floors leaves only
+$(p,t)=(3,5)$ with minimal activity, $A=8$, and
+$m\in\{4,5,7,8,9,10,11,12,13\}$.
+
+Write $M=2^a3^b5^{2c-1}$. The vacuum Weyl congruence gives
+$2^a3^b\equiv\pm1\pmod{125}$. Truncate $a,b,c$ at the first
+exponents with respective powers exceeding $K=65\,536$, the
+last value representing its whole tail. Reserve the vacuum, the
+$m$ fours, the five places at $5^c$ and the minimum omission
+counts above. For each remaining position enumerate the permitted
+divisors $d\le K$ of $M$ with their exact reciprocal squares.
+A nonunit degree omits at most one prime. A larger denominator of
+floor $F$ contributes in $[0,\max(K+1,F)^{-2}]$, also allowing
+padding. The vacuum has positive mass at most $(2^a3^b5^{2c-1})^{-2}$ at the chosen lower endpoints.
+If a valuation was truncated, omit its congruence test when necessary
+and use the lower endpoint zero for a truncated packet mass.
+Enumerate in order within each group, discarding intervals that
+cannot contain one. The nine cases leave no intervals after
+$18\,095$ nodes (\texttt{three\_prime\_cutoff.py}).
+\end{proof}
+
+\begin{lemma}[Restrictions on mixed twists]\label{result:mixed-twist-restrictions}
+No twist is active at two odd primes. An odd prime mixed with two
+has at least $4(p-1)$ active multiples of $2p$, and $p\le5$.
+\end{lemma}
+\begin{proof}
+Suppose two odd primes mix, with product $K$. A twist cannot
+contain three odd primes: Lemma~\ref{block:local-tensors} would
+reserve at least $3\cdot5\cdot7>44$ positions. Distinct maximal odd
+supports have disjoint reservations. A third odd prime $u$ therefore
+gives $K$ positions of floor $K$ and at least $u$ of floor $u$.
+If $K\ge33$, their upper mass is at most
+$1/33+1/3+8/16=19/22<1$. Hence the only possible odd edges are
+$15$ and $21$.
+
+If both occur, Corollary~\ref{result:mixed} reserves twelve
+five-active positions of floor $15$ and eighteen seven-active
+positions of floor $21$. They are disjoint, since overlap would
+give the excluded edge $35$. Their upper mass is
+$12/225+18/441+14/16<1$. Thus there is exactly one odd edge.
+A fourth odd prime would give disjoint reservations for that edge
+and the other two primes, of upper mass at most
+$11/16+1/15+1/7+1/11<1$ (for edge $21$ the stronger bound is
+$7/16+1/21+1/5+1/11$). There are exactly three odd primes.
+
+The third prime $u$ has no odd edge. If it mixes with two, its
+$4(u-1)$ active positions are disjoint from the positions supplied
+by Corollary~\ref{result:fiber-squares}, which are active at one
+of the two edge primes. For edge $15$, $u\ge7$, giving
+$18/225+24/196+2/16<1$. For edge $21$, $u=5$ gives
+$22/441+16/100+6/16<1$; $u\ge11$ exceeds the rank already.
+Thus $u$ is isolated.
+
+At $K=21$ the third prime must be five: otherwise its at least
+eleven pure positions, together with the $22$ edge positions, give
+mass at most $22/441+1/11+11/16<1$.
+Reserve the $22$ mixed labels.
+Absence of denominator five leaves mass below one even with thirteen fours.
+Its presence reserves five labels and four proper witnesses. At
+most eleven fours have insufficient mass, and thirteen overshoot.
+At twelve all positions are reserved. The four proper five-free
+denominators are at least $80$ by Lemma~\ref{result:small-Gauss}.
+If any of the $22$ multiples of $21$ exceeds $21$, then
+\[
+ 1\le12/16+1/5+21/21^2+1/42^2+4/80^2+1/420^2<1.
+\]
+Thus all equal $21$. At equality in Corollary~\ref{result:fiber-squares}
+there are exactly two nontrivial ternary fibers meeting seven-activity,
+with eight eligible labels apiece. A higher ternary phase would require
+three such fibers, a higher seven-phase $21$ labels in one fiber.
+Each therefore has six singleton primitive seven-phases and two eligible
+seven-neutral labels, all of the same weight. The fiber moments give
+$(1-a_1)^2+(1-a_2)^2=8$ with $a_1,a_2\in7\ZZ$, impossible.
+
+At $K=15$ the isolated third odd prime satisfies $7\le u<44$,
+by its $u$ pure places. Reserve the vacuum, $m$ fours, the eighteen
+places active at three or five, and either $u$ at $u^2$ or $uj$ at $u$.
+These sets are disjoint by their activity and denominators. In the latter
+case partition $j(u-j)$ into at least three positive squares $a_i^2$.
+The proper witness floors are $uk_i$, with $k_i>1$ least satisfying
+$a_ik_i\equiv\pm1\pmod u$. Use Lemma~\ref{result:cross-weyl} at seven.
+For $m\ge7$, Lemma~\ref{result:saturation} gives $8\mid M$: reserve three
+odd degrees, imposing $8\mid k_i$ on their overlap. The proper
+witnesses include an odd degree by gcd one and an even degree since
+every odd $u$-free degree contains three and five.
+At $j=1$ the prime twist sum vanishes, so odd $m$ requires
+$16(1-m/16-1/u+1/(30u))\ge1$. Every remaining upper mass is below one
+(\texttt{arithmetic/isolation44.py}).
+
+A dyadic interaction at $p\ge7$ claims at least twenty-four positions
+of floor fourteen. A five-packet, its four proper witnesses and two
+ternary active labels then give insufficient mass. Otherwise six
+positions are active at the other odd primes. For $m\le10$ the bound
+is $10/16+24/196+9/36+1/210^2<1$. For $m\ge11$ three odd nonunits
+require at least $1+24+6+11+3=45$ places. The count at a mixed prime
+is Corollary~\ref{result:mixed}.
+\end{proof}
+
+\begin{lemma}[Primary deficit expansion]\label{result:primary-deficit}
+If every active twist has prime-power order and $\xi=\pm1$, the
+deficit $1-\xi/M=\sum(1-\langle\theta_i\rangle)/b_i^2$ is a sum of
+digits. At odd $p$ a digit $p^{1-2k}$ has $p^k\mid M$ and costs at
+least $p-1$ active labels. At a prime denominator the full contribution
+is $j/p$. At two each active label contributes $2^{-2k}$ or $2^{1-2k}$.
+\end{lemma}
+\begin{proof}
+Local splitting makes an active denominator a power of its twist prime.
+The primitive $p$-phases have equal weight $W$ and deficit $pW$. Use
+the least numerous fiber to charge $p-1$ labels per term. Higher
+phases have mean zero and occur in equal-degree packets divisible
+by $p$. The dyadic formula follows from the root trace.
+\end{proof}
+In the resulting exact recursion, if the current nonzero remainder
+is $A$, at most $s$ digits remain, and their largest size is $1/u$,
+then $|A|\le s/u+u^{-1/2}$, since the final error is $\pm1/M$.
+Each choice imposes its displayed divisor on $M$.
+A zero remainder is ruled out by the following denominator observation.
+For odd $p\mid M$, put $M_p=p^{v_p(M)}$; then $M>2M_p$.
+If $P,Q\ge0$, $2P$ has $p$-power denominator and $Q$ has denominator
+prime to $p$, then
+\begin{equation}\label{eq:nonzero-deficit-remainder}
+ P+Q=1/M\quad\Longrightarrow\quad
+ v_p(2P)=-v_p(M),\qquad P\ge\frac1{2M_p}>\frac1M,
+\end{equation}
+which is impossible. For the digit recursion, take $P$ to be the sum
+of the remaining $p$-digits. A zero remainder would make the
+remaining nonnegative digits sum to $1/M$.
+
+\begin{lemma}[Four-prime support]\label{result:four-prime-support}
+Exactly four primes divide $M$.
+\end{lemma}
+\begin{proof}
+Each odd $p$ needs $p$ pure labels if isolated and $4(p-1)$ if mixed.
+Five odd primes require at least $39$ places and only the prime three could
+mix with two. The upper mass with all isolated is
+$1/27+1/5+1/7+1/11+1/13+4/16+1/2310^2<1$.
+Mixing three would require $8+5+7+11+13+1=45$ labels. Larger choices
+only reduce the bound.
+
+For four odd primes reserve at each $p$ one of $(p,p^2)$,
+$(4(p-1),2p)$, or $(p,p)$ according as $p$ is absent and isolated,
+mixed, or present. A present denominator contributes at least three
+proper witnesses at $2p$, or four at $20$ if $p=5$. For $m\ge9$
+reserve three odd labels of floor eight, allowing overlap with the
+witnesses by taking coordinatewise maxima of their decreasing floors.
+Use $M\ge2310$ and default floor six. Enumeration gives $49$
+coarse cases, of which the $38$ all-primary ones are excluded by the
+preceding deficit recursion. Here at least one prime denominator
+is present. Subtract its $j/p$ and $(m-\langle T_4\rangle)/16$,
+and charge the vacuum, fours, prime classes and largest proper
+witness quota before enumerating the remaining digits.
+
+In the other eleven cases eight reserved denominators are multiples
+of six supported on two and three. Reserve also $p$ pure powers
+for each absent isolated prime and $p$ copies of each present prime.
+At most eight positions remain. A present prime has one packet.
+This holds at five, and another packet at $p\ge7$ would leave fewer
+than the three required proper degrees. On the remaining positions
+its Weyl coefficients satisfy
+\[
+ \sum_i a_{pi}^2=p-1,\qquad \sum_i a_{pi}/b_i=\epsilon/M,\qquad
+ \sum_i a_{pi}a_{ti}=-1\quad(p\ne t).
+\]
+Indeed $(W_p-I)e_0$ and $(W_t-I)e_0$ are orthogonal since no summand
+is nontrivial at both primes. Deleting the vacuum gives the last
+identity. If $p\nmid b_i$ then $a_{pi}=0$. Otherwise it is the least
+absolute inverse of $b_i/p$ modulo $p$.
+
+Enumerate the coefficient magnitudes with the indicated norms, at
+least three nonzero entries per row and odd pairwise dot products.
+Within each resulting column type try the compatible denominators
+through $256$ in increasing order, allowing repetitions. A larger
+denominator contributes mass in $[0,257^{-2}]$ and at most
+$|a_{pi}|/257$ in modulus to the signed sum. The zero endpoints
+allow padding to rank $44$. For the vacuum use
+$M\ge4(\prod_{p\mid M,\,p>2}p)\prod_{t}t$, where $t$ runs over
+the absent isolated primes. The mass test leaves eighteen intervals. The signed sums exclude all eighteen (\texttt{support\_five.py}).
+\end{proof}
+
+The next proposition uses finite preprocessing calculations. Their
+exact output specifications are denoted $\mathsf P_{44}$ and
+$\mathsf P_{<44}$ in Section~\ref{sec:formal-boundary}. The proof
+separates the structural inequalities from the recorded finite
+comparisons; these comparisons are part of the computer-assisted
+arithmetic input.
+
+A \emph{signature} is $(m,\varepsilon,J,(t_p)_{p\in J})$, where
+$J$ is the ordered triple of odd support primes, $\varepsilon$ records
+whether denominator five occurs, and $t_p=0,1,2$ means respectively
+isolated with denominator $p$ absent, mixed with two, or isolated with
+denominator $p$ present. It leaves the degrees and omission lists unspecified.
+
+\begin{proposition}[Multiplicity at denominator four]\label{result:thirteen-34}
+With $m\ge9$ a twist is active at two and three, and every other
+odd prime is isolated. For the rank-$44$ budget, the numbers of
+surviving mixed signatures at $m=9,10,11,12,13$ are $12,11,9,6,1$.
+Through rank $41$, $m\le12$.
+With $m\ge9$ and rank at most $40$, the odd primes are $3,5,7$,
+with five and seven isolated. In this range, at $m=9,10,11$ absence
+of denominator five forces seven; at $m=11$ both cannot occur, and
+at $m=12$ seven is absent.
+\end{proposition}
+\begin{proof}
+Here $M/4$ is even and $m\le13$. The vacuum, $m$ fours and at least
+three odd hits avoid all odd activity. At an isolated absent $p$ reserve
+$(p,p^2)$, at a mixed $p$ reserve $(4(p-1),2p)$, and at a present
+$p$ reserve its prime packet. For every odd $p$ record a divisor $P_p$
+of the denominator of a $p$-free degree: use $p$ for a mixed or present
+$p$, $9$ for absent isolated three, $p^3$ for other absent isolated
+primes. In the last case the sparse-height bound applies. Indeed the
+vacuum, fours, odd labels and other prime activity leave fewer than
+$p(p-1)$ positions at $p\ge7$. At absent isolated five, twenty active
+labels give mass at most $20/625+10/16+3/64+7/49+3/36+1/210^2<1$.
+At eighteen, three further five-free positions have floor $125$
+since sparse height applies below twenty. Eleven fours still give
+insufficient mass. Twelve require precisely three remaining positions,
+three pure ternary and seven pure seven labels on $2,3,5,7$. Those
+three remaining would be both five-free and odd. Without seven the
+mass is too small, while its packet needs an odd seven-free witness,
+necessarily then of prime-power degree. Thirteen fours cannot fit.
+Hence at most sixteen are five-active. An odd prime $\ge23$ exceeds
+the rank or has insufficient mass already at $23$.
+
+Group the remaining labels by the odd primes $J$ omitted by their
+degree. A denominator floor is $c\prod_{p\in J}P_p$, with $c=8,4,1$
+for an odd degree, even four-row hit, and other even degree. The
+possible $|J|$ are at most one for odd degrees and two otherwise.
+Impose the weighted and unweighted bounds of Lemma~\ref{result:joint-projection}
+on the hits (in the latter allow either common parity of their row
+sums). At a present prime the proper free degrees omit each other
+prime. Of the four five-witnesses exactly one is odd, by parity and
+the two distinct even witnesses omitting the other odd primes.
+At least $\lceil m/(16-m)\rceil$ are hits by Lemma~\ref{result:cross-weyl}.
+At twelve use also Lemmas~\ref{result:cross-weyl} and~\ref{result:small-Gauss}.
+Thirteen fours exclude five by mass and seven by the impossibility
+of $T_4=0$ with odd cardinality (one packet leaves $5/112$, two
+overshoot). Set $M\ge8\prod P_p$ in the vacuum slot.
+These are the finite omission tests. Retain every nonnegative
+omission list for which the mass can reach one.
+
+The omission test gives $41$ mixed signatures. Two mix five, on
+support $2,3,5,7$, with three isolated and seven present; their
+omission lists number five at ten fours and one at eleven fours.
+Every list has odd witnesses omitting $3,5,7$ separately and even
+hits omitting $\{3,7\}$ and $\{5,7\}$. At eleven fours its one
+additional witness omits $\{3,5\}$, leaving only three proper
+seven-free labels, contrary to Lemma~\ref{result:cross-weyl}.
+At ten fours at most five positions are ternary-active, so
+Lemma~\ref{result:activity-height-gap} gives $27\mid M$ and excludes
+six. The three pure ternary positions then yield
+\[
+ 1\le\frac{10}{16}+\frac{16}{100}+\frac3{81}+\frac17+\frac2{64}
+ +\sum_{b\in\{216,40,56,756,140,7560\}} b^{-2}<1.
+\]
+
+For the all-primary case reserve at least three neutral labels by the
+four singleton twist components (Corollary~\ref{result:mixed-neutral-rank}).
+Take the maximum with the proper-witness quota. Five and another prime
+packet require at least six proper labels, since two at the latter
+must omit two and the remaining odd prime separately and cannot be
+five-free. Subtract prime contributions $j/p$ and $(m-t)/16$,
+$t=\langle T_4\rangle$. The digit recursion with these reservations
+leaves, from $46$ all-primary signatures, just $M=136080,15482880$, both with nine
+fours and one packet at five and seven (a second seven-packet
+overshoots). Their proper signed unions number $13,39$. Both prime
+twist sums vanish and the residual mass gives $|t|\le1$. Enumerate
+the ternary digits $3/b^2$ at $b=9,27,\ldots\mid M$, each costing
+two places, and all dyadic splittings. This leaves $0,218$ deficit configurations.
+For ternary deficit $G$, $h$ open positions and $v$ nines,
+$2G/3\le v/81+(h-v)/729$. Beyond the nines, all remaining degrees
+are multiples of $35$ dividing $M$. Divide the residual square sum
+by $35^2$ and test all divisor squares with zero padding. None of the
+$5092$ targets on at most five slots occurs. The omission sums,
+deficit recursion and terminal square sums are the finite comparisons
+implemented by \texttt{preflight.py} in the census source.
+Using the actual rank in the same sums gives the asserted smaller-rank
+restrictions (ten mixed signatures through rank forty).
+\end{proof}
+\section{The denominator census}\label{sec:verify}
+The census applies the preceding necessary conditions to a finite
+denominator recurrence.
+
+\subsection{A complete finite recurrence}
+In the square-denominator coordinates of \cite[\S4]{ABPP}, fix $q>0$
+and $n\ge0$. Let
+$\mathcal S_{n,q}$ consist of pairs $(M,\mathbf b)$ such that
+$M>0$, $\mathbf b=(b_1,\ldots,b_n)$ is nondecreasing,
+\begin{equation}\label{eq:arithmetic-leaf}
+ b_i\mid M,\quad b_i>0,\quad M/b_i\ge6,\qquad
+ qM^2=1+\sum_{i=1}^n(M/b_i)^2.
+\end{equation}
+Every hypothetical datum lies in $\mathcal S_{r-1,q}$: its nonunit
+degrees have at least two prime divisors and are therefore at least six.
+
+After a prefix $(b_1,\ldots,b_j)$ put
+\[
+ L=\lcm(b_1,\ldots,b_j),\qquad
+ E=L^2\left(q-\sum_{i=1}^j b_i^{-2}\right),\qquad h=n-j.
+\]
+The empty prefix has state $(L,E,b_{\rm last})=(1,q,0)$.
+A completion at root $M$ satisfies the invariant
+\begin{equation}\label{eq:search-invariant}
+ L\mid M,\quad E(M/L)^2=1+\sum_{i=j+1}^{n}(M/b_i)^2.
+\end{equation}
+
+\begin{proposition}[Finite enumeration and completeness]
+\label{prop:finite-recurrence}
+At a state admitting a completion with $h>0$ remaining
+denominators, its next denominator $b$ lies in the finite interval
+\begin{equation}\label{eq:interval}
+ b>0,\qquad b\ge b_{\rm last},\qquad
+ L^2<Eb^2\le(h+1/36)L^2.
+\end{equation}
+Writing $g=\gcd(L,b)$, the updated state is
+\begin{equation}\label{eq:state-update}
+ L'=(b/g)L,\qquad E'=(b/g)^2E-(L/g)^2,\qquad
+ b'_{\rm last}=b.
+\end{equation}
+At $h=0$ a leaf is accepted precisely when
+$E=1$ and $L\ge6b_{\rm last}$, and its recovered root is $M=L$.
+Recursive enumeration of every integer in \eqref{eq:interval}
+therefore returns exactly $\mathcal S_{n,q}$.
+\end{proposition}
+\begin{proof}
+The positive vacuum term gives $L^2<Eb^2$, and the $h$ remaining
+summands and $M\ge6b$ give $Eb^2\le(h+1/36)L^2$.
+The update is the residual identity with $L'=\lcm(L,b)$.
+At the empty tail, \eqref{eq:search-invariant} becomes
+$E(M/L)^2=1$ in positive integers, so $E=1$ and $M=L$.
+Conversely these equalities and $L\ge6b_{\rm last}$ give
+\eqref{eq:arithmetic-leaf}. Induction on $h$ proves the precise
+unpruned acceptance statement.
+\end{proof}
+
+The recurrence uses integer arithmetic and requires no dimension cutoff.
+For actual data the final two positions admit a divisor enumeration.
+Write $M=kL$ and their degrees as $d\le e$. Every prefix degree is
+divisible by $k$. Deleting either terminal label in
+Lemma~\ref{lem:basic-table} gives $\gcd(k,de)=1$; hence $d,e\mid L$.
+Thus
+\[
+ d,e\mid L,\quad \gcd(k,de)=1,\quad Ek^2=1+d^2+e^2,
+ \quad kL/e\ge b_{\rm last},\quad k^2\le(1+2L^2)/E.
+\]
+Reduction modulo four and five gives $(k,10)=1$; modulo eight it
+gives $E\not\equiv0,4,7\pmod8$.
+With one degree left, deletion gives $k=1$ and $E=1+d^2$.
+With three left and $k$ even, reduction modulo four makes all three
+degrees odd; reduction modulo eight then gives $v_2(k)=1$ and $E$ odd.
+A prime absent from $L$ cannot first occur at the last two positions:
+the prefix labels would have defect at most one, whereas the principal
+block requires at least three nonunit degrees of defect at least two
+(Lemmas~\ref{block:height} and~\ref{block:witness}).
+These refinements preserve every actual completion.
+
+\subsection{Necessary restrictions and prefix bounds}
+Assume $r\le44$. Then $D$ is even and square-full. If $B$ is
+the least denominator, of multiplicity $m$, its codegree $f=qB^2$
+satisfies $f\le r-2$. The initial possibilities are
+\[
+ \begin{array}{c|l}
+ q=1&16,25,36\\
+ q>1&12,18,20,24,27,28,32,40.
+ \end{array}
+\]
+Prefix bounds apply these necessary restrictions to every possible tail.
+For example, the listed start $(q,B)=(10,2)$ has no rank-$44$ job:
+a third support prime $p\ge3$ requires at least $6(p-1)\ge12$ labels
+of denominator at least $p$, by Lemma~\ref{block:packets}. Even after
+padding to $44$ positions, the mass is at most
+$32/4+12/9<10$.
+\begin{center}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.46\textwidth}>{\raggedright\arraybackslash}p{.49\textwidth}@{}}
+\toprule
+Restriction & Mathematical input\\
+\midrule
+Small codegrees and effective rows &
+Section~\ref{sec:small-codegrees}\\
+Primary activity, phase packets, and block tilings &
+Lemmas~\ref{block:packets} and~\ref{block:defectone}\\
+Square prime support and mixed twists &
+Lemmas~\ref{result:four-prime-support} and~\ref{result:mixed-twist-restrictions}\\
+Prime-denominator multiplicities and signed coefficients &
+Proposition~\ref{result.One-packet} and Lemma~\ref{result:cross-weyl}\\
+Sparse activity and minimal packets &
+Lemmas~\ref{result:activity-height-gap} and~\ref{result:packet-idempotent}\\
+Dyadic multiplicity and joint support &
+Proposition~\ref{result:thirteen-34} and Lemma~\ref{result:joint-projection}\\
+Gauss cancellation and deficits &
+Lemmas~\ref{result:coupled-gap}, \ref{result:small-Gauss}, and~\ref{result:primary-deficit}\\
+\bottomrule
+\end{tabular}
+\end{center}
+For odd $p\Vert f$, the initial multiplicity also satisfies
+$m\le f-1-(p-1)/2$. Indeed, split its degree class into neutral and
+active counts $m_0,m_1$ at $p$; their active phases have order $p$
+by Lemma~\ref{block:admissible}. Lemma~\ref{block:packets} bounds
+their masses by $D/p$ and $(p-1)D/p$. Both bounds are strict for this
+class: the principal block contains the vacuum and positive order-$p$
+mass, but no defect-one label. Thus $m_0<f/p$ and
+$m_1<(p-1)f/p$. The latter count and bound are multiples of
+$(p-1)/2$, giving the claim.
+
+\paragraph{Reserving positions.}
+If $v$ of the $h$ missing nonunits have denominator floors $a_i$
+and all have denominator at least $b$, put
+$W=\sum\lceil L^2/a_i^2\rceil$. Dividing
+\eqref{eq:search-invariant} by $(M/L)^2$ gives
+\[
+ E\le1+W+\frac{(h-v)L^2}{b^2},\qquad
+ b^2(E-W-1)\le(h-v)L^2\quad(E>W+1).
+\]
+Combine overlapping reservations by coordinatewise maxima after sorting.
+Lemma~\ref{block:packets}, applied to every subset of the unramified
+odd primes, and Hall's theorem \cite[Theorem~1]{Hall} reserve disjoint
+groups of $B(q)(p-1)$ eligible labels at those primes.
+A closed class of size $s$ supplies at most
+$h_p\lfloor s/h_p\rfloor$, $h_p=(p-1)/2$, whereas an open class
+is credited in full. The support contains the primes of $2qB$ and
+satisfies $B(q)(1+\sum_{p\mid M,\,p\nmid2q}(p-1))\le r$.
+
+For $q=3$ the fiber with trivial unramified odd phases costs four
+labels in place of $B(3)=3$. Otherwise its refinement by the dyadic
+phase containing the vacuum would have exactly three labels.
+Corollary~\ref{block:min-fiber} gives degree
+patterns $(a,a,a)$ or $(a,a,2a)$. The vacuum degree
+one would give a second degree-one label, a contradiction.
+
+For $q=3,5$, $p\ge5$ distinct from $q$, put $F=(q+3)/2$.
+Every nonempty fiber away from $q$ costs $F$ labels, even with dyadic
+phase fixed, as the complementary projectors commute with the $q$-factor.
+With fewer than $2F(p-1)$ active at $p$, their phases have order $p$:
+order at least $p^2$ costs $Fph_p$ labels. The fiber with trivial
+complementary phases contains an active $p$-phase, since otherwise the
+local unipotents would preserve the vacuum line. Equal primitive masses
+give all $p-1$ roots there. If an active $X$ has $t\mid f_X$ outside
+$\{p,q\}$, its fiber away from $t$ must contain two $t$-phases by the
+same invariant-line argument. Thus some nontrivial $t$-phase also contains
+all $p-1$ roots, costing $2F(p-1)$ labels. Hence active denominators are
+supported on $p,q$. At $q$-free denominators their defect-one blocks must
+have equal degrees, since a mixed block includes $z,2z$. Their activity
+multiplicity is consequently divisible by $qh_p$.
+
+For $p\mid q$, the $p$-free denominators tile into the full blocks
+of Lemma~\ref{block:defectone}. At two their counts are even.
+At three and five, Lemma~\ref{block:defectone} expresses each block
+as a union of elementary tiles: $p$ copies at $z$, or
+$w=(p-1)/2$ copies at $z$ and two at $2z$.
+Process each doubling chain increasingly. After the obligations from
+$z/2$, choose the least nonnegative mixed count $t$ for which the
+remaining count at $z$ is a nonnegative multiple of $p$; reserve $2t$
+places at $2z$. This greedy choice is exact: any other feasible count
+differs by $pk$, and $pk$ mixed tiles can be replaced by $wk$ equal
+tiles at $z$ and $2k$ equal tiles at $2z$.
+
+\paragraph{Block shapes and omitted primes.}
+At $q=3$ on support $\{2,3,p\}$, any position at denominator $2$ or
+$p$ needs two at twice its denominator. An equal ternary block there
+would require a fourth prime by Proposition~\ref{prop:effective-prime-square-support}.
+At degree $d$, constituents of $XX^*-1$ prime to each $p\mid d$
+have total degree congruent to $-1$ modulo the least $p$-part of a
+$p$-divisible degree. On three-prime support a nonunit can omit only
+one prime. Thus for the three least nonunit degrees $d\le e\le a$,
+with repetition, $e+a\le d^2-1$, since at least two distinct
+constituents other than $X$ are required.
+
+For $p\ne t$ in the support, a nonunit in $P_p$ omits $t$, giving a
+denominator multiple of $pt^{v_t(M)}$. Orbit deletion forces two
+$t$-free nonunits, and reduction of $D$ modulo four or five forces
+three for $t=2,5$. With three support primes their omissions are
+disjoint, every $t^2\mid M$, and the two- and three-free counts are
+$3\bmod4$ and $2\bmod3$, respectively. At an undecided height take
+the weaker bound for a fixed or increased valuation. With four
+primes a nonunit omits at most two. Distinct omitted pairs require
+distinct positions. The proper support at a prime denominator must
+omit each other prime somewhere by its gcd-one condition.
+
+\paragraph{Isolated primes in square dimension.}
+The support and multiplicity restrictions are those in the table.
+At an isolated odd $p$ reserve its $p$
+pure nonunit positions. At $p\ge7$ there are at most $37$ active labels
+after reserving the vacuum and the two other odd activities. At seven
+this number is a multiple of three, hence at most $36$. At isolated
+five with no denominator five there are at most sixteen. For at least
+nine fours this is the high-four bound, and with at most eight fours
+eighteen active labels would give total mass at most
+\[
+ 18/625+6/49+2/36+8/16+9/36+1/210^2<1 .
+\]
+The count is even. Thus at every isolated $p\ge5$ the sparse-height
+inequality applies. In the absence of denominator $p$, no mixed
+denominator has $p$-part $p$.
+At the greatest active level $p^a$, $v_p(M)=2a-1$ and at least
+$p-1$ labels occur there (a higher-order packet suffices, and for
+primitive packets reduce equality of the phase masses modulo $p^2$
+after scaling by $p^{2a}$). These give denominator floors both for
+the active labels and the omitted-prime witnesses. At isolated three reserve only two equal pure denominators, by the same
+primitive-mass reduction or a higher-order orbit.
+If seven occurs, five does not, and $m_4+m_6+27>r$, five cannot be
+mixed: it would need sixteen active labels in addition to the vacuum,
+the fours and sixes, and either fourteen sevens or seven sevens and
+three proper, twist-trivial witnesses.
+
+For an isolated $p$, let $E_p$ be the pure $p$-power mass and let
+$C$ be the sum, over observed mixed $b=uk$ with $u>1$ its $p$-part,
+of the least $(a/u)^2$ with $ak\equiv1\pmod u$.
+The mixed-column norm bound \eqref{eq:weyl-mixed-mass} gives
+$C<(p+1)E_p/(p-1)$.
+With fewer than $p^2$ active labels, equality of the primitive masses
+at successive levels gives equal base-$p^2$ digits at each pure
+denominator. Higher-order orbits contribute in multiples of $p$
+and have size at least $ph_p$. Thus each class of $n_b$ labels contributes
+$pc_b/b^2$ to $g_p$ with $(p-1)c_b\le n_b$. For $H$ remaining
+pure positions of floor $b_*$ it follows that
+\[
+ C\le\sum_{b\ {\rm closed\ pure}}
+ \frac{2p\lfloor n_b/(p-1)\rfloor-n_b}{b^2}
+ +\frac{(p+1)\lfloor H/(p-1)\rfloor}{b_*^2}.
+\]
+Indeed $2pc_b$ norm units use at least $(p-1)c_b$ units on the pure
+positions themselves. If a mixed dyadic--$p$ phase occurs,
+each of its required fibers uses four positions of one positive dyadic
+height. In the ternary case the two primitive masses agree. A partial
+difference at denominators of lcm $W$ is a multiple of $1/W^2$. If the
+remaining eligible mass is smaller, the difference is zero.
+Between two such cuts a singleton at maximal dyadic or ternary
+denominator valuation must have coefficient zero, by reduction at that
+prime. A singleton also cannot carry an order-nine phase. Removing these
+positions before reserving the quartets preserves every solution.
+
+\paragraph{Prime-denominator packets.}
+At a prime denominator $p$ of multiplicity $pj$, use the signed
+coefficient equations of Proposition~\ref{result.One-packet} on its proper
+witnesses. For $p=7$ the budget
+$j(7-j)\le12$ forces each coefficient to be the least absolute
+inverse of $b/7$ modulo seven. For any partial list, with remaining
+budget $K$, its missing sum $\sum a/(b/p)$ is bounded in either
+sign by $K/\min |a|(b/p)$, minimizing over admissible remaining
+terms of that sign. With one packet at $p=5,7$ write $W$ for the
+lcm of a nonempty proper initial witness list, $s=\sum aW/b$.
+Then $s\equiv (W/p)\sum a^2\not\equiv0\pmod p$ since the total
+budget is $p-1$. For the next denominator $z$, if the missing
+absolute coefficients sum to $K$, the signed equation gives
+$z\le(K+1/6)W/|s|$. At the last witness put $d=W/\gcd(W,z)$,
+$t=z/\gcd(W,z)$. The gcd-one condition gives $M=Wt$ and
+$st+a_zd=\pm1$. Testing $d\mid W$ is exhaustive.
+For simultaneous single packets at five and seven at most two proper
+labels are shared. In each family separate labels must omit each of
+the two other primes. In the three-label seven family at most one
+can be shared. The cross-column sum of products on the shared
+labels is $-1$, so exactly one is shared, with opposite signs,
+also when the seven coefficients are all signs. Its denominator
+$35k$ has $k\equiv\pm17\pmod{35}$. The remaining seven witnesses
+are obtained from their same signed equation, with the common sign
+specified by the vacuum congruence. With a present five, a mixed
+ternary phase and $m_4\ge9$, the large isolated prime $p\ge5$ has at most
+$r-m_4-20$ pure positions, after the vacuum, fours, five-packet,
+four proper witnesses, two further odd degrees and eight mixed positions.
+When this is at most $2(p-1)$ and $p$ itself is absent,
+Lemma~\ref{result:packet-idempotent} gives $p$ positions at the first
+pure level $B=p^c$ and
+$M_p=B^2/p$, with $M/M_p\equiv-\epsilon\pmod{M_p}$.
+
+\paragraph{Gauss sums.}
+The cancellation criterion of Lemma~\ref{result:small-Gauss} is
+applied with an upper bound for the unassigned mass, after deleting
+known zero class sums. Reduction at a prime detects nonvanishing of
+a singleton at unique maximal valuation, or of a pure $p$-class whose
+multiplicity is prime to $p$. The argument also applies to selected
+individual terms. Thus, after a zero seven-sum, adding one
+ twelfth-denominator twist to $9T_4+4T_6$ leaves one unit modulo two
+when $m_4$ is even; for odd $m_4$ the four-class alone does so.
+The dyadic two-class inequalities are Lemma~\ref{result:coupled-gap}.
+For example, ten fours, five fives, and six sixes give $T_5=0$ and
+$72(1/120+1/840)<1$, hence $T_4=T_6=0$. The remaining mass is
+$1/120$. A fourth prime $p\ge7$ is isolated and absent as a
+denominator, since its packet would exceed that mass; thus
+$M\ge8\cdot3\cdot5\cdot7^3$.
+
+The same denominator argument applies after subtracting deficits of
+complete nonunit degree classes from one. At an isolated odd prime
+$p$, the remaining $p$-active deficit $P$ has $2P$ of $p$-power
+denominator: only pure $p$-denominators contribute, and square
+multipliers have index two at $p$. Every complementary nonzero
+class has $p$-free denominator. Its twist sum is fixed by square
+multipliers, whose index is a power of two; its Galois mean therefore
+has power-of-two denominator. Thus \eqref{eq:nonzero-deficit-remainder} rules out a
+zero remainder.
+The unassigned deficits are bounded by twice their mass, with
+terminal error $1/M$. At isolated $p$ with fewer than $p^2$ active
+labels one uses the digits $pc_b$ above. At all other classes the
+root means are $\mu(k)/\varphi(k)$.
+
+\subsection{Coverage and recorded output}\label{sec:coverage-contract}
+The finite inputs $\mathsf P_{44},\mathsf P_{<44}$ give the starting
+tables, exceptional root exclusions and lower-rank comparisons.
+An occurrence represents a hypothetical datum when its $q,M$ and full
+nonunit degree multiset, including multiplicities, agree. Write
+\begin{equation}\label{eq:arithmetic-coverage}
+ \mathsf H:\quad r\le44\ \Longrightarrow\quad
+ \text{the datum has an archived representative}.
+\end{equation}
+
+\begin{proposition}[Coverage of hypothetical data]
+\label{prop:census-coverage}
+The finite preprocessing outcomes, successful planning and completed
+execution establish $\mathsf H$.
+\end{proposition}
+\begin{proof}
+Fix the datum's ordered denominator list. The preceding bounds admit
+its start, multiplicity, full support and next denominator;
+\eqref{eq:state-update} preserves the residual equation.
+
+Nonsquare counts credit open classes; disjoint reservations and upward
+rounding preserve the mass bounds. Three-prime omission families are
+disjoint, and both possible height cases remain. The preceding tile
+replacement proves the greedy doubling ledger; the norm-four,
+effective-height and codegree-eighteen bounds give its other guards.
+For $q=3$ on $\{2,3,p\}$, the block argument gives $2m_p\le m_{2p}$.
+At a prefix ending in $z$ with $h$ places left and counts $c_b$,
+$2c_p\le c_{2p}+h\mathbf1_{z\le2p}$. Thus the native forcing flag
+stays false, and the exact continuation passes the same bound.
+
+The square count, height and signed-mass tests follow
+Section~\ref{sec:square-structure}. First-witness cache intervals remain
+valid for their stored lcm, support and coefficient shape. Terminal
+bitmap collisions add trials; optional tests retain unresolved branches.
+
+Follow the actual denominator inductively. Smooth generation covers its
+support. Splitting retains the parent or emits all children; grouping
+covers every frontier prefix. Workers consume their fixed prefix before
+forking support. Width handoffs replay the longer compatible prefix with
+unbounded integers; identical payloads have identical continuations.
+Terminal divisor equations recover the last two degrees, and the
+necessary filters accept the full list.
+
+Successful planning and completed receipts account for all $12\,273$
+tasks and $41\,915$ continuations, including empty outputs. The driver
+records every emitted list, including those rejected by terminal tests,
+and accepts a task only after normal termination and exhaustion of its
+exact continuations. The checked import preserves $q,M$ and the full
+multiset, giving an archived representative.
+\end{proof}
+
+The source review \path{checks/coverage.md} binds N01--N14, E07,
+F02--F03 and the square planner/cache steps. Its checker regenerates
+nonsquare keys, checks receipts and matches raw multisets to Lean data.
+These source implications are external to Lean; replay alone does not
+justify pruning.
+
+The archive has $18\,199$ occurrences:
+\[
+\begin{array}{c|rrrrrrr|r}
+ r&1\text{--}38&39&40&41&42&43&44&\text{total}\\ \hline
+ q=1&0&1&2&17&111&914&6269&7314\\
+ q>1&0&0&0&4&65&723&10093&10885.
+\end{array}
+\]
+
+
+\section{Exclusion of the archive}\label{sec:archive-exclusion}
+Five elementary conditions exclude the archive. Write
+$\mathcal D$ for the distinct nonunit degrees and $m_x$ for their
+multiplicities, so
+\[
+ D=1+\sum_{x\in\mathcal D}m_xx^2,\qquad f_x=D/x^2.
+\]
+Each occurrence has rank at most $44$. Each test uses the full multiset
+and is sound independently of census coverage.
+
+\subsection{Primary mass and primitive support}
+Fix a prime $p\mid D$ and put $E_p=\sum_{p\mid f_x}m_xx^2$.
+Every nonunit generates the simple based ring, and the $p$-active
+mass is at most $E_p$. Lemma~\ref{block:packets} therefore gives
+\begin{equation}\label{eq:archive-primary}
+ 2pxE_p\ge(p-1)D\qquad(x\in\mathcal D).
+\end{equation}
+Let $A_p$ contain the degrees $y\in\mathcal D$ with $p\mid f_y$
+such that, for every $p$-free $x\in\mathcal D$ and $g=\gcd(x,y)$,
+\begin{equation}\label{eq:archive-principal-possible}
+ g>1,\qquad p<2m_xg,\qquad m_x(x/g)^2<f_y.
+\end{equation}
+Every nonunit degree in the principal $p$-block lies in $A_p$.
+Indeed coprime vanishing gives the first inequality. Its class trace,
+after division by $x/g$, is an integer congruent to $m_xg$ modulo
+$p$ and strictly between $-m_xg$ and $m_xg$, giving the second.
+The mean-square norm bound, including the vacuum, gives the third.
+The principal-block trace and Lemma~\ref{lem:primitive-support} require
+\begin{equation}\label{eq:archive-principal-gcd}
+ \gcd A_p=1.
+\end{equation}
+A failed inequality in \eqref{eq:archive-primary}, or a common divisor
+greater than one in \eqref{eq:archive-principal-gcd}, is a direct
+integer certificate.
+
+\subsection{The two consequences of small blocks}
+Say that a nonunit degree $d$ is \emph{isolated under doubling} when neither
+$2d$ nor $d/2$ is a nonunit degree. By Lemma~\ref{lem:basic-table},
+$d\ge6$, so a half-degree partner cannot be the vacuum.
+
+\begin{lemma}\label{lem:archive-small-blocks}
+The following conditions are necessary.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item Suppose $D=qM^2$, $q\in\{2,3,5\}$, $p\ne q$ is prime,
+and $d=M/p\in\mathcal D$. If $q=3$ or $5$, suppose also that $d$ is
+isolated under doubling. Then
+\begin{equation}\label{eq:archive-height-cut}
+ \gcd\{x\in\mathcal D:p\nmid x\}=1.
+\end{equation}
+\item Let $d\in\mathcal D$. If $3\mid q$, $3\nmid M/d$, and $d$ is isolated under
+doubling, then $3\mid m_d$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+In (i) the degree $d$ has codegree $qp^2$, hence defect one at
+$q$. Lemma~\ref{block:defectone} makes its full block an equal
+pair at two. At three or five every unequal alternative needs
+a degree $2d$ or $d/2$, so the block is again equal.
+Lemma~\ref{cor:equal-block-size} gives exactly $q$ labels,
+whose effective squared norm is $D/(qd^2)=p^2$.
+Proposition~\ref{prop:effective-prime-square-support} now gives
+\eqref{eq:archive-height-cut}.
+
+In (ii), square-freeness of $q$ makes every degree-$d$ label
+ternary defect one. The same shape argument partitions the entire
+degree class into full equal triples. Thus $3\mid m_d$.
+\end{proof}
+
+\subsection{Two four-column trace obstructions}
+The remaining certificates have $D=M^2$, $5\Vert M$, $81\mid M$,
+and a degree $n=M/5$. Lemma~\ref{result:five-reduction} gives
+one packet at five and four proper $5$-free labels, with Weyl
+coefficients $\pm1$. Choose an active degree-$n$ row $X$.
+Equation~\eqref{eq:packet-trace} makes its entries on the four
+proper labels signs; principality at five fixes each sign
+$\epsilon_x\equiv x\pmod5$.
+Lemma~\ref{block:height} supports the row on $P_5$, hence on
+$5$-free labels, since $v_5(D)=2$.
+
+The four proper degrees occur once and have one of the two patterns
+below. The second column bounds their possible signed contributions
+to the principal ternary trace, by
+\eqref{eq:archive-principal-possible}.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Proper degrees & Possible signed contributions from $P_3$\\
+\midrule
+$56,84,189,216$ & $56,-84,216$\\
+$21,216,896,1134$ & $216,896$\\
+\bottomrule
+\end{tabular}
+\end{center}
+No degree-$n$ label lies in $P_3$, since its codegree is $25$.
+Thus \eqref{eq:principal-trace} requires, respectively,
+\[
+ 81\mid1+56a-84b+216c
+ \qquad\text{or}\qquad
+ 9\mid1+216a+896b,
+ \quad a,b,c\in\{0,1\}.
+\]
+In the first case reduction modulo three forces $a=1$, and then
+modulo nine forces $b=1$. The remaining value $-27+216c$ is
+$-27$ or $27$ modulo $81$. In the second case the residue modulo
+nine is $1$ or $6$. Both are impossible.
+
+\subsection{The complete exclusion}
+Each occurrence has one of the five preceding obstruction witnesses.
+Exact integer checks give this disjoint partition:
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Obstruction & Occurrences\\
+\midrule
+Primary mass & $9992$\\
+Principal-support gcd & $5922$\\
+Effective prime-square gcd & $2013$\\
+Isolated ternary triples & $28$\\
+Four-column trace & $244$\\
+\midrule
+Total & $18\,199$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the prime-square cases the pairs $(q,p)$ are
+$(2,3),(2,5),(2,7),(3,5),(5,3)$; the ternary-triple cases have
+$q=6$. The two trace shapes account for $226$ and $18$ occurrences.
+The certificate check includes the selected degree, multiplicities,
+absence of doubling partners, and the trace-shape hypotheses.
+
+\begin{theorem}[Archive exclusion]\label{thm:archive-exclusion}
+No occurrence in the fixed archive represents the dimension and degree
+multiset of a datum satisfying the hypotheses of Theorem~\ref{alg:rank}.
+\end{theorem}
+\begin{proof}
+Each occurrence has a checked witness violating one of the necessary
+conditions just proved. Thus none can represent such a datum.
+\end{proof}
+
+\section{Completion of the proof}\label{sec:assembly}
+\begin{proof}[Proof of Theorem~\ref{alg:rank}]
+By Proposition~\ref{prop:census-coverage}, every hypothetical datum of
+rank at most $44$ has an archived representative. This contradicts
+Theorem~\ref{thm:archive-exclusion}. Hence $r\ge45$.
+\end{proof}
+
+\subsection*{Scope of the formal verification}
+\label{formal:arithmetic-boundary}\label{sec:formal-boundary}
+\label{app:concordance}\label{formal:concordance}
+Lean's \path{conclusion_of_elementary_coverage} proves
+$\mathsf H\Rightarrow r\ge45$, where
+$\mathsf H=\texttt{SpecializedCoverage}$. Archive exclusion needs no
+coverage or preprocessing input. The reviewed source, finite preprocessing
+and completed planning and execution establish $\mathsf H$ conventionally.
+
+The stronger interface assumes $\mathsf P_{44},\mathsf P_{<44},\mathsf C$:
+Lean proves policy preservation under the first two, then $\mathsf H$
+from coverage $\mathsf C$ of all policy-admitted lists. The direct proof
+does not assert $\mathsf C$. These are parameters, not axioms. Lean
+sources and endpoints are unchanged; source correspondence, execution,
+compilation and categorical construction remain external.
+
+\subsection*{AI use declaration}
+GPT-6 Astra and GPT-6.2 Astra assisted with the development and drafting of proofs, the literature search, and the implementation and checking of the finite calculations.
+
+
+
+\begin{thebibliography}{99}
+\bibitem{ABPP}
+M.~A.~Alekseyev, W.~Bruns, S.~Palcoux and F.~V.~Petrov,
+\href{https://doi.org/10.1063/5.0334158}{\emph{Classification of integral
+modular data up to rank 13}}, J. Math. Phys. \textbf{67} (2026), 081701.
+
+\bibitem{BNRW}
+P.~Bruillard, S.-H.~Ng, E.~C.~Rowell and Z.~Wang,
+\href{https://doi.org/10.1090/jams/842}{\emph{Rank-finiteness for modular categories}},
+J. Amer. Math. Soc. \textbf{29} (2016), no.~3, 857--881.
+
+\bibitem{BPBurnside}
+S.~Burciu and S.~Palcoux,
+\href{https://doi.org/10.1142/S0219199726500070}{\emph{Burnside-type
+results for fusion categories}}, Commun. Contemp. Math. (2026), article 2650007.
+
+\bibitem{CMSCyclotomic}
+F.~Calegari, S.~Morrison and N.~Snyder,
+\href{https://doi.org/10.1007/s00220-010-1136-2}{\emph{Cyclotomic integers, fusion categories, and subfactors}},
+Comm. Math. Phys. \textbf{303} (2011), 845--896.
+
+\bibitem{DLNCongruence}
+C.~Dong, X.~Lin, and S.-H.~Ng,
+\href{https://doi.org/10.2140/ant.2015.9.2121}{\emph{Congruence property in conformal field theory}},
+Algebra \& Number Theory \textbf{9} (2015), no.~9, 2121--2166.
+
+\bibitem{DP}
+J.~Dong and S.~Palcoux,
+\href{https://arxiv.org/abs/2510.10311}{\emph{A new criterion for integral
+modular categorification}}, arXiv:2510.10311 (2025).
+
+\bibitem{ENOannals}
+P.~Etingof, D.~Nikshych, and V.~Ostrik,
+\href{https://doi.org/10.4007/annals.2005.162.581}{\emph{On fusion categories}},
+Ann. of Math. \textbf{162} (2005), no.~2, 581--642.
+
+\bibitem{Hall}
+P.~Hall, \href{https://doi.org/10.1112/jlms/s1-10.37.26}
+{\emph{On representatives of subsets}}, J. London Math. Soc.
+\textbf{10} (1935), 26--30.
+
+\bibitem{LPR}
+Z.~Liu, S.~Palcoux, and Y.~Ren,
+\href{https://doi.org/10.1142/S0129167X23500301}{\emph{Interpolated family of non-group-like simple integral fusion rings of Lie type}},
+Internat. J. Math. \textbf{34} (2023), no.~6, 2350030.
+
+\bibitem{Nevins}
+M.~Nevins, \href{https://doi.org/10.4153/CJM-2005-026-1}{\emph{Branching
+rules for principal series representations of $\mathrm{SL}(2)$ over a
+$p$-adic field}}, Canad. J. Math. \textbf{57} (2005), 648--672.
+
+\bibitem{NSind}
+S.-H. Ng and P. Schauenburg, \href{https://doi.org/10.1007/s00220-010-1096-6}{\emph{Congruence subgroups and generalized Frobenius--Schur indicators}}, Comm. Math. Phys. \textbf{300} (2010), 1--46.
+
+\bibitem{PrasadSL}
+A.~Prasad, \href{https://arxiv.org/abs/0712.4051}{\emph{Representations
+of $\mathrm{GL}_2(\mathbb F_q)$ and $\mathrm{SL}_2(\mathbb F_q)$, and
+some remarks about $\mathrm{GL}_n(\mathbb F_q)$}}, 2007.
+
+\bibitem{Stacks}
+The Stacks Project Authors, \emph{The Stacks Project},
+\href{https://stacks.math.columbia.edu/tag/04GH}{Tag 04GH} and
+\href{https://stacks.math.columbia.edu/tag/09XI}{Tag 09XI}.
+\end{thebibliography}
+
+\end{document}

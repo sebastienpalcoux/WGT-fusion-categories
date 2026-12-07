@@ -1,0 +1,70 @@
+{
+  "status": "passed",
+  "scope": "The unchanged 28 November referee checker was run on the retained 27 November archive, whose frozen census/source.zip is byte-identical to this revision. It independently checks all raw degree multisets, the mass budgets, Gram configurations, high-four endpoints and terminal oracle comparisons. No native census or Lean kernel was rerun.",
+  "checker": "checks/referee.py",
+  "checker_sha256": "038f1f46b762cba1e139bc1dbf50a9cfc5ce8c745f034d426203107d4223cf38",
+  "referee_attachment_source_unchanged": true,
+  "command": [
+    "python3",
+    "-B",
+    "checks/referee.py",
+    "rank45.zip",
+    "--compare-terminal"
+  ],
+  "input_archive_release": "rank45-2026-11-27",
+  "input_archive_sha256": "7e14aa2fea4d1ca51797b3d8100d0c6a82d01adaadcdee6a15bbd96922231f44",
+  "frozen_source_sha256": "5e9d857ee5491e3b988f7d48fb6d7d3953ce60ff9663db143ca553f364e47202",
+  "current_frozen_source_matches_audited_archive": true,
+  "exit_code": 0,
+  "distinct_degree_multisets": 18199,
+  "independent_first_obstructions": {
+    "mass": 9992,
+    "principal": 7564,
+    "effective": 379,
+    "ternary": 20,
+    "trace": 244
+  },
+  "rank44_square_nine_fours": 1361,
+  "rank44_square_ten_fours": 635,
+  "rank44_square_M136080_nine_fours": 686,
+  "mass_budgets": [
+    "11977/6600",
+    "3681/1960",
+    "57959/29400"
+  ],
+  "gram_sign_configurations": 1440,
+  "gram_surviving_parameters": [
+    2,
+    -1,
+    -1,
+    4,
+    2,
+    2
+  ],
+  "high_four_endpoints": [
+    {
+      "M": 136080,
+      "proper_unions": 13,
+      "deficit_configurations": 0,
+      "residual_targets": 0,
+      "maximal_slots": 0,
+      "survivors": 0
+    },
+    {
+      "M": 15482880,
+      "proper_unions": 39,
+      "deficit_configurations": 218,
+      "residual_targets": 5092,
+      "maximal_slots": 5,
+      "survivors": 0
+    }
+  ],
+  "terminal_comparisons": 19200,
+  "terminal_summed_solution_set_sizes": 189,
+  "terminal_reference_calls": 3000,
+  "cap_zero_fallback_entries": 200,
+  "stdout_sha256": "60bdd4b6d6a17cb59e304e39c7cc85fb96be805af6e85a181a83ce1f36d18fc0",
+  "stdout": "Rank-44 square rows with nine and ten fours 1361 635\nRank-44 square rows at 136080 with nine fours 686\nDistinct multisets 18199\nIndependent first obstruction [('effective', 379), ('mass', 9992), ('principal', 7564), ('ternary', 20), ('trace', 244)]\nTrace shapes [((21, 216, 896, 1134), 18), ((56, 84, 189, 216), 226)]\nrank, square, nonsquare 39 1 0\nrank, square, nonsquare 40 2 0\nrank, square, nonsquare 41 17 4\nrank, square, nonsquare 42 111 65\nrank, square, nonsquare 43 914 723\nrank, square, nonsquare 44 6269 10093\nExample principal (39, 6350400, 2, [(1, 1), (6, 1), (10, 2), (15, 1), (21, 1), (56, 1), (84, 1), (210, 1), (280, 2), (315, 1), (360, 14), (420, 1), (504, 5), (630, 7)])\nExample mass (41, 228614400, 3, [(1, 1), (6, 1), (10, 2), (14, 2), (15, 1), (21, 1), (280, 2), (560, 2), (945, 1), (1260, 1), (2160, 14), (3024, 5), (3780, 8)])\nExample effective (42, 16200000, (5, 3), [(1, 1), (10, 1), (18, 2), (24, 1), (40, 1), (45, 1), (75, 2), (150, 2), (360, 3), (450, 4), (600, 10), (900, 14)])\nExample trace (43, 18517766400, (56, 84, 189, 216), [(1, 1), (20, 2), (56, 1), (70, 1), (84, 1), (120, 1), (189, 1), (216, 1), (280, 1), (405, 1), (540, 1), (840, 1), (1890, 1), (2835, 1), (5670, 2), (11340, 1), (15120, 1), (17010, 1), (19440, 7), (22680, 2), (27216, 5), (34020, 9)])\nExample ternary (44, 174960000, 135, [(1, 1), (12, 4), (18, 2), (20, 2), (135, 2), (225, 1), (1080, 6), (1350, 1), (1800, 4), (2700, 21)])\nLemma 7.9 mass budgets 11977/6600 3681/1960 57959/29400\nLemma 7.13 configurations and surviving parameters 1440 [(2, -1, -1, 4, 2, 2)]\nHigh-four root, unions, deficit profiles, targets, maximal slots, survivors 136080 13 0 0 0 0\nHigh-four root, unions, deficit profiles, targets, maximal slots, survivors 15482880 39 218 5092 5 0\nTerminal grid, solutions, reference calls, cap-zero fallback entries 19200 189 3000 200\n",
+  "fresh_native_census_run": false,
+  "fresh_kernel_build": false
+}

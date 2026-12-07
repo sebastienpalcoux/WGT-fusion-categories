@@ -1,0 +1,140 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=23mm]{geometry}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,array,xurl,xcolor}
+\usepackage[colorlinks,linkcolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{pdftitle={Rank 45: revision letter, 29 November 2026},pdfauthor={Sebastian Burciu, Jingcheng Dong and Sebastien Palcoux}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Revision letter}\\[5pt]
+Response to the two referee reports of 28 November 2026\\[3pt]
+Changes to the 27 November package \quad $\cdot$ \quad 29 November 2026
+\end{center}
+
+Dear Sebastian and Jingcheng,
+
+Thank you for the reports and independent computations. This fresh
+letter replaces the previous letter and describes changes to both
+editions of the reviewed release \path{rank45-2026-11-27}.
+Theorem~A, Corollary~B, the arithmetic datum and the \(18\,199\)
+archived degree multisets are unchanged.
+The compact edition remains 38 pages; the expanded edition grows
+from 58 to 59 pages, with the original typography retained.
+
+\section*{1. Keeping the paper focused}
+
+We have not added the proposed odd-dimensional rank-57 corollary.
+The present paper is devoted to the uniform rank-45 theorem. The
+broader work already treats odd dimension with the stronger bound
+\(217\), together with further results and applications to perfect
+categories. Those developments belong in that broader version.
+
+We retain the odd-dimensional exclusion for \(r\le44\), because it
+is needed in the general proof, and state this range explicitly in
+the introduction. The compact and expanded files remain two
+expositions of the same focused result. The expanded exposition is
+distinct from the broader multi-result work. The unfinished research
+draft remains absent from both editions' references and proof
+dependencies.
+
+\section*{2. Mathematical corrections in both editions}
+
+\textbf{Non-pointedness (compact finding 1).}
+The abstract now explicitly includes \emph{non-pointed} in the
+statement for based-simple integral fusion rings. The numbered
+statements already included this necessary hypothesis.
+
+\textbf{Effective characters (compact finding 2; expanded finding 2).}
+The proof now establishes support off the entire neutral coordinate
+space. Block invariance and the central square give
+\(W_\ell c\parallel e_X\). Unitarity and the unique neutral label imply
+\[
+ W_\ell(c^\perp\cap\mathbb CB)
+ =e_X^\perp\cap\mathbb CB\subseteq(\mathbb CF)^\perp.
+\]
+Complementary factors preserve the phase projector, giving the
+restriction of the ordinary character required in the argument.
+
+\textbf{Coordinate planes (expanded finding 3).}
+Scalar unipotent action would force scalar Weyl action. Otherwise
+the unipotent has distinct eigenvalues, so its only invariant lines
+are the coordinate axes. Unitarity and the hypothesis that the Weyl
+operator moves an axis establish irreducibility.
+
+\textbf{Multiplicity and mass counts (compact finding 3; expanded
+finding 4).}
+The principal-series argument now counts each generic inverse pair
+once, treats the two quadratic constituents separately, and includes
+the vacuum Steinberg contribution. The codegree-eight proof explicitly
+uses the joint phase bound and Hall's theorem for disjoint
+reservations. After reserving the actual threes, the remaining
+positions charged to three have denominator at least six.
+
+\textbf{Signatures and their range (compact finding 4; expanded
+finding 1).}
+The counts \(12,11,9,6,1\) are now identified as surviving
+\emph{mixed signatures for the rank-44 budget}. Their tuple is defined
+at first use and distinguished from full degree multisets. Nearby
+coarse counts and deficit configurations are named consistently.
+The through-rank-40 refinement explicitly retains \(m\ge9\);
+the through-rank-41 bound \(m\le12\) also covers \(m<9\).
+
+\newpage
+\section*{3. Computational corrections and checks}
+
+\textbf{Terminal coverage (expanded finding 5).}
+The instrumented test distinguishes \(320\) cap-zero comparisons
+from \(200\) actual fallback entries and \(120\) modulo-eight early
+exits. The regular \(19\,200\) comparisons include \(3\,000\)
+reference-fallback calls. All result sets agree. The supplied
+referee checker adds the independent divisor-pair comparison.
+
+\textbf{Odd-dimensional metadata (expanded finding 6).}
+The current producer entry point writes \emph{Odd dimension excluded
+through rank 44.} A checked text correction is applied after extracting
+the frozen source. Original source archives, manifests, receipts and
+raw data remain byte-identical. The correction record verifies that
+numerical expressions and search branches are unchanged, records the
+old and current source identities, and checks idempotence.
+Historical references to a larger odd-rank range make no such claim
+for this focused release.
+
+\textbf{Fresh verification.}
+The new independent referee checker excludes all \(18\,199\) distinct
+raw degree multisets, with first-witness counts
+\(9\,992,7\,564,379,20,244\). The original assigned certificates are
+preserved. Its mass, Gram, high-multiplicity endpoint and terminal
+checks also pass. The package checks reconcile task records and the
+full-multiset import, and verify source and document identities.
+
+All \(2\,702\) Lean source files are unchanged. Fresh source, import
+and generator checks are distinguished from the retained successful
+kernel validation. No fresh Lean build or full census execution is
+claimed. The coverage input \(\mathsf H\) still rests on the
+conventional source argument and recorded computation; the direct
+Lean endpoint remains \(\mathsf H\Rightarrow r\ge45\).
+
+\section*{4. Versioned supplement and complete delivery}
+
+\textbf{Permanent deposit (compact finding 5).}
+The exact companion is supplied as release
+\mbox{\texttt{rank45-2026-11-29}}; both manuscripts identify its source/evidence
+manifest by SHA-256. This complete archive is ready for deposit with
+the article. A permanent public URL or DOI for this exact release
+remains to be assigned before publication. The public GitHub
+repository contains earlier editions; its existing links do not
+identify this package. The permanent deposit is therefore recorded
+as a remaining publication item.
+
+The package includes both manuscripts in TeX and PDF, one shared
+\path{overview.pdf}, one shared \path{diagram.pdf}, this single
+current letter, and dedicated \path{lean/}, \path{census/} and
+\path{checks/} folders. The overview and diagram are regenerated
+from the current common proof specification. Both the previous and
+new referee attachments are preserved with their original bytes
+inside \mbox{\texttt{checks/referee.zip}}. Earlier formal, computational and
+recovery evidence is retained.
+
+\end{document}

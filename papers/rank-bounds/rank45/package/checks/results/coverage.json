@@ -1,0 +1,379 @@
+{
+  "all_tasks": 12273,
+  "archivedRows_index_checked": true,
+  "checked_at_utc": "2026-11-29T16:08:33.702132+00:00",
+  "container_sha256": {
+    "census/source.zip": "5e9d857ee5491e3b988f7d48fb6d7d3953ce60ff9663db143ca553f364e47202",
+    "lean/project.zip": "87c1e16a28606a141e90db146a964f0b5ddcdbb24698ed149a3b20d8fa7560c1",
+    "reference-census.zip": "930547c7156974c7b6af6c52025c61bd93de01014f10c766d166a16bd4753ffc"
+  },
+  "empty_tasks": 12104,
+  "fresh_lean_kernel": false,
+  "fresh_native_producer": false,
+  "global_C_proved": false,
+  "indexed_chunks": 285,
+  "mathematical_source_review": "Separate conventional argument; not established by this accounting check.",
+  "max_nonsquare_worker_prefix": 35,
+  "native_counter_totals": {
+    "exact_rows": 1,
+    "handoffs": 41915,
+    "native": 18198,
+    "nodes": 8576615734,
+    "profiles": 18199
+  },
+  "packed_source_files": 6,
+  "preflight_bound_rank_manifests": 44,
+  "preparation_sources_match_reviewed_files": true,
+  "preparation_structural_sha256": "54b8723dcdabf91e0ae83af4cbb0c335e71af0119deae95c835196752ad8957e",
+  "ranks": [
+    {
+      "empty_tasks": 0,
+      "nonsquare_tasks": 0,
+      "rank": 1,
+      "records": 0,
+      "tasks": 0
+    },
+    {
+      "empty_tasks": 0,
+      "nonsquare_tasks": 0,
+      "rank": 2,
+      "records": 0,
+      "tasks": 0
+    },
+    {
+      "empty_tasks": 0,
+      "nonsquare_tasks": 0,
+      "rank": 3,
+      "records": 0,
+      "tasks": 0
+    },
+    {
+      "empty_tasks": 0,
+      "nonsquare_tasks": 0,
+      "rank": 4,
+      "records": 0,
+      "tasks": 0
+    },
+    {
+      "empty_tasks": 0,
+      "nonsquare_tasks": 0,
+      "rank": 5,
+      "records": 0,
+      "tasks": 0
+    },
+    {
+      "empty_tasks": 0,
+      "nonsquare_tasks": 0,
+      "rank": 6,
+      "records": 0,
+      "tasks": 0
+    },
+    {
+      "empty_tasks": 0,
+      "nonsquare_tasks": 0,
+      "rank": 7,
+      "records": 0,
+      "tasks": 0
+    },
+    {
+      "empty_tasks": 0,
+      "nonsquare_tasks": 0,
+      "rank": 8,
+      "records": 0,
+      "tasks": 0
+    },
+    {
+      "empty_tasks": 0,
+      "nonsquare_tasks": 0,
+      "rank": 9,
+      "records": 0,
+      "tasks": 0
+    },
+    {
+      "empty_tasks": 0,
+      "nonsquare_tasks": 0,
+      "rank": 10,
+      "records": 0,
+      "tasks": 0
+    },
+    {
+      "empty_tasks": 0,
+      "nonsquare_tasks": 0,
+      "rank": 11,
+      "records": 0,
+      "tasks": 0
+    },
+    {
+      "empty_tasks": 0,
+      "nonsquare_tasks": 0,
+      "rank": 12,
+      "records": 0,
+      "tasks": 0
+    },
+    {
+      "empty_tasks": 0,
+      "nonsquare_tasks": 0,
+      "rank": 13,
+      "records": 0,
+      "tasks": 0
+    },
+    {
+      "empty_tasks": 0,
+      "nonsquare_tasks": 0,
+      "rank": 14,
+      "records": 0,
+      "tasks": 0
+    },
+    {
+      "empty_tasks": 0,
+      "nonsquare_tasks": 0,
+      "rank": 15,
+      "records": 0,
+      "tasks": 0
+    },
+    {
+      "empty_tasks": 0,
+      "nonsquare_tasks": 0,
+      "rank": 16,
+      "records": 0,
+      "tasks": 0
+    },
+    {
+      "empty_tasks": 0,
+      "nonsquare_tasks": 0,
+      "rank": 17,
+      "records": 0,
+      "tasks": 0
+    },
+    {
+      "empty_tasks": 0,
+      "nonsquare_tasks": 0,
+      "rank": 18,
+      "records": 0,
+      "tasks": 0
+    },
+    {
+      "empty_tasks": 0,
+      "nonsquare_tasks": 0,
+      "rank": 19,
+      "records": 0,
+      "tasks": 0
+    },
+    {
+      "empty_tasks": 0,
+      "nonsquare_tasks": 0,
+      "rank": 20,
+      "records": 0,
+      "tasks": 0
+    },
+    {
+      "empty_tasks": 0,
+      "nonsquare_tasks": 0,
+      "rank": 21,
+      "records": 0,
+      "tasks": 0
+    },
+    {
+      "empty_tasks": 0,
+      "nonsquare_tasks": 0,
+      "rank": 22,
+      "records": 0,
+      "tasks": 0
+    },
+    {
+      "empty_tasks": 0,
+      "nonsquare_tasks": 0,
+      "rank": 23,
+      "records": 0,
+      "tasks": 0
+    },
+    {
+      "empty_tasks": 0,
+      "nonsquare_tasks": 0,
+      "rank": 24,
+      "records": 0,
+      "tasks": 0
+    },
+    {
+      "empty_tasks": 0,
+      "nonsquare_tasks": 0,
+      "rank": 25,
+      "records": 0,
+      "tasks": 0
+    },
+    {
+      "empty_tasks": 0,
+      "nonsquare_tasks": 0,
+      "rank": 26,
+      "records": 0,
+      "tasks": 0
+    },
+    {
+      "empty_tasks": 1,
+      "nonsquare_tasks": 1,
+      "rank": 27,
+      "records": 0,
+      "tasks": 1
+    },
+    {
+      "empty_tasks": 1,
+      "nonsquare_tasks": 1,
+      "rank": 28,
+      "records": 0,
+      "tasks": 1
+    },
+    {
+      "empty_tasks": 3,
+      "nonsquare_tasks": 3,
+      "rank": 29,
+      "records": 0,
+      "tasks": 3
+    },
+    {
+      "empty_tasks": 4,
+      "nonsquare_tasks": 4,
+      "rank": 30,
+      "records": 0,
+      "tasks": 4
+    },
+    {
+      "empty_tasks": 6,
+      "nonsquare_tasks": 6,
+      "rank": 31,
+      "records": 0,
+      "tasks": 6
+    },
+    {
+      "empty_tasks": 8,
+      "nonsquare_tasks": 7,
+      "rank": 32,
+      "records": 0,
+      "tasks": 8
+    },
+    {
+      "empty_tasks": 9,
+      "nonsquare_tasks": 8,
+      "rank": 33,
+      "records": 0,
+      "tasks": 9
+    },
+    {
+      "empty_tasks": 15,
+      "nonsquare_tasks": 11,
+      "rank": 34,
+      "records": 0,
+      "tasks": 15
+    },
+    {
+      "empty_tasks": 22,
+      "nonsquare_tasks": 13,
+      "rank": 35,
+      "records": 0,
+      "tasks": 22
+    },
+    {
+      "empty_tasks": 345,
+      "nonsquare_tasks": 332,
+      "rank": 36,
+      "records": 0,
+      "tasks": 345
+    },
+    {
+      "empty_tasks": 479,
+      "nonsquare_tasks": 461,
+      "rank": 37,
+      "records": 0,
+      "tasks": 479
+    },
+    {
+      "empty_tasks": 605,
+      "nonsquare_tasks": 570,
+      "rank": 38,
+      "records": 0,
+      "tasks": 605
+    },
+    {
+      "empty_tasks": 895,
+      "nonsquare_tasks": 816,
+      "rank": 39,
+      "records": 1,
+      "tasks": 896
+    },
+    {
+      "empty_tasks": 1082,
+      "nonsquare_tasks": 932,
+      "rank": 40,
+      "records": 2,
+      "tasks": 1083
+    },
+    {
+      "empty_tasks": 1450,
+      "nonsquare_tasks": 1125,
+      "rank": 41,
+      "records": 21,
+      "tasks": 1463
+    },
+    {
+      "empty_tasks": 1818,
+      "nonsquare_tasks": 1287,
+      "rank": 42,
+      "records": 176,
+      "tasks": 1844
+    },
+    {
+      "empty_tasks": 2417,
+      "nonsquare_tasks": 1430,
+      "rank": 43,
+      "records": 1637,
+      "tasks": 2462
+    },
+    {
+      "empty_tasks": 2944,
+      "nonsquare_tasks": 1575,
+      "rank": 44,
+      "records": 16362,
+      "tasks": 3027
+    }
+  ],
+  "raw_rows_equal_packed_rows_in_order": 18199,
+  "regenerated_nonsquare_tasks": 8582,
+  "scope": "Regenerated nonsquare partitions, all recorded task accounting, and exact full-multiset import. No native producer or Lean kernel execution; no source-correctness claim from finite tests.",
+  "script_sha256": "ff67eb12123329928cdea95640920c10bd0c649b3828f9be23d3dbea9a036c5f",
+  "source_sha256": {
+    "arithmetic/block_trace.py": "7762d00d3aa8e5436679ff8576c31e6f69b14aac6bd49ac260b9161d28f34212",
+    "arithmetic/gauss_divisors.py": "d38ad31d40a07e7fb2f6e3f69d620586ec65d90b5739c6f5ca86c0009ea766dc",
+    "arithmetic/high-four44-mixed.json": "46977fa19596039f39d3d3b43f6d3a2b50fdb9ea1ab83102ec8856627d6328a9",
+    "arithmetic/int_deficits.py": "9959e639709d0e1bb511a9fd7ad45ccca86788f8131ba7aba1103fe5f4f5fc43",
+    "arithmetic/large_four.py": "fb036d1734b80b0661a1c3f366e4e511f95892d330c6f9fd892ea3f681143fbc",
+    "arithmetic/row_quota.py": "6d9e4b9df2d3e16bacf7d9842a90ef68bb6fcad1e1f0857319cebb2ce0b6e72e",
+    "engine/defect.py": "4d6f8926b00e950a5bc830eb9ba907f79c70d55d0f2a958afd238d0b256d30a3",
+    "engine/denominators.py": "113efe938b13424a391cd4a43c2574912cd7786945e12547def693560a549571",
+    "engine/nonsquare_exact.py": "8677bdb2e281356f583200cedc90964032610e87eadcccc1432c32d6ec12d3b1",
+    "engine/prefilter.hpp": "6a9b99c8c4a5259d4e9605479fdad2371d8aab9485397f40f9de6e9e38c0fd68",
+    "engine/primes.py": "f8a37aa559a381c3fa215f2f77c0aade7fe3eec131939550cee22a346cd1cb01",
+    "engine/square_exact.py": "0386d9406b9e295789b1b386490669bc472b22960bc184ed3194ea8cdf3202bd",
+    "engine/starts.py": "af08dc07b317b0564eea4e8bc510f292e3f16277517dd7ef2deaa60434a01441",
+    "engine_src/block.py": "759b3a24b1cadf440717caebbe2455a6cd84582d3918e5b422cbec0a73fb3210",
+    "engine_src/degree_rows.py": "1ea45a716a51402920341087d77a83800ffe5befbb22752882548c607d249431",
+    "engine_src/exact_square44.py": "a44f0b505e9fa2d736afedf97379dfa076c6fb5a7330d36066705c664ff75f4f",
+    "engine_src/exact_square_legacy.py": "21ea73541909e87408cddfce0f512951d1dbceb52e6f48c48d17ac266390cecf",
+    "engine_src/nonsquare.cpp": "6172185086208f6dee8ca9e1c3a7d91a2dae77947b4f0d78ae9970c8b349616a",
+    "engine_src/nonsquare.py": "91c8ec20285a275ce3e34ebcb5799136cc2113ed4bbae3e079b0e082a1fb5ea3",
+    "engine_src/square.py": "afc733e86399d4980a8837f285fc43c5561db057d721a10eec1f9e34a471a27d",
+    "engine_src/square44.cpp": "a873df90a43b0b28531363780ff1cf4424e60e34bf17ed8045cde3199870530e",
+    "engine_src/terminal_fast.py": "6eed1861a695018296a646edcdfb7ab03f1a773d688c9ab1b6518fd29d6d8a1b",
+    "multiplication.py": "30d3775b9881b1ea0e0af525b96c0e07601142137c67a7c67264f9bd9326be8b",
+    "phase-mass/phase_norms.py": "acb8a44871b97fb9cb704046f6539a904108822e405eb9bde2c2f8b645f15840",
+    "preflight.py": "34591265d3fa25f9292b33c7d8e926e78b214a50440d7b6a30f75233ece95eb7",
+    "prime_square.py": "0b24319e90465f54be9f57af1dc34a713c3e692a1ca72d446bf1396233a1b6b5",
+    "run.py": "e5c44694a54c8358b6b0041026b31399e607750fa5ababce7ddf385c4a234d13",
+    "screen.py": "4992f3abb3e20c3831d9603801e364eb8e484162bf3866793140399fdd475b78",
+    "terminal.py": "e73ef104e171093235160014c8f2ec5e0b2e8b8902f6f3ef9a63cc8e0f940ee6",
+    "tests/adapter-reference-audit.json": "d38c1eb6be8e6cfba2f9d249242486e1098f0d641cbf18bc58f2a64937b4d099",
+    "tests/lower-structural-audit.json": "aafb34af892ac4c403973e96ec41dd97315e5740e383e54ea5862195ca6c12d5",
+    "tests/test_driver_accounting.py": "01839d6ec29cd3e12db2aa78760b31183d28c67ac70db8704cf5411a81abc4c6",
+    "tests/test_prime_square.py": "5558857fc4b12e86b8b6860fece9904ae8c999817d41029f8827993d463ffae9",
+    "trace.py": "efbd93b69e3bae1ba212898078ba38e8ff73f9d6b440c9b287b2f1f5bb40e7a7"
+  },
+  "status": "passed"
+}

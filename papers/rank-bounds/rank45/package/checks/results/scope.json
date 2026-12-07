@@ -1,0 +1,48 @@
+{
+  "status": "passed",
+  "changes": [
+    {
+      "path": "engine_src/nonsquare.py",
+      "before_sha256": "91c8ec20285a275ce3e34ebcb5799136cc2113ed4bbae3e079b0e082a1fb5ea3",
+      "corrected_sha256": "0dec849f2ce13be8bae88d9a2716c2046e3061ec8ede35d712c42a11a1e1b817",
+      "criterion": "Python AST identical after normalizing only the designated prose/diagnostic strings",
+      "status": "corrected",
+      "passed": true
+    },
+    {
+      "path": "run.py",
+      "before_sha256": "e5c44694a54c8358b6b0041026b31399e607750fa5ababce7ddf385c4a234d13",
+      "corrected_sha256": "af80c3bca98819d3d70e092637d3ed4e32b2c0f5d39188a7da68bff99332256c",
+      "criterion": "Python AST identical after normalizing only the designated prose/diagnostic strings",
+      "status": "corrected",
+      "passed": true
+    },
+    {
+      "path": "engine_src/nonsquare.cpp",
+      "before_sha256": "6172185086208f6dee8ca9e1c3a7d91a2dae77947b4f0d78ae9970c8b349616a",
+      "corrected_sha256": "210ffc794eb9c2066630c66072734b1a0146025b73e27d449edb47c958723eb1",
+      "criterion": "C++ bytes identical except the designated diagnostic string literal",
+      "status": "corrected",
+      "passed": true
+    }
+  ],
+  "idempotence_passed": true,
+  "previous_overlay_compatibility_passed": true,
+  "automatic_extraction_overlay_passed": true,
+  "automatic_extraction": {
+    "run_sha256": "af80c3bca98819d3d70e092637d3ed4e32b2c0f5d39188a7da68bff99332256c",
+    "current_scope_present": true,
+    "stale_scope_absent": true
+  },
+  "installation": {
+    "installed_sha256": "77ca0b0a4805202c3b5abcd1007ccba56f5273a2c108c6dfecf779785c0726f2",
+    "historical_overlay_sha256": "1d6358ec2dfba6e69d3a6803a8da2dff3cb3dcc2bcf29bfd1dfc44fbc5de0994"
+  },
+  "historical_source_archive_byte_identical": true,
+  "source_archive_sha256": "5e9d857ee5491e3b988f7d48fb6d7d3953ce60ff9663db143ca553f364e47202",
+  "historical_reference_archive_byte_identical": true,
+  "reference_archive_sha256": "930547c7156974c7b6af6c52025c61bd93de01014f10c766d166a16bd4753ffc",
+  "search_expressions_changed": false,
+  "fresh_native_census_run": false,
+  "scope": "Only the four designated prose/diagnostic strings change; historical sources, manifests and receipts remain byte-identical."
+}

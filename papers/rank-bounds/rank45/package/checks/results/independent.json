@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "checked_at_utc": "2026-11-27T14:04:18.062784+00:00",
+  "scope": "Independent reconstruction of the five archive obstructions from raw degree multisets; no assigned witness fields, no producer rerun, no global coverage proof.",
+  "script": "checks/independent.py",
+  "script_sha256": "61404bd9d44ad52aebc018e0dbf30a30bf58b56167bc61b4413fafb8e6718b99",
+  "source_archive_sha256": "5e9d857ee5491e3b988f7d48fb6d7d3953ce60ff9663db143ca553f364e47202",
+  "reference_archive_sha256": "930547c7156974c7b6af6c52025c61bd93de01014f10c766d166a16bd4753ffc",
+  "invocation": "python3 -B checks/independent.py <rank45.zip>",
+  "execution_input": "A temporary ZIP containing the identical rank45/census/source.zip payload; document files are not inputs to this checker.",
+  "exit_code": 0,
+  "stdout": "rank square nonsquare\n39 1 0\n40 2 0\n41 17 4\n42 111 65\n43 914 723\n44 6269 10093\nTotals: {'principal gcd': 7564, 'mass': 9992, 'effective gcd': 379, 'four-column trace': 244, 'ternary triples': 20} distinct multisets: 18199\neffective gcd (3, 5) 223\neffective gcd (5, 3) 156\nfour-column trace ((21, 216, 896, 1134), (216, 896), 81) 13\nfour-column trace ((21, 216, 896, 1134), (896,), 81) 5\nfour-column trace ((56, 84, 189, 216), (56, -84), 243) 29\nfour-column trace ((56, 84, 189, 216), (56, -84), 81) 23\nfour-column trace ((56, 84, 189, 216), (56, -84, 216), 243) 166\nfour-column trace ((56, 84, 189, 216), (56, -84, 216), 81) 8\n",
+  "stderr": "",
+  "fresh_full_census": false,
+  "fresh_lean_kernel_build": false
+}

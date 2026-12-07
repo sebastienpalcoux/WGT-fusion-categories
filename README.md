@@ -30,11 +30,11 @@ The rank bounds below apply to **non-pointed simple integral modular fusion cate
 
 | Your aim | Recommended reading | What it adds |
 | --- | --- | --- |
-| Understand the general bound in a focused paper | **[24 pages](papers/rank-bounds/general/Rank_bound.pdf)** | Proves **rank at least 45**, using theoretical restrictions followed by an exact finite enumeration. |
+| Understand the general bound in a focused paper | [24-page earlier edition](papers/rank-bounds/general/Rank_bound.pdf) · **[38-page revision](papers/rank-bounds/rank45/package/compact.pdf)** · [Dedicated section](#focused-rank-45-revision) | Proves **rank at least 45**. The revised package includes a 59-page expanded exposition, the proof picture, Lean sources and checking evidence. |
 | Study both the general and odd-dimensional cases | **[37 pages](papers/rank-bounds/general-and-odd/Rank_bounds.pdf)** | Includes the general bound **45** and proves **217 in odd dimension**. Start here directly if you want both cases. |
 | Study the wider rank theory and the classification results | **[Revised complete manuscript, 98 pages](papers/rank-bounds/full/Rank-modular-data.pdf)** | Includes both bounds, **219 in odd nonsquare dimension**, and the classification of **nontrivial perfect weakly integral modular categories through rank 44** in Section 10. |
 
-For the shorter earlier argument, the **[original 17-page paper](papers/Rank32.pdf)** proves rank at least **32**. The new papers strengthen this to **45**. The classification in the complete manuscript concerns *perfect* categories, whose only invertible simple object is the unit; its hypotheses differ from those of the simple-category rank theorem.
+For the shorter earlier argument, the **[original 17-page paper](papers/Rank32.pdf)** proves rank at least **32**. The later papers strengthen this to **45**. The classification in the complete manuscript concerns *perfect* categories, whose only invertible simple object is the unit; its hypotheses differ from those of the simple-category rank theorem.
 
 ### Broader sources and open problems
 
@@ -57,18 +57,31 @@ The [dimension guide](papers/dimension-bounds.md) explains the relation between 
 
 ## Rank bounds
 
-**The three new manuscripts are major improvements of the 17-page rank-32 paper: the general lower bound rises from 32 to 45.** The two versions treating odd dimension prove a lower bound of **217**, improving the bound of 57 in the 252-page [Hexagon 2611.00233v3 manuscript](https://hexagonmath.org/2611.00233v3).
+**The later rank manuscripts improve the general lower bound from 32 to 45.** The focused proof now has a [revised package](#focused-rank-45-revision). The two works treating odd dimension prove a lower bound of **217**, improving the bound of 57 in the 252-page [Hexagon 2611.00233v3 manuscript](https://hexagonmath.org/2611.00233v3).
 
 These category bounds concern **non-pointed simple integral modular fusion categories over the complex numbers**. The new papers prove more general algebraic statements under the precise Drinfeld-duality and modular-data hypotheses given in their theorems.
 
 | Manuscript | Result and scope | Files |
 | --- | --- | --- |
-| **A rank bound for simple integral modular data** · 24 pages | The focused proof of rank at least **45**. | [PDF](papers/rank-bounds/general/Rank_bound.pdf) · [TeX](papers/rank-bounds/general/Rank_bound.tex) · [Guide](papers/rank-bounds/general/README.md) |
+| **A rank bound for simple integral modular data** · revised, 38 / 59 pages | Compact and expanded expositions of the focused rank-45 proof, with shared overview, diagram and complete checking package. | [Compact PDF](papers/rank-bounds/rank45/package/compact.pdf) · [Expanded PDF](papers/rank-bounds/rank45/package/expanded.pdf) · [Dedicated page](papers/rank-bounds/rank45/README.md) |
+| **A rank bound for simple integral modular data** · earlier edition, 24 pages | The earlier focused proof of rank at least **45**, preserved with its own companion. | [PDF](papers/rank-bounds/general/Rank_bound.pdf) · [TeX](papers/rank-bounds/general/Rank_bound.tex) · [Guide](papers/rank-bounds/general/README.md) · [Update](#focused-rank-45-revision) |
 | **Rank bounds for simple integral modular data** · 37 pages | The focused proof of rank at least **45**, and **217** in odd dimension. | [PDF](papers/rank-bounds/general-and-odd/Rank_bounds.pdf) · [TeX](papers/rank-bounds/general-and-odd/Rank_bounds.tex) · [Guide](papers/rank-bounds/general-and-odd/README.md) |
 | **The rank of simple integral modular data** · revised complete version, 98 pages | The bounds **45 / 217 / 219**, the last for odd nonsquare dimension; a classification of nontrivial perfect weakly integral modular categories through rank 44; further theoretical restrictions. | [PDF](papers/rank-bounds/full/Rank-modular-data.pdf) · [TeX](papers/rank-bounds/full/Rank-modular-data.tex) · [Guide](papers/rank-bounds/full/README.md) |
 | **A rank bound for simple integral modular categories** · 17 pages | The original proof of rank at least **32**, retained as a separate manuscript with its original companion. | [PDF](papers/Rank32.pdf) · [TeX](papers/Rank32.tex) · [Guide](papers/rank-bound-supplement/README.md) |
 
-[Compare the three new manuscripts](papers/rank-bounds/README.md) · [Rank results and verification](rank/README.md)
+[Compare the rank editions](papers/rank-bounds/README.md) · [Rank results and verification](rank/README.md)
+
+### Focused rank-45 revision
+
+The **29 November 2026 revision** updates the 24-page focused paper. Its **38-page compact manuscript** and **59-page expanded exposition** prove the same general rank-45 theorem. Stronger odd-dimensional bounds and perfect-category applications remain in the broader works above.
+
+**[Dedicated page and all files](papers/rank-bounds/rank45/README.md)** · **[Complete ZIP](papers/rank-bounds/rank45/rank45.zip?raw=1)**
+
+[Compact PDF](papers/rank-bounds/rank45/package/compact.pdf) · [Expanded PDF](papers/rank-bounds/rank45/package/expanded.pdf) · [Proof overview](papers/rank-bounds/rank45/package/overview.pdf) · [Revision letter](papers/rank-bounds/rank45/package/revision.pdf) · [Lean checking](papers/rank-bounds/rank45/package/lean/README.md)
+
+[![The focused rank-45 proof in one picture](papers/rank-bounds/rank45/diagram.png)](papers/rank-bounds/rank45/package/diagram.pdf)
+
+*Click the picture for the original vector PDF. The complete package retains the computation, formal sources and verification records of this exact revision; its [guide](papers/rank-bounds/rank45/README.md#code-evidence-and-lean-checking) explains their scope.*
 
 ## Broader research manuscripts
 

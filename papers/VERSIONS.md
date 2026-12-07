@@ -14,15 +14,24 @@ Use the **title and edition of the document actually consulted**. The repository
 | [29-page dimension paper](Below_5400_squared.pdf) | *Weakly integral braided fusion categories below dimension 5400²*. A separate computer-free proof of the dimension theorem. |
 | [47-page family paper](three-prime-dimensions/three_prime_dimensions.pdf) | *Braided fusion categories with dimension dividing p⁶q⁶r⁴*. A self-contained extraction attributing its results and methods to the joint project. |
 | [423-page family draft](research-drafts/p6q6r4/p6q6r4_manuscript.pdf) | *Arithmetic restrictions on braided fusion categories of dimension p⁶q⁶r⁴*. A separate detailed investigation, including references to Hexagon version 3. |
-| [24-page general rank paper](rank-bounds/general/Rank_bound.pdf) | *A rank bound for simple integral modular data*. The general rank-45 extract shared on 19 November 2026. |
+| [Focused rank-45 revision, 38 / 59 pages](rank-bounds/rank45/README.md) | *A rank bound for simple integral modular data*. Compact and expanded expositions of the same focused result, release **rank45-2026-11-29**, published here on 7 December. Includes the exact ZIP, full extracted package, proof overview, diagram and revision letter. |
+| [Earlier 24-page general rank paper](rank-bounds/general/Rank_bound.pdf) | *A rank bound for simple integral modular data*. The general rank-45 extract shared on 19 November 2026, preserved unchanged; see its [focused revision](rank-bounds/rank45/README.md). |
 | [37-page general and odd rank paper](rank-bounds/general-and-odd/Rank_bounds.pdf) | *Rank bounds for simple integral modular data*. The rank-45/217 extract shared on 19 November 2026. |
 | [98-page complete rank paper](rank-bounds/full/Rank-modular-data.pdf) | *The rank of simple integral modular data*. The revised complete version shared on 20 November 2026. Only this revised complete edition is supplied in the new rank collection. |
 
-All three new rank manuscripts cite **[Hexagon 2611.00233v3](https://hexagonmath.org/2611.00233v3)** under the bibliography key `BDPcore`, including numbered results from that edition. That reference belongs to the 252-page project manuscript. The submitted overview does not change the source edition or its numbered references.
+The three **19/20 November rank editions** cite **[Hexagon 2611.00233v3](https://hexagonmath.org/2611.00233v3)** under the bibliography key `BDPcore`, including numbered results from that edition. That reference belongs to the 252-page project manuscript. This description does not extend to the independent focused revision of 29 November. The submitted overview does not change the source edition or its numbered references.
 
 The original 17-page paper proves the **general bound 32**. The earlier **odd-dimensional bound 57** belongs to the 252-page project manuscript. The new general and odd bounds are **45 and 217**; the complete rank paper also gives **219 in odd nonsquare dimension**.
 
 The overview cites the source snapshot [5b200e1ad74be2613e8036e7c9a50cec495d51f7](https://github.com/sebastienpalcoux/WGT-fusion-categories/tree/5b200e1ad74be2613e8036e7c9a50cec495d51f7). For the perfect-category classification, use Corollary 10.2 of the complete rank paper: its rank-37, dimension-7200 family corrects the older assertion following Proposition 17.2 of the 252-page manuscript. The overview records the correction and uses the later classification.
+
+## Focused rank-45 release
+
+The [dedicated page](rank-bounds/rank45/README.md) publishes the exact **29 November 2026** delivery, with all **42 package files** and the original [ZIP](rank-bounds/rank45/rank45.zip?raw=1). Its compact and expanded PDFs have **38 and 59 pages**. The earlier 24-page PDF and its matching companion remain unchanged.
+
+The release identifier is **`rank45-2026-11-29`**. The ZIP SHA-256 is `a5965c8f64524a0d95a1007953c0c274267a7d86f7ac4a2c7dc4e462f9f12746`. Both revised manuscripts identify [checks/release.json](rank-bounds/rank45/package/checks/release.json), whose SHA-256 is `93dbc4ab141dcd8bb9053fae0977671e297f0600908e2a89be66154d66472edb`. The [full file manifest](rank-bounds/rank45/package/checks/sha256.txt) binds the extracted delivery.
+
+The dated revision letter records the then-pending public deposit. Publication here on **7 December 2026** supplies the repository location while preserving the original letter and all package bytes. No DOI is assigned here. The expanded exposition remains focused on rank 45; it is distinct from the broader manuscripts treating odd dimension and perfect categories.
 
 ## Hexagon history
 

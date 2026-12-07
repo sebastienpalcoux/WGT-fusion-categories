@@ -10,7 +10,8 @@ Choose the companion belonging to the **paper and edition you are reading**. The
 | --- | --- | --- |
 | 29-page dimension theorem | [Manuscript](papers/Below_5400_squared.pdf) | A computer-free proof. No computational certificate is needed for this paper. |
 | 47-page three-prime theorem | [Bounded arithmetic checks](papers/three-prime-dimensions/verification/README.md) | Supporting exact checks outside the computer-free proof. |
-| 24-page general rank theorem | [Edition guide](papers/rank-bounds/general/README.md) · [Verifier](papers/rank-bounds/general/supplement/verify.py) | The finite arithmetic and archived general census accompanying the rank-45 extract. |
+| Focused rank-45 revision, 38 / 59 pages | [Package guide](papers/rank-bounds/rank45/package/README.md) · [Checks](papers/rank-bounds/rank45/package/checks/README.md) · [Lean checking](papers/rank-bounds/rank45/package/lean/README.md) | Exact revised manuscripts, census and checking evidence, preserved formal project and successful kernel record, shared overview and diagram. |
+| Earlier 24-page general rank theorem | [Edition guide](papers/rank-bounds/general/README.md) · [Verifier](papers/rank-bounds/general/supplement/verify.py) | The finite arithmetic and archived general census accompanying that earlier rank-45 extract. |
 | 37-page general and odd rank theorems | [Edition guide](papers/rank-bounds/general-and-odd/README.md) · [Verifier](papers/rank-bounds/general-and-odd/supplement/verify.py) | The extract's general census and odd-dimensional calculations for the bounds 45 and 217. |
 | Revised 98-page complete rank manuscript | [Supplement guide](papers/rank-bounds/full/rank-bound-supplement/README.md) · [Proof map](papers/rank-bounds/full/rank-bound-supplement/proof-map.md) | The general covering corpus, terminal exclusions, odd calculations, independent checks, and finite arithmetic used with the perfect-category classification. |
 | Original 17-page rank-32 paper | [Original rank companion](papers/rank-bound-supplement/README.md) | The original independent-mode enumeration and certificate through rank 31. |
@@ -19,7 +20,15 @@ Choose the companion belonging to the **paper and edition you are reading**. The
 
 ## Running checks
 
-Follow the commands in the selected edition's guide. The original rank-32 companion, the two new extracts, and the revised complete rank manuscript have different drivers. In particular, `--full` does not have a universal meaning across these packages.
+Follow the commands in the selected edition's guide. The original rank-32 companion, the earlier extracts, the focused rank-45 revision and the revised complete rank manuscript have different drivers. In particular, `--full` does not have a universal meaning across these packages.
+
+For the **29 November focused revision**, run the package integrity check from the repository root:
+
+```sh
+python3 -B papers/rank-bounds/rank45/package/checks/verify.py
+```
+
+The [package guide](papers/rank-bounds/rank45/package/README.md#checking-files) gives the separate commands for arithmetic witnesses, task/row/import accounting, source checks and Lean kernel checking. The exact ZIP and its extracted files are preserved together; publication adds a diagram preview outside the checked package.
 
 The revised complete rank manuscript documents both a bounded audit and full production replays. A terminal replay checks the supplied lists; regenerating an exhaustive census is a different operation. The guides state which operation a command performs and what assumptions its conclusion uses.
 
@@ -29,6 +38,6 @@ The [original arithmetic programs](code/README.md) and [rank-15 input](data/READ
 
 Checksums identify the exact files in an edition. The mathematical soundness of its reductions, the completeness of enumeration, and the validity of terminal exclusions are separate parts of the argument. The supplied documentation distinguishes these parts.
 
-The three new manuscripts and their companions are supplied as separate editions. Lean formalization of the 24-page paper was still in progress when these manuscripts were shared; this collection does not assert a completed Lean certificate.
+The rank manuscripts and their companions are supplied as separate editions. Lean formalization of the earlier 24-page paper was still in progress when it was shared. The **29 November focused revision** includes unchanged formal sources bound to a retained successful kernel validation: its direct endpoint is **H ⇒ rank ≥ 45**, where H is coverage of hypothetical data. H is supplied by the conventional source argument and recorded computation, not proved in Lean. The [formal scope](papers/rank-bounds/rank45/package/lean/scope.md) and [revision record](papers/rank-bounds/rank45/package/checks/results/current.json) distinguish this retained validation from the fresh arithmetic/source checks; publication does not claim a new kernel build or full census execution.
 
 For stable code citations and the numbered references into Hexagon, see [Versions and citations](papers/VERSIONS.md).

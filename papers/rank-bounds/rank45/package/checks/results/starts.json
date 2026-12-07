@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "created_utc": "2026-11-29T16:08:31.938454+00:00",
+  "script_sha256": "3bb8c263a17311e00a5ace685a71a872fda70e557d51cf89092443ffded02357",
+  "reference_census_sha256": "930547c7156974c7b6af6c52025c61bd93de01014f10c766d166a16bd4753ffc",
+  "ranks": 44,
+  "start_pair_cases": 143,
+  "rank_start_support_cases": 469,
+  "maxima": {
+    "common": 2730,
+    "scaled_target": 238492800,
+    "scaled_upper": 320681725,
+    "support_size": 4,
+    "activity_size": 3,
+    "fiber": 6
+  },
+  "scope": "Independent finite start/support comparison and seed word bounds; no producer execution or global coverage claim."
+}

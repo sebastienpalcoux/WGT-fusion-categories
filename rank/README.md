@@ -8,7 +8,8 @@ The new manuscripts strengthen the general bound for **non-pointed simple integr
 
 | Reading route | Scope | Paper and matching companion |
 | --- | --- | --- |
-| Focused general proof · 24 pages | Rank at least 45 | [PDF](../papers/rank-bounds/general/Rank_bound.pdf) · [Guide](../papers/rank-bounds/general/README.md) |
+| Focused revision · 38 / 59 pages | Two expositions of rank at least 45, with shared overview, diagram and complete checking package | [Compact PDF](../papers/rank-bounds/rank45/package/compact.pdf) · [Expanded PDF](../papers/rank-bounds/rank45/package/expanded.pdf) · [Dedicated page](../papers/rank-bounds/rank45/README.md) |
+| Earlier focused general proof · 24 pages | Rank at least 45 | [PDF](../papers/rank-bounds/general/Rank_bound.pdf) · [Guide](../papers/rank-bounds/general/README.md) · [Update](../papers/rank-bounds/rank45/README.md) |
 | General and odd proof · 37 pages | Rank at least 45, and 217 in odd dimension | [PDF](../papers/rank-bounds/general-and-odd/Rank_bounds.pdf) · [Guide](../papers/rank-bounds/general-and-odd/README.md) |
 | Revised complete rank manuscript · 98 pages | Bounds 45 / 217 / 219, wider theory, perfect-category classification through rank 44 | [PDF](../papers/rank-bounds/full/Rank-modular-data.pdf) · [Guide](../papers/rank-bounds/full/README.md) |
 | Original general proof · 17 pages | Rank at least 32 | [PDF](../papers/Rank32.pdf) · [Original companion](../papers/rank-bound-supplement/README.md) |
@@ -19,7 +20,7 @@ For this investigation, as for the [dimension investigation](../papers/dimension
 
 ## Verification for the new manuscripts
 
-Follow the instructions for the selected edition. The [complete rank supplement](../papers/rank-bounds/full/rank-bound-supplement/README.md) distinguishes bounded audits, full odd replays, and fresh general enumeration. The [24-page](../papers/rank-bounds/general/README.md#verification) and [37-page](../papers/rank-bounds/general-and-odd/README.md#verification) extracts have their own drivers and source records.
+Follow the instructions for the selected edition. The [38-/59-page focused revision](../papers/rank-bounds/rank45/package/README.md) supplies its preserved Lean project, census, source review and checking records; its [formal scope](../papers/rank-bounds/rank45/package/lean/scope.md) identifies the external coverage input. The [complete rank supplement](../papers/rank-bounds/full/rank-bound-supplement/README.md) distinguishes bounded audits, full odd replays, and fresh general enumeration. The earlier [24-page](../papers/rank-bounds/general/README.md#verification) and [37-page](../papers/rank-bounds/general-and-odd/README.md#verification) extracts have their own drivers and source records.
 
 Their companions are separate from the original rank-32 programs described below. The [verification map](../VERIFICATION.md) and [version guide](../papers/VERSIONS.md) identify the corresponding manuscripts and fixed references.
 

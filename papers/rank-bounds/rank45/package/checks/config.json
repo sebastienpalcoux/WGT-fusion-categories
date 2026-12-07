@@ -1,0 +1,33 @@
+{
+  "project": {
+    "path": "lean/project.zip",
+    "root": "project/",
+    "sha256": "87c1e16a28606a141e90db146a964f0b5ddcdbb24698ed149a3b20d8fa7560c1",
+    "bytes": 5644550,
+    "files": 2728
+  },
+  "source": {
+    "path": "census/source.zip",
+    "root": "supplement/",
+    "sha256": "5e9d857ee5491e3b988f7d48fb6d7d3953ce60ff9663db143ca553f364e47202",
+    "bytes": 1582683,
+    "files": 19
+  },
+  "history": {
+    "path": "checks/history.zip",
+    "root": "history/",
+    "sha256": "e7aee485a3a1905dc0345e218a3af0baf60ec938afe33c8d973eb1ce5cf25942",
+    "bytes": 818594,
+    "files": 140
+  },
+  "recovery": {
+    "path": "checks/recovery.zip",
+    "root": "Rank45_Coverage_Recovery_Evidence/",
+    "sha256": "76fc22b16c010d3cc549556537f9ff1da3c6d919a69ef15ac64d7d424f129129",
+    "bytes": 778858,
+    "files": 99
+  },
+  "original_supplement_manifest_sha256": "0900f669cdfabbf2a96ec3ed42a76281f3007eb8f2290f14b6ac26380073adb4",
+  "formal_files": 2729,
+  "lean_files": 2702
+}

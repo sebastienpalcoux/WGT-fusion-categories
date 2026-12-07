@@ -1,0 +1,619 @@
+{
+  "status": "passed",
+  "release": "rank45-2026-11-29",
+  "audit_date": "2026-11-28",
+  "checked_at_utc": "2026-11-29T16:24:19.346301+00:00",
+  "comparison_baseline_sha256": "7e14aa2fea4d1ca51797b3d8100d0c6a82d01adaadcdee6a15bbd96922231f44",
+  "source_release_manifest_sha256": "93dbc4ab141dcd8bb9053fae0977671e297f0600908e2a89be66154d66472edb",
+  "scope": "Local proof explanations, abstract hypotheses, signature terminology, test accounting and current metadata were revised. The theorem statements, arithmetic datum and frozen mathematical source/data were preserved. This report distinguishes newly executed bounded checks from retained full execution records.",
+  "fresh_kernel_build": false,
+  "fresh_native_census_run": false,
+  "preserved_containers": {
+    "census/source.zip": {
+      "byte_identical_to_baseline": true,
+      "sha256": "5e9d857ee5491e3b988f7d48fb6d7d3953ce60ff9663db143ca553f364e47202"
+    },
+    "lean/project.zip": {
+      "byte_identical_to_baseline": true,
+      "sha256": "87c1e16a28606a141e90db146a964f0b5ddcdbb24698ed149a3b20d8fa7560c1"
+    },
+    "checks/history.zip": {
+      "byte_identical_to_baseline": true,
+      "sha256": "e7aee485a3a1905dc0345e218a3af0baf60ec938afe33c8d973eb1ce5cf25942"
+    },
+    "checks/recovery.zip": {
+      "byte_identical_to_baseline": true,
+      "sha256": "76fc22b16c010d3cc549556537f9ff1da3c6d919a69ef15ac64d7d424f129129"
+    }
+  },
+  "fresh_results": {
+    "coverage": {
+      "path": "checks/results/coverage.json",
+      "sha256": "f32f928b55b944a728af3e6d077c7ddbb8cec98800690f4b7d81a4933940b08e",
+      "status": "passed"
+    },
+    "starts": {
+      "path": "checks/results/starts.json",
+      "sha256": "ddbc19c3f942e8989105ae013cf05be94f080ea745b228603a9a4be65182c9d6",
+      "status": "passed"
+    },
+    "terminal": {
+      "path": "checks/results/terminal.json",
+      "sha256": "61bef14b85725ac2d9bdb4b36163c5716cc4df04199ad1c50eadc936d99bee95",
+      "status": "passed"
+    },
+    "scope": {
+      "path": "checks/results/scope.json",
+      "sha256": "1cb64b1e6d246d4a66fe3de2797621df177cd00356547c371aab76c56f945621",
+      "status": "passed"
+    },
+    "referee": {
+      "path": "checks/results/referee.json",
+      "sha256": "ce77b9d378932f0dfe9131f3d17b75fd1dff9b2407e305bd92f2f8f1711c830f",
+      "status": "passed"
+    }
+  },
+  "bounded_census_checks": [
+    {
+      "name": "elementary witnesses",
+      "exit_code": 0,
+      "source_sha256": "45ad640673c54677d6ba2d8ffbd590753416e4b3703dabe9556dc7032fe58e19",
+      "result": {
+        "certificate_sha256": "0d543cebe715d082aca4251164bd53055f7a7e9e690b5650e22697631279c169",
+        "checked_source_hashes": 11,
+        "counts": {
+          "effective_block_pairs": {
+            "2,3": 818,
+            "2,5": 38,
+            "2,7": 15,
+            "3,5": 829,
+            "5,3": 313
+          },
+          "families": {
+            "isolatedTriple": 28,
+            "mass": 9992,
+            "primeSquare": 2013,
+            "principal": 5922,
+            "trace": 244
+          },
+          "isolated_triple_square_free_parts": {
+            "6": 28
+          },
+          "occurrences": 18199,
+          "ranks": {
+            "39": 1,
+            "40": 2,
+            "41": 21,
+            "42": 176,
+            "43": 1637,
+            "44": 16362
+          },
+          "square_by_rank": {
+            "q1_39": 1,
+            "q1_40": 2,
+            "q1_41": 17,
+            "q1_42": 111,
+            "q1_43": 914,
+            "q1_44": 6269,
+            "qn_41": 4,
+            "qn_42": 65,
+            "qn_43": 723,
+            "qn_44": 10093
+          },
+          "square_free_parts": {
+            "1": 7314,
+            "2": 2308,
+            "3": 8198,
+            "5": 313,
+            "6": 66
+          },
+          "trace_exponents": {
+            "4": 49,
+            "5": 195
+          },
+          "trace_shapes": {
+            "21,216,896,1134": 18,
+            "56,84,189,216": 226
+          },
+          "verified_chunks": 285
+        },
+        "direct_trace_methods": [
+          "successive_moduli_3_9_81",
+          "direct_modulus_9"
+        ],
+        "fresh_Lean_build": false,
+        "fresh_census_run": false,
+        "fresh_preprocessing_run": false,
+        "method": "Python standard library; exact integer arithmetic",
+        "scope": "Checks the frozen numerical witnesses and all additional numerical inputs to the five-obstruction human proof; does not establish census coverage or add a Lean theorem.",
+        "status": "passed"
+      },
+      "stdout_sha256": "e33a0a68e0efba581178c1584629b4f94260f6ec1eea9721c13b320d72ee9b0a"
+    },
+    {
+      "name": "prefix examples",
+      "exit_code": 0,
+      "source_sha256": "9d4a4e9658d0bc44f35ddd0bf03624082fba7ac92d01c3734bbd7a491d4b253e",
+      "result": {
+        "examples": [
+          {
+            "least_denominator": 2,
+            "mass_upper": "28/3",
+            "name": "empty codegree-40 start",
+            "q": 10,
+            "rank": 44,
+            "strictly_below_q": true,
+            "structural_input": "primary activity reserves 12 denominator-at-least-3 labels"
+          },
+          {
+            "E": 326,
+            "L": 15943230000,
+            "admissible_triples_k_d_e": [
+              [
+                1,
+                10,
+                15
+              ]
+            ],
+            "complete_divisor_pair_trials": 59685,
+            "name": "sole arbitrary-precision output",
+            "q": 3,
+            "rank": 44,
+            "scope": "entire final pair under the proved divisor and coprimality conditions",
+            "task_index": 1215
+          },
+          {
+            "complete_next_interval": [
+              415,
+              420
+            ],
+            "first_leaves": [
+              {
+                "M": 2520,
+                "denominators": [
+                  4,
+                  4,
+                  4,
+                  4,
+                  4,
+                  4,
+                  4,
+                  5,
+                  5,
+                  5,
+                  5,
+                  5,
+                  6,
+                  7,
+                  7,
+                  7,
+                  7,
+                  7,
+                  7,
+                  7,
+                  7,
+                  7,
+                  7,
+                  7,
+                  7,
+                  7,
+                  7,
+                  8,
+                  9,
+                  9,
+                  12,
+                  30,
+                  45,
+                  120,
+                  168,
+                  252,
+                  252,
+                  420
+                ]
+              }
+            ],
+            "leaf_count": 1,
+            "name": "independent last-position traversal of the rank-39 row",
+            "node_limit": 100000,
+            "prefix": [
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              5,
+              5,
+              5,
+              5,
+              5,
+              6,
+              7,
+              7,
+              7,
+              7,
+              7,
+              7,
+              7,
+              7,
+              7,
+              7,
+              7,
+              7,
+              7,
+              7,
+              8,
+              9,
+              9,
+              12,
+              30,
+              45,
+              120,
+              168,
+              252,
+              252
+            ],
+            "q": 1,
+            "rank": 39,
+            "scope": "unpruned reciprocal-square equation only",
+            "state": {
+              "E": 37,
+              "L": 2520,
+              "last": 252,
+              "remaining": 1
+            },
+            "status": "complete",
+            "visited_nodes": 7
+          }
+        ],
+        "global_coverage_proved": false,
+        "status": "passed"
+      },
+      "stdout_sha256": "26cb7debf078f58700a1b1d43a853d8c4b6ac24dfeb313083851bf2ea1f10de0"
+    },
+    {
+      "name": "recovered source provenance",
+      "exit_code": 0,
+      "source_sha256": "51bfc5376684b77a248252e86dea76059519eed6bae25186bdfa83e6f0ffa313",
+      "result": {
+        "C_proved": false,
+        "audited_exact_sha256": "0001145ca29c81f9d21d9e5fd23cdbddc5181ba911feedf67176e447504dd008",
+        "coverage_families": 47,
+        "current_exact_sha256": "a44f0b505e9fa2d736afedf97379dfa076c6fb5a7330d36066705c664ff75f4f",
+        "exact_source_transformations_checked": 2,
+        "fresh_kernel_build": false,
+        "fresh_native_census": false,
+        "historical_review_files_checked": [
+          "square44-extension.txt",
+          "square44-extension-manifest.json",
+          "square44-exact-continuation.txt",
+          "square44-v2-and-complement.txt"
+        ],
+        "integrated_exact_sha256": "2c01eb232e895a774c85bf95e4b13324f6d8715cc2b71e3066230823288add83",
+        "native_reference_sha256": "930547c7156974c7b6af6c52025c61bd93de01014f10c766d166a16bd4753ffc",
+        "original_preservation_modules_unchanged": 18,
+        "reviewed_native_sha256": "a873df90a43b0b28531363780ff1cf4424e60e34bf17ed8045cde3199870530e",
+        "reviewed_terminal_sha256": "6eed1861a695018296a646edcdfb7ab03f1a773d688c9ab1b6518fd29d6d8a1b",
+        "scope": "Exact historical source lineage, preserved proof-source identities and family-map coverage. Mathematical proof review and externally trusted execution remain distinct.",
+        "status": "passed"
+      },
+      "stdout_sha256": "238f53f400e551da09b66589f8e3b326b790890c81510761351750d4d2252d2e"
+    }
+  ],
+  "current_scope_overlay": {
+    "automatic_extraction": {
+      "current_scope_present": true,
+      "run_sha256": "af80c3bca98819d3d70e092637d3ed4e32b2c0f5d39188a7da68bff99332256c",
+      "stale_scope_absent": true
+    },
+    "automatic_extraction_overlay_passed": true,
+    "changes": [
+      {
+        "before_sha256": "91c8ec20285a275ce3e34ebcb5799136cc2113ed4bbae3e079b0e082a1fb5ea3",
+        "corrected_sha256": "0dec849f2ce13be8bae88d9a2716c2046e3061ec8ede35d712c42a11a1e1b817",
+        "criterion": "Python AST identical after normalizing only the designated prose/diagnostic strings",
+        "passed": true,
+        "path": "engine_src/nonsquare.py",
+        "status": "corrected"
+      },
+      {
+        "before_sha256": "e5c44694a54c8358b6b0041026b31399e607750fa5ababce7ddf385c4a234d13",
+        "corrected_sha256": "af80c3bca98819d3d70e092637d3ed4e32b2c0f5d39188a7da68bff99332256c",
+        "criterion": "Python AST identical after normalizing only the designated prose/diagnostic strings",
+        "passed": true,
+        "path": "run.py",
+        "status": "corrected"
+      },
+      {
+        "before_sha256": "6172185086208f6dee8ca9e1c3a7d91a2dae77947b4f0d78ae9970c8b349616a",
+        "corrected_sha256": "210ffc794eb9c2066630c66072734b1a0146025b73e27d449edb47c958723eb1",
+        "criterion": "C++ bytes identical except the designated diagnostic string literal",
+        "passed": true,
+        "path": "engine_src/nonsquare.cpp",
+        "status": "corrected"
+      }
+    ],
+    "fresh_native_census_run": false,
+    "historical_reference_archive_byte_identical": true,
+    "historical_source_archive_byte_identical": true,
+    "idempotence_passed": true,
+    "installation": {
+      "historical_overlay_sha256": "1d6358ec2dfba6e69d3a6803a8da2dff3cb3dcc2bcf29bfd1dfc44fbc5de0994",
+      "installed_sha256": "77ca0b0a4805202c3b5abcd1007ccba56f5273a2c108c6dfecf779785c0726f2"
+    },
+    "previous_overlay_compatibility_passed": true,
+    "reference_archive_sha256": "930547c7156974c7b6af6c52025c61bd93de01014f10c766d166a16bd4753ffc",
+    "scope": "Only the four designated prose/diagnostic strings change; historical sources, manifests and receipts remain byte-identical.",
+    "search_expressions_changed": false,
+    "source_archive_sha256": "5e9d857ee5491e3b988f7d48fb6d7d3953ce60ff9663db143ca553f364e47202",
+    "status": "passed"
+  },
+  "lean_source_analysis": {
+    "all_lean_source_hashes_sha256": "7409d990d907104dda2fe829fcb64f03d65fe778ce93c33cdd7f1833523530bd",
+    "current_closure_matches_retained_record": true,
+    "dependency_audit_sources_bound": 3,
+    "elementary_generator": {
+      "exit_code": 0,
+      "source_sha256": "5656a3284d6a85757048f47330976ba35053e7e777bcc04b8d016e484b2e6279",
+      "stdout": "285 immutable census chunks: elementary input checks match."
+    },
+    "forbidden_tokens_outside_comments_and_strings": [],
+    "fresh_kernel_build": false,
+    "fresh_kernel_check": false,
+    "lean_files": 2702,
+    "lexical_scan_caveat": "This source scan is not a substitute for kernel validation or proof-term dependency audits.",
+    "local_library_modules": 2698,
+    "missing_or_cyclic_local_imports": [],
+    "public_and_compatibility_targets": [
+      "Rank45Main",
+      "Rank45Theory.OriginalPipelineArithmetic",
+      "Rank45Theory.EqualBlockMoment"
+    ],
+    "public_import_closure_modules": 1706,
+    "retained_kernel_record_sha256": "319371a33cd2d41e49cb46ace88019060e98fa7c61dd348eb436ad621c9af8e8",
+    "scope": "Fresh source/import/generator checks and exact binding to the retained successful kernel record; no Lean or Lake command was run.",
+    "status": "passed"
+  },
+  "compiled_documents": {
+    "compact": {
+      "name": "compact",
+      "pages": 38,
+      "source_sha256": "30263638641ba817042d880a0cabcfe2d70806f976a680ef15ad32d34616dc70",
+      "pdf_sha256": "5e24d6e2a703cae7162a1341dec0119a64a5423fb528e78500854ea60b321374",
+      "warnings": [
+        "Underfull \\vbox (badness 1184) has occurred while \\output is active []"
+      ],
+      "compile_passes": 3
+    },
+    "expanded": {
+      "name": "expanded",
+      "pages": 59,
+      "source_sha256": "154cbc2ef43f9d40272ca4f0bc31966dcb2295d0499339b1ccd1ba9bcfa7ef21",
+      "pdf_sha256": "0c60b91e70fc680a5f7d624a4be484ddb19fc480fdc7e1e681626e2cb49032eb",
+      "warnings": [
+        "Underfull \\vbox (badness 10000) has occurred while \\output is active []",
+        "Underfull \\vbox (badness 2221) has occurred while \\output is active []"
+      ],
+      "compile_passes": 3
+    },
+    "revision": {
+      "name": "revision",
+      "pages": 2,
+      "source_sha256": "2f50c7d45409bd0a4c9686507cd99e2cc6b24a749e18361ebd6f2c117419e879",
+      "pdf_sha256": "0d4fe6e63baf484bcd7e40f7ddbab4785d11d0cc1bf606d4ecb99370bba90a5a",
+      "warnings": [],
+      "compile_passes": 3
+    }
+  },
+  "rendered_documents": [
+    {
+      "name": "compact",
+      "pages": 38,
+      "contacts": 4,
+      "empty_pages": [],
+      "pdf_sha256": "5e24d6e2a703cae7162a1341dec0119a64a5423fb528e78500854ea60b321374"
+    },
+    {
+      "name": "expanded",
+      "pages": 59,
+      "contacts": 5,
+      "empty_pages": [],
+      "pdf_sha256": "0c60b91e70fc680a5f7d624a4be484ddb19fc480fdc7e1e681626e2cb49032eb"
+    },
+    {
+      "name": "revision",
+      "pages": 2,
+      "contacts": 1,
+      "empty_pages": [],
+      "pdf_sha256": "0d4fe6e63baf484bcd7e40f7ddbab4785d11d0cc1bf606d4ecb99370bba90a5a"
+    },
+    {
+      "name": "overview",
+      "pages": 2,
+      "contacts": 1,
+      "empty_pages": [],
+      "pdf_sha256": "5544d01c4ec09df2d3e5702e249a346c0c15a4c8ad09d176095d01770120e8e9"
+    },
+    {
+      "name": "diagram",
+      "pages": 1,
+      "contacts": 1,
+      "empty_pages": [],
+      "pdf_sha256": "596ec527f7db256f8de3ea8dc206d81b059d5484505fd7df0d08869fe1f73b9b"
+    }
+  ],
+  "visual_review": {
+    "status": "passed",
+    "method": "Poppler rasterization, contact-sheet inspection and full-page inspection of changed arguments and companion documents.",
+    "compact": {
+      "contact_sheet_pages": 38,
+      "detailed_pages": [
+        1,
+        8,
+        9,
+        13,
+        14,
+        22,
+        23,
+        24,
+        25,
+        30,
+        31
+      ]
+    },
+    "expanded": {
+      "contact_sheet_pages": 59,
+      "detailed_pages": [
+        1,
+        2,
+        21,
+        22,
+        28,
+        29,
+        40,
+        41,
+        42,
+        48,
+        49,
+        50,
+        59
+      ]
+    },
+    "companion_documents": {
+      "revision.pdf": "both pages",
+      "overview.pdf": "both pages",
+      "diagram.pdf": "whole page"
+    },
+    "final_manuscript_pixel_comparison": {
+      "compact": {
+        "changed_pages": [
+          {
+            "page": 1,
+            "pixel_difference_box": [
+              97,
+              894,
+              453,
+              902
+            ]
+          }
+        ],
+        "other_pages_pixel_identical": 37,
+        "reason": "Final source/evidence checksum updated in the manuscript footnote after companion wording was finalized."
+      },
+      "expanded": {
+        "changed_pages": [
+          {
+            "page": 2,
+            "pixel_difference_box": [
+              146,
+              893,
+              542,
+              902
+            ]
+          }
+        ],
+        "other_pages_pixel_identical": 58,
+        "reason": "Final source/evidence checksum updated in the manuscript footnote after companion wording was finalized."
+      }
+    },
+    "final_changed_regions_reviewed": [
+      "compact page 1 release checksum",
+      "expanded page 2 release checksum",
+      "revision page 2 unbroken file names",
+      "diagram explicit non-pointed hypothesis and odd-dimension range"
+    ],
+    "compile_review": "No undefined references or citations and no overfull boxes. Underfull vertical-box warnings were reviewed in the rendered pages; no clipping or overlap was found."
+  },
+  "mathematical_cross_review": {
+    "status": "passed",
+    "scope": "Both expositions were cross-reviewed for the effective-row support argument, coordinate-plane irreducibility, principal-series counts, denominator-six reservations, mixed-signature ranges and focused odd-dimensional scope.",
+    "protected_statements_preserved": true,
+    "independent_referee_check": "checks/results/referee.json",
+    "referee_input_provenance": "The new referee checker ran on the retained baseline ZIP. It reads the frozen census/source.zip, which is byte-identical in this package; its exact command and input hashes are recorded in referee.json."
+  },
+  "package_integrity_and_alignment_preflight": {
+    "status": "passed",
+    "fixed_required_roles": 42,
+    "formal_files": 2729,
+    "lean_source_files": 2702,
+    "native_source_hashes_checked": 34,
+    "original_manifest_checks": {
+      "bindings": 2868,
+      "manifests": 1
+    },
+    "recovery_manifest_checks": {
+      "bindings": 98,
+      "manifests": 1
+    },
+    "source_manifest_checks": {
+      "bindings": 18,
+      "manifests": 1
+    },
+    "original_supplement_files": 2869,
+    "original_supplement_manifest_sha256": "0900f669cdfabbf2a96ec3ed42a76281f3007eb8f2290f14b6ac26380073adb4",
+    "native_reference_sha256": "930547c7156974c7b6af6c52025c61bd93de01014f10c766d166a16bd4753ffc",
+    "alignment": {
+      "archive_occurrences": 18199,
+      "assigned_witness_counts": {
+        "isolatedTriple": 28,
+        "mass": 9992,
+        "primeSquare": 2013,
+        "principal": 5922,
+        "trace": 244
+      },
+      "companion_specification_bindings_checked": 2,
+      "direct_coverage_input": "H",
+      "manuscripts": {
+        "compact": {
+          "pages": 38,
+          "pdf": "compact.pdf",
+          "pdf_sha256": "5e24d6e2a703cae7162a1341dec0119a64a5423fb528e78500854ea60b321374",
+          "reading_sections": {
+            "D–R": "2",
+            "E": "7",
+            "N–C": "6",
+            "Q": "8",
+            "S": "3–5"
+          },
+          "source": "compact.tex",
+          "source_sha256": "30263638641ba817042d880a0cabcfe2d70806f976a680ef15ad32d34616dc70"
+        },
+        "expanded": {
+          "background_sections": "2–3",
+          "pages": 59,
+          "pdf": "expanded.pdf",
+          "pdf_sha256": "0c60b91e70fc680a5f7d624a4be484ddb19fc480fdc7e1e681626e2cb49032eb",
+          "reading_sections": {
+            "D–R": "4",
+            "E": "9",
+            "N–C": "8",
+            "Q": "10",
+            "S": "5–7"
+          },
+          "source": "expanded.tex",
+          "source_sha256": "154cbc2ef43f9d40272ca4f0bc31966dcb2295d0499339b1ccd1ba9bcfa7ef21"
+        }
+      },
+      "proof_structure_sha256": "6ca94ea3a3f0e1694b079bb8ff380b51a7353b3295a4ae982b09d93e6ea7083a",
+      "protected_statements_preserved": true,
+      "rank_bound": 45,
+      "retained_stronger_arithmetic_inputs": [
+        "P44",
+        "Plo",
+        "C"
+      ],
+      "status": "passed"
+    },
+    "source_release": {
+      "manifest_sha256": "93dbc4ab141dcd8bb9053fae0977671e297f0600908e2a89be66154d66472edb",
+      "original_referee_attachments_preserved": 2,
+      "referee_files_crc_checked": 14,
+      "release": "rank45-2026-11-29",
+      "source_and_evidence_files": 30,
+      "status": "passed"
+    }
+  },
+  "scope_decision": "The proposed odd-dimensional rank-57 extension was not added. Only exclusion through rank 44, needed for the uniform rank-45 proof, is retained. The broader work covers its stronger odd-dimensional bound 217 and further applications.",
+  "permanent_public_deposit": "Pending a permanent public URL or DOI for this exact release before publication; explicitly identified in the revision letter."
+}
