@@ -6,11 +6,11 @@ This catalogue groups all nine manuscripts by their mathematical purpose. Page c
 
 ## Short overview
 
-**Weakly group-theoretical fusion categories: bounds and structure** — **8 pages, without proofs**. A common introduction to the dimension bounds and infinite families, ranks 45 / 217 / 219, the perfect-category classification through rank 44, character arithmetic, decomposition, and unresolved endpoints. All source references use fixed editions.
+**Investigating the weakly group-theoretical problem for fusion categories** — **8 pages, without proofs**. A common introduction to the dimension bounds and infinite families, ranks 45 / 217 / 219, the perfect-category classification through rank 44, character arithmetic, decomposition, and unresolved endpoints. All source references use fixed editions.
 
 [PDF](Overview.pdf) · [Single-file TeX](Overview.tex) · [Revision notes](overview-revision-notes.md) · [Hexagon metadata](overview-metadata.md)
 
-This overview is a separate manuscript. The 252-page proof manuscript remains the edition associated with Hexagon 2611.00233v3, with its original theorem numbers.
+The overview was submitted to [Hexagon 2611.00233](https://hexagonmath.org/2611.00233) on 7 December 2026 and is awaiting moderation. The 252-page proof manuscript remains [Hexagon 2611.00233v3](https://hexagonmath.org/2611.00233v3), with its original theorem numbers.
 
 <a id="short-self-contained-proofs"></a>
 ## Dimension bounds
@@ -24,7 +24,7 @@ The [dimension guide](dimension-bounds.md) connects these results with the open 
 
 ## Rank bounds
 
-The three additions below substantially improve the **general rank-32 theorem of the 17-page paper to rank 45**. Their odd-dimensional bound, where included, is **217**, improving the earlier **57** in the 252-page Hexagon manuscript. All three are by Sebastian Burciu, Jingcheng Dong and Sébastien Palcoux.
+The three additions below substantially improve the **general rank-32 theorem of the 17-page paper to rank 45**. Their odd-dimensional bound, where included, is **217**, improving the earlier **57** in the 252-page [Hexagon 2611.00233v3 manuscript](https://hexagonmath.org/2611.00233v3). All three are by Sebastian Burciu, Jingcheng Dong and Sébastien Palcoux.
 
 | Manuscript | Pages | Main content | Files and companion |
 | --- | ---: | --- | --- |
@@ -42,13 +42,13 @@ The [comparison page](rank-bounds/README.md) explains the choice of edition. Eac
 
 | Manuscript | Pages | Main content | Files and companion |
 | --- | ---: | --- | --- |
-| **Prime factors of fusion-category dimensions: weak group-theoreticity, rank and decomposition** | 252 | The joint project's broad treatment of dimension families, rank bounds and decomposition. Its general / odd rank bounds are **32 / 57**. It is the manuscript associated with Hexagon 2611.00233. | [PDF](Manuscript.pdf) · [TeX](Manuscript.tex) · [Hexagon](https://hexagonmath.org/2611.00233) · [Verification](../certificates/README.md) |
+| **Prime factors of fusion-category dimensions: weak group-theoreticity, rank and decomposition** | 252 | The joint project's broad treatment of dimension families, rank bounds and decomposition. Its general / odd rank bounds are **32 / 57**. It is the manuscript associated with Hexagon 2611.00233v3. | [PDF](Manuscript.pdf) · [TeX](Manuscript.tex) · [Hexagon v3](https://hexagonmath.org/2611.00233v3) · [Verification](../certificates/README.md) |
 | **Arithmetic restrictions on braided fusion categories of dimension p⁶q⁶r⁴** | 423 | The detailed investigation of the family and its open endpoint. The text distinguishes proved theoretical restrictions from numerical claims conditional on complete computational coverage. | [PDF](research-drafts/p6q6r4/p6q6r4_manuscript.pdf) · [TeX](research-drafts/p6q6r4/p6q6r4_manuscript.tex) · [Compact companion](research-drafts/p6q6r4/README.md) |
 
 The [research guide](research-drafts/README.md) explains how these broader texts relate to the focused papers. The 47-page extraction attributes its results and methods to the joint project; its shorter presentation is not a separate priority claim.
 
 ## Versions and references
 
-**Hexagon 2611.00233 identifies the 252-page project manuscript.** The three new rank manuscripts are separate later works; their references to numbered results in that project explicitly use [Hexagon 2611.00233v3](https://hexagonmath.org/2611.00233v3).
+**[Hexagon 2611.00233v3](https://hexagonmath.org/2611.00233v3) identifies the 252-page project manuscript.** The three new rank manuscripts are separate later works; their references to numbered results in that project explicitly use [Hexagon 2611.00233v3](https://hexagonmath.org/2611.00233v3).
 
 Existing manuscript filenames and fixed code references remain available. For theorem numbers, page numbers, and computational records, use the edition named in the reference. See the [version and citation guide](VERSIONS.md) for the full mapping.

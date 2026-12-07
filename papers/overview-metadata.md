@@ -1,6 +1,6 @@
-# Proposed Hexagon overview update
+# Hexagon overview update
 
-**Status:** Proposed overview for author review. No Hexagon update has been submitted.
+**Status:** Submitted to Hexagon 2611.00233 on 7 December 2026 and awaiting moderation.
 
 **Record:** [Hexagon 2611.00233](https://hexagonmath.org/2611.00233)
 
@@ -8,7 +8,7 @@
 
 ## Title
 
-Weakly group-theoretical fusion categories: bounds and structure
+Investigating the weakly group-theoretical problem for fusion categories
 
 ## Authors
 
@@ -24,4 +24,4 @@ Prepared with GPT-6 Astra; human verification pending.
 
 ## Revision summary for the author
 
-The proposed eight-page overview gives a short, proof-free account organized around dimension bounds, rank bounds and classification, character arithmetic, and decomposition. It incorporates the newer rank bounds 45/217/219 and the classification of perfect weakly integral modular categories through rank 44, alongside the broader dimension families and structural results. The rank-37 semion-centralizer family corrects the older assertion that below dimension 14,400 only the A5 twisted doubles occur. Precise references and fixed repository links lead to the detailed proofs and computational companions, with conditional claims and unresolved endpoints clearly identified.
+The eight-page overview gives a short, proof-free account organized around dimension bounds, rank bounds and classification, character arithmetic, and decomposition. It incorporates the newer rank bounds 45/217/219 and the classification of perfect weakly integral modular categories through rank 44, alongside the broader dimension families and structural results. The rank-37 semion-centralizer family corrects the older assertion that below dimension 14,400 only the A5 twisted doubles occur. Precise references and fixed repository links lead to the detailed proofs and computational companions, with conditional claims and unresolved endpoints clearly identified.

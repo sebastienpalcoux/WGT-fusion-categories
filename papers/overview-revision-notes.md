@@ -2,15 +2,15 @@
 
 ## Deliverable
 
-**Weakly group-theoretical fusion categories: bounds and structure** is an eight-page overview, without proofs, by Sebastian Burciu, Jingcheng Dong and Sébastien Palcoux.
+**Investigating the weakly group-theoretical problem for fusion categories** is an eight-page overview, without proofs, by Sebastian Burciu, Jingcheng Dong and Sébastien Palcoux.
 
 [PDF](Overview.pdf) · [Single-file TeX](Overview.tex) · [Hexagon metadata](overview-metadata.md)
 
-It was prepared to provide a short, current entry point into the repository and a reviewable overview for Hexagon. It has not been submitted as a new Hexagon version. The existing 252-page proof manuscript and its numbered references remain available.
+The overview was submitted to [Hexagon 2611.00233](https://hexagonmath.org/2611.00233) on 7 December 2026 and is awaiting moderation. The existing 252-page proof manuscript remains available as [Hexagon 2611.00233v3](https://hexagonmath.org/2611.00233v3), with its original numbered references.
 
 ## Editorial changes
 
-- Used a title explicitly naming weakly group-theoretical fusion categories and covering the project's bounds and structural results.
+- Adopted the title “Investigating the weakly group-theoretical problem for fusion categories”.
 - Wrote a new abstract and introduction around the size of a possible counterexample and the categories already classified.
 - Organized the material into six sections: questions; dimensions and families; rank and classification; characters, twists and fusion rings; decomposition; endpoints and sources.
 - Used compact tables for exact dimension hypotheses, infinite families, the five perfect-category families, and the endpoint rank bounds.
