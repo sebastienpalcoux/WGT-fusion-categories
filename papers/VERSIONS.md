@@ -8,6 +8,7 @@ Use the **title and edition of the document actually consulted**. The repository
 
 | Document | Identity and relationship |
 | --- | --- |
+| [8-page overview](Overview.pdf) | *Weakly integral fusion categories: bounds and structure*, by Sebastian Burciu, Jingcheng Dong and Sébastien Palcoux. Results-only overview prepared on 7 December 2026, covering the later dimension and rank work as well as the broader project. It is a separate manuscript and has not been submitted as a new Hexagon version. |
 | [252-page project manuscript](Manuscript.pdf) | *Prime factors of fusion-category dimensions: weak group-theoreticity, rank and decomposition*, by Sebastian Burciu, Jingcheng Dong and Sébastien Palcoux. This work is recorded as **Hexagon 2611.00233**. [Record](https://hexagonmath.org/2611.00233) · [Version 3](https://hexagonmath.org/2611.00233v3). |
 | [17-page rank-32 paper](Rank32.pdf) | *A rank bound for simple integral modular categories*. A separate focused proof of the general lower bound 32, with its original [verification companion](rank-bound-supplement/README.md). |
 | [29-page dimension paper](Below_5400_squared.pdf) | *Weakly integral braided fusion categories below dimension 5400²*. A separate computer-free proof of the dimension theorem. |
@@ -20,6 +21,8 @@ Use the **title and edition of the document actually consulted**. The repository
 All three new rank manuscripts cite **[Hexagon 2611.00233v3](https://hexagonmath.org/2611.00233v3)** under the bibliography key `BDPcore`, including numbered results from that edition. That reference belongs to the 252-page project manuscript. Adding the new papers here does not create a new version of the Hexagon record or change those references.
 
 The original 17-page paper proves the **general bound 32**. The earlier **odd-dimensional bound 57** belongs to the 252-page project manuscript. The new general and odd bounds are **45 and 217**; the complete rank paper also gives **219 in odd nonsquare dimension**.
+
+The overview cites the source snapshot [5b200e1ad74be2613e8036e7c9a50cec495d51f7](https://github.com/sebastienpalcoux/WGT-fusion-categories/tree/5b200e1ad74be2613e8036e7c9a50cec495d51f7). For the perfect-category classification, use Corollary 10.2 of the complete rank paper: its rank-37, dimension-7200 family corrects the older assertion following Proposition 17.2 of the 252-page manuscript. The overview records the correction and uses the later classification.
 
 ## Hexagon history
 

@@ -1,14 +1,22 @@
 <a id="wgt-for-fusion-categories"></a>
 <a id="weak-group-theoreticity-and-rank-bounds"></a>
-# Weak group-theoreticity of fusion categories: dimension and rank bounds
+# Weakly integral fusion categories: bounds and structure
 
 Research on fusion categories by **Sebastian Burciu, Jingcheng Dong and Sébastien Palcoux**. This repository brings together dimension theorems, rank bounds, broader research manuscripts, and the code and data accompanying each work.
 
-**[All manuscripts](papers/README.md)** · [Dimension bounds](papers/dimension-bounds.md) · [Rank bounds](rank/README.md) · [Verification](VERIFICATION.md) · [Versions and citations](papers/VERSIONS.md)
+**[Short overview](papers/Overview.pdf)** · [All manuscripts](papers/README.md) · [Dimension bounds](papers/dimension-bounds.md) · [Rank bounds](rank/README.md) · [Verification](VERIFICATION.md) · [Versions and citations](papers/VERSIONS.md)
 
 ## Where to start
 
 The project asks two related questions: **how small can a weakly integral fusion category be if it is not weakly group-theoretical, and how few simple objects can a non-pointed simple integral modular category have?** Here dimension means Frobenius–Perron dimension, and rank counts simple objects up to isomorphism. All categories are over ℂ.
+
+### The project in eight pages
+
+**[Weakly integral fusion categories: bounds and structure](papers/Overview.pdf)** is a short overview of the principal results, without proofs. It brings together the dimension bounds, infinite prime-exponent families, the rank bounds **45 / 217 / 219**, the classification of perfect weakly integral modular categories through rank **44**, character and twist restrictions, decomposition theorems, and the open endpoints. Its references link to fixed editions of the supporting manuscripts.
+
+[PDF](papers/Overview.pdf) · [Single-file TeX](papers/Overview.tex) · [Revision notes](papers/overview-revision-notes.md) · [Hexagon metadata](papers/overview-metadata.md)
+
+The overview uses the later perfect-category classification, including the rank-37 family of dimension 7200 that corrects the older small-dimension assertion. The 252-page proof manuscript keeps its existing path and theorem numbering.
 
 ### Dimension bounds: begin with a uniform theorem
 

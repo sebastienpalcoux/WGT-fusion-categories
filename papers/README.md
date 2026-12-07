@@ -2,7 +2,15 @@
 
 [Overview](../README.md) · [Dimension bounds](dimension-bounds.md) · [Rank bounds](../rank/README.md) · [Verification](../VERIFICATION.md) · [Versions and citations](VERSIONS.md)
 
-This catalogue groups all eight manuscripts by their mathematical purpose. Page counts refer to the PDFs linked here. The focused proofs provide entry points into the project; the broader manuscripts develop additional results and describe the remaining questions.
+This catalogue groups all nine manuscripts by their mathematical purpose. Page counts refer to the PDFs linked here. The short overview presents the principal results; the focused proofs and broader manuscripts supply their arguments and further developments.
+
+## Short overview
+
+**Weakly integral fusion categories: bounds and structure** — **8 pages, without proofs**. A common introduction to the dimension bounds and infinite families, ranks 45 / 217 / 219, the perfect-category classification through rank 44, character arithmetic, decomposition, and unresolved endpoints. All source references use fixed editions.
+
+[PDF](Overview.pdf) · [Single-file TeX](Overview.tex) · [Revision notes](overview-revision-notes.md) · [Hexagon metadata](overview-metadata.md)
+
+This overview is a separate manuscript. The 252-page proof manuscript remains the edition associated with Hexagon 2611.00233v3, with its original theorem numbers.
 
 <a id="short-self-contained-proofs"></a>
 ## Dimension bounds
