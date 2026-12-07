@@ -1,14 +1,22 @@
 <a id="wgt-for-fusion-categories"></a>
 <a id="weak-group-theoreticity-and-rank-bounds"></a>
-# Weak group-theoreticity of fusion categories: dimension and rank bounds
+# Investigating the weakly group-theoretical problem for fusion categories
 
 Research on fusion categories by **Sebastian Burciu, Jingcheng Dong and Sébastien Palcoux**. This repository brings together dimension theorems, rank bounds, broader research manuscripts, and the code and data accompanying each work.
 
-**[All manuscripts](papers/README.md)** · [Dimension bounds](papers/dimension-bounds.md) · [Rank bounds](rank/README.md) · [Verification](VERIFICATION.md) · [Versions and citations](papers/VERSIONS.md)
+**[Short overview](papers/Overview.pdf)** · [All manuscripts](papers/README.md) · [Dimension bounds](papers/dimension-bounds.md) · [Rank bounds](rank/README.md) · [Verification](VERIFICATION.md) · [Versions and citations](papers/VERSIONS.md)
 
 ## Where to start
 
 The project asks two related questions: **how small can a weakly integral fusion category be if it is not weakly group-theoretical, and how few simple objects can a non-pointed simple integral modular category have?** Here dimension means Frobenius–Perron dimension, and rank counts simple objects up to isomorphism. All categories are over ℂ.
+
+### The project in eight pages
+
+**[Investigating the weakly group-theoretical problem for fusion categories](papers/Overview.pdf)** is a short overview of the principal results, without proofs. It brings together the dimension bounds, infinite prime-exponent families, the rank bounds **45 / 217 / 219**, the classification of perfect weakly integral modular categories through rank **44**, character and twist restrictions, decomposition theorems, and the open endpoints. Its references link to fixed editions of the supporting manuscripts.
+
+[PDF](papers/Overview.pdf) · [Single-file TeX](papers/Overview.tex) · [Revision notes](papers/overview-revision-notes.md) · [Hexagon metadata](papers/overview-metadata.md)
+
+The overview was submitted to [Hexagon 2611.00233](https://hexagonmath.org/2611.00233) on 7 December 2026 and is awaiting moderation. It uses the later perfect-category classification, including the rank-37 family of dimension 7200 that corrects the older small-dimension assertion. The 252-page proof manuscript remains [Hexagon 2611.00233v3](https://hexagonmath.org/2611.00233v3), with its existing path and theorem numbering.
 
 ### Dimension bounds: begin with a uniform theorem
 
@@ -30,7 +38,7 @@ For the shorter earlier argument, the **[original 17-page paper](papers/Rank32.p
 
 ### Broader sources and open problems
 
-- **[252-page project manuscript](papers/Manuscript.pdf):** consult this for the broader prime-exponent families, dimension bounds, earlier rank results and decomposition theorems. It is the work recorded as **Hexagon 2611.00233** and supplies the numbered earlier results cited by the later papers.
+- **[252-page project manuscript](papers/Manuscript.pdf):** consult this for the broader prime-exponent families, dimension bounds, earlier rank results and decomposition theorems. It is the work recorded as **[Hexagon 2611.00233v3](https://hexagonmath.org/2611.00233v3)** and supplies the numbered earlier results cited by the later papers.
 - **[423-page three-prime research draft](papers/research-drafts/p6q6r4/p6q6r4_manuscript.pdf):** continue here from the 47-page paper for the detailed investigation of $p^6q^6r^4$ and the unresolved dimension **5400²**. It separates proved theoretical restrictions from stronger numerical conclusions requiring additional computational coverage.
 
 ### Checking a proof or following a reference
@@ -49,7 +57,7 @@ The [dimension guide](papers/dimension-bounds.md) explains the relation between 
 
 ## Rank bounds
 
-**The three new manuscripts are major improvements of the 17-page rank-32 paper: the general lower bound rises from 32 to 45.** The two versions treating odd dimension prove a lower bound of **217**, improving the bound of 57 in the 252-page Hexagon manuscript.
+**The three new manuscripts are major improvements of the 17-page rank-32 paper: the general lower bound rises from 32 to 45.** The two versions treating odd dimension prove a lower bound of **217**, improving the bound of 57 in the 252-page [Hexagon 2611.00233v3 manuscript](https://hexagonmath.org/2611.00233v3).
 
 These category bounds concern **non-pointed simple integral modular fusion categories over the complex numbers**. The new papers prove more general algebraic statements under the precise Drinfeld-duality and modular-data hypotheses given in their theorems.
 
@@ -66,7 +74,7 @@ These category bounds concern **non-pointed simple integral modular fusion categ
 
 | Manuscript | Role | Files |
 | --- | --- | --- |
-| **Prime factors of fusion-category dimensions: weak group-theoreticity, rank and decomposition** · 252 pages | The broad project manuscript: dimension families, the earlier rank bounds, and decomposition results. This is the work recorded as **Hexagon 2611.00233**. | [PDF](papers/Manuscript.pdf) · [TeX](papers/Manuscript.tex) · [Hexagon](https://hexagonmath.org/2611.00233) · [Verification](certificates/README.md) |
+| **Prime factors of fusion-category dimensions: weak group-theoreticity, rank and decomposition** · 252 pages | The broad project manuscript: dimension families, the earlier rank bounds, and decomposition results. This is the work recorded as **Hexagon 2611.00233v3**. | [PDF](papers/Manuscript.pdf) · [TeX](papers/Manuscript.tex) · [Hexagon v3](https://hexagonmath.org/2611.00233v3) · [Verification](certificates/README.md) |
 | **Arithmetic restrictions on braided fusion categories of dimension p⁶q⁶r⁴** · 423 pages | The detailed three-prime investigation, with proved restrictions and an explicit account of which stronger numerical conclusions remain conditional. | [PDF](papers/research-drafts/p6q6r4/p6q6r4_manuscript.pdf) · [TeX](papers/research-drafts/p6q6r4/p6q6r4_manuscript.tex) · [Guide](papers/research-drafts/p6q6r4/README.md) |
 
 <a id="three-prime-arithmetic-frontier"></a>

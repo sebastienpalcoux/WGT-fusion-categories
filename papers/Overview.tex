@@ -1,0 +1,663 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,enumitem,needspace,xurl}
+\usepackage{xcolor}
+\definecolor{linkblue}{RGB}{24,65,132}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue]{hyperref}
+\hypersetup{pdftitle={Investigating the weakly group-theoretical problem for fusion categories},
+pdfauthor={Sebastian Burciu, Jingcheng Dong, Sebastien Palcoux},bookmarksdepth=2}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\newtheorem{theorem}{Theorem}[section]
+\newcommand{\C}{\mathcal C}
+\newcommand{\M}{\mathcal M}
+\newcommand{\one}{\mathbf1}
+\renewcommand{\Vec}{\mathrm{Vec}}
+\newcommand{\FPdim}{\operatorname{FPdim}}
+\newcommand{\Irr}{\operatorname{Irr}}
+\newcommand{\cond}{\operatorname{cond}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\FSexp}{\operatorname{FSexp}}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\repo}{https://github.com/sebastienpalcoux/WGT-fusion-categories}
+\newcommand{\snapshot}{5b200e1ad74be2613e8036e7c9a50cec495d51f7}
+\newcommand{\sourcepdf}[2]{\href{\repo/blob/\snapshot/papers/#1}{#2}}
+\newcommand{\repohref}[2]{\href{\repo/blob/\snapshot/#1}{#2}}
+% Project citations link directly to the cited manuscript on GitHub.
+\newcommand{\sourcefileCore}{Manuscript.pdf}
+\newcommand{\sourcefileDimension}{Below_5400_squared.pdf}
+\newcommand{\sourcefileThreePrime}{three-prime-dimensions/three_prime_dimensions.pdf}
+\newcommand{\sourcefileRank}{rank-bounds/full/Rank-modular-data.pdf}
+\newcommand{\sourcefileFrontier}{research-drafts/p6q6r4/p6q6r4_manuscript.pdf}
+\newcommand{\sourcelabelCore}{BDP}
+\newcommand{\sourcelabelDimension}{BDP-D}
+\newcommand{\sourcelabelThreePrime}{BDP-T}
+\newcommand{\sourcelabelRank}{BDP-R}
+\newcommand{\sourcelabelFrontier}{BDP-F}
+\newcommand{\sourcecite}[2][]{%
+  \href{\repo/blob/\snapshot/papers/\csname sourcefile#2\endcsname}%
+  {[\csname sourcelabel#2\endcsname%
+  \if\relax\detokenize{#1}\relax\else, #1\fi]}}
+\title{\textbf{Investigating the weakly group-theoretical problem}\\[3pt]\textbf{for fusion categories}}
+\author{Sebastian Burciu \and Jingcheng Dong \and S\'ebastien Palcoux}
+\date{7 December 2026}
+\begin{document}
+\maketitle
+\begin{center}
+\small An overview of results, without proofs\\[4pt]
+\footnotesize Prepared with GPT-6 Astra; human verification pending.
+\end{center}
+
+\begin{abstract}
+How small could a weakly integral fusion category be without being weakly
+group-theoretical? We survey dimension bounds, rank bounds and structural
+results from a joint research project. Every weakly integral braided fusion
+category of dimension below \(5400^2\) is weakly group-theoretical; without
+a braiding, the bound is \(5400\). A non-pointed simple integral modular
+category has rank at least \(45\), at least \(217\) in odd dimension, and at
+least \(219\) in odd nonsquare dimension. The nontrivial perfect weakly
+integral modular categories through rank \(44\) are classified: their ranks
+are \(22,32,37,44\), and among perfect categories group-theoreticity first
+fails at rank \(44\). We also describe infinite families of dimensions,
+restrictions on character fields and twists, and arithmetic criteria for
+braided decomposition. The first unresolved dimensions and ranks are
+identified throughout. The source manuscripts and their available
+computational companions are linked.
+\end{abstract}
+
+\section{The questions and the main results}\label{sec:intro}
+
+The dimension and rank of a fusion category measure different kinds of
+size: dimension records the sizes of its simple objects, whereas rank
+counts them. Etingof, Nikshych and Ostrik asked whether every weakly
+integral fusion category is weakly group-theoretical
+\cite[Section~11, Question~2]{ENO}. The results surveyed here restrict
+possible counterexamples in both measures and describe some of the
+categories that occur below these restrictions.
+
+All categories are over \(\CC\), and dimension means Frobenius--Perron
+dimension. A fusion category is \emph{weakly integral} if its dimension
+\(D\) is an integer, and \emph{integral} if every simple object has integer
+dimension. It is \emph{weakly group-theoretical} (WGT) if it is categorically
+Morita equivalent to a nilpotent fusion category; replacing
+\emph{nilpotent} by \emph{pointed} defines \emph{group-theoretical}.
+We use \emph{solvable} in the sense of \cite{ENO}, and standard
+terminology follows \cite{EGNO}.
+
+A category is \emph{simple} if its only fusion subcategories are
+\(\Vec\) and itself, and \emph{perfect} if its only invertible simple
+object is \(\one\). A modular category has trivial M\"uger center.
+The existence of a non-pointed simple integral modular category is open;
+it is equivalent to the existence of a simple integral fusion category
+that is not WGT \cite[Theorem~5.8]{LPR}. Perfect modular categories do
+exist. Their classification through rank \(44\) is a principal result below.
+
+Dimension bounds and prime factorizations come first
+(\S\ref{sec:dimensions}), followed by rank and classification
+(\S\ref{sec:ranks}), character arithmetic (\S\ref{sec:arithmetic}),
+and decomposition (\S\ref{sec:decomposition}). The final section identifies
+the remaining endpoints and guides the reader to the proofs.
+The \href{\repo}{GitHub repository} contains the full manuscripts,
+code and data; project citations below link directly to their sources.
+
+\section{Dimension bounds and infinite families}\label{sec:dimensions}
+
+\subsection{Uniform bounds}
+
+For \(D\in\ZZ_{>0}\), its \emph{square-full part} is
+\[
+ Q(D)=\prod_{v_p(D)\ge2}p^{v_p(D)}.
+\]
+Thus one retains exactly the repeated primes, with their full exponents.
+This differs from the largest square divisor of \(D\).
+
+\begin{theorem}[Dimension bounds {\sourcecite[Theorem~17.1]{Core}}]
+A weakly integral fusion category satisfies the corresponding conclusion
+in Table~\ref{tab:dimensions}.
+\end{theorem}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Uniform dimension bounds. All inequalities are strict.}\label{tab:dimensions}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}p{.28\linewidth}p{.49\linewidth}l@{}}
+\toprule
+Category & Dimension hypothesis & Conclusion\\
+\midrule
+Braided & \(Q(D)<29\,160\,000=5400^2\) & WGT\\
+Braided & \(Q(D)\) odd, \(Q(D)<6\,087\,156\,075\) & Solvable\\
+Arbitrary & \(D<5400\) & WGT\\
+Arbitrary & \(D\) odd, \(D<121\,275\) & Solvable\\
+Strictly weakly integral & \(D<10\,800\) & WGT\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Strict weak integrality means weak integrality without integrality.
+The condition that \(Q(D)\) is odd is equivalent to \(4\nmid D\);
+it allows \(D\) to be even. The bounds on \(Q(D)\) allow arbitrarily
+large coprime square-free factors. A separate 29-page paper gives a
+computer-free proof of the \(5400^2\) bound, its square-full-part
+strengthening, and the unbraided bound \(5400\)
+\sourcecite[Theorem~1.1 and p.~2]{Dimension}.
+The \repohref{papers/dimension-bounds.md}{dimension guide} gives a
+comparison with the other dimension results.
+
+These results extend the restrictions of Natale and Dong, including
+weak group-theoreticity when at most two primes occur repeatedly
+\cite{Natale,Dong}. Whole infinite families are also covered.
+
+\subsection{Families with unrestricted exponents}
+
+In Table~\ref{tab:families}, primes within a row are distinct,
+and \(A,B,C\) are arbitrary nonnegative integers unless restricted.
+A displayed product \(N\) means that \emph{every weakly integral
+braided category with \(Q(D)\mid N\) is WGT}.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Uniform braided dimension families from \sourcecite{Core}.}\label{tab:families}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}p{.29\linewidth}p{.43\linewidth}p{.22\linewidth}@{}}
+\toprule
+Product \(N\) & Hypotheses & Source in \sourcecite{Core}\\
+\midrule
+\(p^Aq^Br^C\) & \(p<q<r\); \(A\le5\), or \(B\le4\), or \(C\le3\) &
+Thms.~4.16, 7.3, 8.3\\
+\(p^7q^5r^4\) & Any ordering & Thm.~8.1\\
+\(P^A(uvw)^3\) & Any ordering & Thm.~11.4\\
+\((uv)^3P^AQ^B\) & \(u<v<P<Q\) & Thm.~1.1\\
+\(P^5Q^Au^3v^2\) & \(Q>\min(P,u,v)\) & Thm.~13.1\\
+\(p^4(uvw)^3t^2\) & Any ordering & Thm.~15.1\\
+\((puvwt)^3\) & Any ordering & Thm.~15.6\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Needspace{7\baselineskip}
+Further families depend on the sizes and residues of the primes;
+\sourcecite[Table~6]{Core} collects their exact hypotheses, with a
+\repohref{code/README.md\#dimension-comparison}{dimension-comparison tool}
+in the repository. Without a
+braiding assumption one obtains:
+\begin{itemize}[leftmargin=*,itemsep=2pt,topsep=3pt]
+\item WGT for every fusion category whose dimension divides \(p^Aq^Br\),
+with no prime ordering \sourcecite[Theorem~4.16]{Core};
+\item solvability when the dimension divides \(uvp^Aq^B\) and
+\(\min(u,v)<\min(p,q)\), for four distinct primes
+\sourcecite[Corollary~15.4]{Core};
+\item solvability in square-free dimension with at most five prime
+divisors, and group-theoreticity under integrality
+\sourcecite[Corollary~15.4]{Core}.
+\end{itemize}
+
+There is also a finite reduction with one unrestricted prime power.
+Fix a positive integer \(m\). Consider the dimensions \(p^jt\), where
+\(t\mid m\), \(p\nmid m\) is prime and \(j\ge0\).
+To prove that every braided category in this family is WGT, it suffices
+to check finitely many dimensions. Both \(p\) and \(j\) may vary;
+\sourcecite[Corollary~16.7]{Core} gives explicit bounds.
+
+\subsection{The family \texorpdfstring{\(p^6q^6r^4\)}{p6 q6 r4}}
+
+Let \(\mathcal F\) consist of all positive integer divisors of
+\(p^6q^6r^4\), as \(p,q,r\) range over distinct primes in any order.
+
+\begin{theorem}[Three-prime dimensions {\sourcecite[Theorem~1.1]{ThreePrime}}]
+\leavevmode\par\nopagebreak
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*,itemsep=3pt]
+\item Every braided category of dimension a proper divisor of
+\(p^6q^6r^4\) is WGT. A non-WGT category at the full dimension is
+integral, perfect, simple and modular, and \(r>\max(p,q)\).
+\item Every even-dimensional braided category with dimension in
+\(\mathcal F\) is WGT, except possibly at
+\[
+ D_{\mathrm{even}}=2^63^65^4=5400^2=29\,160\,000.
+\]
+\item Every odd-dimensional braided category with dimension in
+\(\mathcal F\) strictly below
+\[
+ D_{\mathrm{odd}}=5^67^623^4
+ =514\,422\,090\,765\,625=22\,680\,875^2
+\]
+is solvable.
+\end{enumerate}
+\end{theorem}
+
+The solvability conclusion uses the odd-dimensional WGT theorem of
+Natale--Plavnik \cite[Proposition~7.1]{NP}. The proof of the family
+theorem is computer-free \sourcecite{ThreePrime}; separate
+\repohref{papers/three-prime-dimensions/verification/README.md}{supporting
+arithmetic checks} are available. Its odd threshold applies
+only to \(\mathcal F\); Table~\ref{tab:dimensions} has no such restriction.
+
+The longer investigation further restricts a possible ordered odd triple:
+\[
+ 5\le p<q<r,\qquad 3q\le\min(r,p^2),\qquad
+ q^{3/2}<r<(p^2/q)^3,\qquad q^3<p^4.
+\]
+The whole sector \(p=7\) is excluded, and for \(p=5\) only
+\((5,7,23)\) remains under the stated criteria
+\sourcecite[Corollaries~8.5, 8.6 and 8.16]{Frontier}.
+Neither endpoint is excluded or realized by these results.
+
+\section{Rank bounds and classification}\label{sec:ranks}
+
+\subsection{Simple categories and general non-WGT categories}
+
+\begin{theorem}[Simple modular categories {\sourcecite[Corollary~B]{Rank}}]
+Every non-pointed simple integral modular category has rank at least
+\(45\), at least \(217\) in odd dimension, and at least \(219\)
+in odd nonsquare dimension.
+\end{theorem}
+
+These improve the earlier bounds \(32,57,75\) in \sourcecite{Core}.
+The proof combines theoretical restrictions with
+\repohref{papers/rank-bounds/full/rank-bound-supplement/README.md}{exact
+finite enumeration}.
+The same bounds hold for non-pointed based-simple commutative integral
+fusion rings with symmetric Drinfeld duality, the specified cyclotomic
+modular data, and compatible rotation certificates \sourcecite[Theorem~A]{Rank}.
+The rotation hypotheses are essential to the statement; it is not
+asserted for arbitrary formal \(S,T\) data.
+
+For non-WGT categories that need not be simple or modular,
+\sourcecite[Theorem~23.1]{Core} gives:
+\[
+\begin{array}{lccc}
+\toprule
+ &\text{Any dimension}&\text{Odd dimension}&
+ \text{Strictly weakly integral}\\
+\midrule
+\text{Arbitrary fusion category}&7&13&8\\
+\text{Braided fusion category}&9&41&11\\
+\bottomrule
+\end{array}
+\]
+The simple-category bounds cannot be substituted in this table.
+
+Under perfection the odd-dimensional conclusion is stronger:
+every nontrivial perfect weakly integral braided category of odd dimension
+has rank at least \(217\), and at least \(219\) in nonsquare dimension.
+If it is not simple, its rank is at least \(217^2=47\,089\).
+Such a category is modular and is a Deligne product of non-pointed
+simple modular categories
+\sourcecite[Corollary~23.5]{Core}\sourcecite[Corollary~B and \S10]{Rank}.
+
+\subsection{Perfect modular categories through rank \texorpdfstring{\(44\)}{44}}
+
+\begin{theorem}[Perfect categories {\sourcecite[Corollary~10.2]{Rank}}]
+Up to braided equivalence, the nontrivial perfect weakly integral modular
+categories of rank at most \(44\) are exactly those in
+Table~\ref{tab:perfect}. All are integral.
+\end{theorem}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Perfect modular categories through rank \(44\):
+108 braided equivalence classes in five families.}\label{tab:perfect}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}rrp{.56\linewidth}r@{}}
+\toprule
+Rank & Dimension & Category & Classes\\
+\midrule
+22 & \(3600\) & \(\Z(\Vec_{A_5}^{\omega})\) & 18\\
+32 & \(28\,224\) & \(\Z(\Vec_{\mathrm{PSL}_2(7)}^{\omega})\) & 12\\
+37 & \(7200\) & Semion centralizer in
+ \(\Z(\Vec_{\mathrm{SL}_2(5)}^{\omega})\) & 36\\
+44 & \(129\,600\) & \(\Z(\Vec_{A_6}^{\omega})\) & 24\\
+44 & \(57\,600\) & \(A_5\)-gauging of \(\mathcal P\) & 18\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Here \(\Vec_G^\omega\) denotes \(G\)-graded vector spaces with associator
+\(\omega\). In the rank-\(37\) row, \([\omega]\) restricts nontrivially
+to the center \(C_2\) of \(\mathrm{SL}_2(5)\). The full pointed
+subcategory of the twisted double is semion, and the listed category
+is its M\"uger centralizer.
+
+For the last row, \(\mathcal P\) is the pointed modular category on
+\[
+ V=\{v\in\F_2^5:|v|\text{ is even}\},\qquad q(v)=(-1)^{|v|/2},
+\]
+where \(|v|\) is Hamming weight. The group \(A_5\) permutes coordinates.
+A gauging is the equivariantization of a faithful braided
+\(A_5\)-crossed extension realizing this action.
+These \(18\) categories are WGT but not group-theoretical; all other
+rows are group-theoretical. Consequently:
+\begin{itemize}[leftmargin=*,itemsep=2pt,topsep=3pt]
+\item \(22\) is the least rank of a nontrivial perfect weakly integral
+modular category;
+\item \(44\) is the least such rank at which group-theoreticity can fail.
+\end{itemize}
+The rank-\(37\) family corrects the older assertion that below dimension
+\(14\,400\) only the \(A_5\) twisted doubles occur
+\sourcecite[\S10, following Corollary~10.2]{Rank}.
+The companion includes
+\repohref{papers/rank-bounds/full/rank-bound-supplement/arithmetic/perfect_counts.py}
+{finite arithmetic checks for this classification}.
+
+\Needspace{14\baselineskip}
+\section{Characters, twists and fusion rings}\label{sec:arithmetic}
+
+\subsection{Character fields and twist orders}
+
+For an integral modular category with its positive spherical structure,
+put \(d_X=\FPdim(X)\),
+\(f_X=D/d_X^2\), and normalize \(S\) by \(S_{\one X}=d_X\).
+The full character field
+\[
+ K_X=\QQ\bigl(S_{YX}/d_X:Y\in\Irr(\C)\bigr)
+\]
+satisfies
+\[
+ \cond(K_X)\mid f_X,\qquad
+ \cond\!\left(\QQ\!\left(S_{XY}/\lcm(d_X,d_Y)\right)\right)
+ \mid\gcd(f_X,f_Y).
+\]
+Here the conductor is the least positive \(n\) such that the field lies
+in \(\QQ(\zeta_n)\) \sourcecite[Theorem~2.9]{Core}.
+For a cyclotomic fusion-ring character with rational formal codegree \(f\),
+the general bounds are
+\(\mathfrak D_K\mid f\mathcal O_K\) and \(\cond(K)\mid2f\)
+\sourcecite[Theorem~2.7 and Corollary~2.8]{Core}.
+
+For a weakly integral modular category with its positive spherical
+structure, let \(m_X=\ord(\theta_X)\) and \(N=\ord(T)\). Then
+\[
+ (m_X)_{\mathrm{odd}}\mid f_X,\qquad
+ m_X\mid
+ \begin{cases}
+ 4f_X,&\C\text{ integral},\\
+ 8f_X,&\C\text{ weakly integral},
+ \end{cases}
+ \qquad N\mid4D.
+\]
+The formal codegrees \(f_X=D/d_X^2\) are integers also in this setting.
+For any weakly integral fusion category of dimension \(n\), the
+Frobenius--Schur exponent satisfies
+\[
+ \FSexp(\C)\mid4n^2,\qquad \FSexp(\C)_{\mathrm{odd}}\mid n^2
+\]
+\sourcecite[Theorem~3.6 and its consequences]{Core}.
+
+\subsection{Codegrees and multiplicities}
+
+In a nontrivial perfect integral modular category, no formal codegree
+is square-free \sourcecite[Theorem~5.1]{Rank}.
+In a non-pointed simple integral modular category, a simple object of
+formal codegree \(p^2\), for an odd prime \(p\), has dimension prime to \(p\)
+\sourcecite[Theorem~6.5]{Rank}.
+
+More precisely, in this simple setting suppose \(D=M^2\) and degree
+\(M/p\) occurs, with \(p\) prime. Then \(p\ge5\), \(p\Vert M\),
+and at least four primes divide \(M\).
+The degree \(M/p\) occurs exactly \(pj\) times for a proper divisor
+\(j\mid p-1\). Its \(j\) labels with trivial \(p\)-primary twist
+form a single Galois orbit \sourcecite[Theorem~5.15]{Rank}.
+
+Still in the simple setting, write \(D=qM^2\), with \(q\) square-free,
+and put \(b_X=M/d_X\).
+For every partition of the prime divisors of \(M\) into at least two
+nonempty parts, the nonunit denominators \(b_X\) divisible by primes
+from at least two parts take at least three distinct values.
+The least common multiple of all these denominators is \(M\)
+\sourcecite[Theorem~4.3]{Rank}.
+
+\subsection{Reconstruction with one nonlinear component}
+
+Suppose a fusion ring \(R\) has
+\[
+ R\otimes_{\ZZ}\CC\simeq\CC^\ell\oplus M_2(\CC).
+\]
+Its complete linear-character table, expressed on one common ordered
+fusion basis, together with basis duality determines all structure
+constants up to passage to the opposite ring
+\sourcecite[Theorem~14.4 and Corollary~14.8]{Frontier}.
+The result includes a nonsplit rational quaternion component.
+
+\Needspace{12\baselineskip}
+\section{When prime arithmetic forces decomposition}\label{sec:decomposition}
+
+A modular category is \emph{prime} if every braided Deligne decomposition
+has a trivial factor. For \emph{tensor-primeness}, all tensor
+decompositions are considered. The project gives both forced factorizations and
+exact criteria for the existence of prime categories.
+
+\subsection{A graph determined by the dimension}
+
+For \(D=\prod_\ell\ell^{a_\ell}\), form a graph \(\Gamma(D)\) on its
+prime divisors. Join distinct \(s,\ell\) if, in either direction,
+\[
+ s\mid\ell^{2j}-1
+ \quad\text{for some }1\le j\le\lfloor a_\ell/2\rfloor.
+\]
+Every integral WGT modular category of dimension \(D\) decomposes
+over the connected components \(\Pi\):
+\[
+ \C\simeq\mathop{\boxtimes}_{\Pi}\C_\Pi,\qquad
+ \FPdim(\C_\Pi)=\prod_{\ell\in\Pi}\ell^{a_\ell}
+\]
+\sourcecite[Theorem~31.3]{Core}.
+The WGT hypothesis may be omitted if all repeated primes lie in one
+component, in particular if \(2\mid D\) or \(3\mid D\).
+Disconnection forces a nontrivial factorization; connectivity alone
+does not assert primeness.
+
+\subsection{An exact existence criterion at square-free roots}
+
+Let \(L\) be composite and square-free. Partition its prime divisors
+as \(S\sqcup T\), assign a sign \(\epsilon_t\in\{1,-1\}\) to each
+target \(t\in T\), and draw an edge \(s\to t\) when
+\[
+ s\mid t-\epsilon_t.
+\]
+A prime integral WGT modular category of dimension \(L^2\) exists if
+and only if some such graph is connected after forgetting directions.
+With all signs \(+1\), the criterion instead characterizes existence
+of a tensor-prime integral WGT fusion category of dimension \(L\).
+Both tests apply without a separate WGT hypothesis if \(L\) has at
+most five prime divisors \sourcecite[Theorem~31.5 and its consequences]{Core}.
+
+For three odd primes \(p<q<r\), the modular criterion becomes
+\[
+ \bigl(p\mid q^2-1\ \text{and}\ p\mid r^2-1\bigr)
+ \quad\text{or}\quad pq\mid r-1
+ \quad\text{or}\quad pq\mid r+1.
+\]
+For example, every integral modular category of dimension
+\((5\cdot7\cdot29)^2\) decomposes nontrivially.
+The potential edges \(5\to29\) and \(7\to29\) require opposite signs
+at the same target, since \(5\mid29+1\) and \(7\mid29-1\).
+
+\subsection{A criterion from the character table}
+
+An exact criterion for a specified integral modular category needs no
+WGT assumption \sourcecite[Theorem~B]{Frontier}.
+Choose a common cyclotomic field containing all character values.
+For a dimension prime \(p\), two rows lie in the same residue block when
+their values on every simple label agree modulo a fixed prime above \(p\).
+For a set \(J\) of dimension primes, take the equivalence relation
+generated by all their \emph{full} residue-block partitions, and let
+\(P_J\) be the class containing the unit.
+
+Partition the dimension primes into nonempty sets \(J,K\), and put
+\(D_J=\prod_{p\in J}p^{v_p(D)}\), \(D_K=D/D_J\). Then
+\[
+ P_J\cap P_K=\{\one\}
+ \quad\Longleftrightarrow\quad
+ \C\simeq\C_J\boxtimes\C_K,\qquad
+ \FPdim(\C_J)=D_J,\quad\FPdim(\C_K)=D_K.
+\]
+The factors have simple labels \(P_J,P_K\) and are mutual M\"uger
+centralizers. The criterion identifies the factors as well as detecting
+their existence.
+
+\section{Open endpoints and a guide to the proofs}\label{sec:frontiers}
+
+\subsection{The dimension \texorpdfstring{\(5400^2\)}{5400 squared}}
+
+Any non-WGT braided category at the first unresolved dimension
+\(5400^2\) must be integral, perfect, simple and modular.
+It has no simple object of dimension six, and each of \(6,10,15\)
+divides the order of an actual simple twist
+\sourcecite[Theorem~C]{Frontier}. These may be three different witnesses.
+The endpoint rank bounds are
+\sourcecite[\S1.3, following Theorem~C]{Frontier}:
+\[
+\begin{array}{lcc}
+\toprule
+ &\text{In general}&\text{No dimension-\(900\) simple}\\
+\midrule
+\text{Every such category}&106&130\\
+\text{Some twist order divisible by \(30\)}&112&142\\
+\bottomrule
+\end{array}
+\]
+These conclusions do not assume a Drinfeld-center realization.
+If such a category is \(\M=\Z(\mathcal A)\), with \(\mathcal A\)
+integral and simple of dimension \(5400\), let \(I\) be the right adjoint
+of the forgetful functor \(\Z(\mathcal A)\to\mathcal A\).
+The canonical algebra \(I(\one)\) has length at least \(11\)
+\sourcecite[Theorem~17.9]{Frontier}; length counts summands with multiplicity.
+
+The stronger source-rank and canonical-length exclusions in
+\sourcecite[Conditional Theorem~D]{Frontier} require complete finite
+verification beyond the
+\repohref{papers/research-drafts/p6q6r4/verification/README.md}
+{distributed bounded checks}. Their numerical
+conclusions are not among the unconditional results recorded here.
+
+\subsection{Questions left open}
+
+\begin{enumerate}[leftmargin=*,itemsep=3pt]
+\item Is every weakly integral fusion category WGT? In particular,
+what happens at dimensions \(5400\) without braiding and \(5400^2\)
+with braiding?
+\item Does a non-pointed simple integral modular category exist?
+The first ranks not excluded here are \(45\), \(217\) in odd dimension,
+and \(219\) in odd nonsquare dimension.
+\item In the three-prime family, can an odd obstruction occur at
+\(5^67^623^4\), or anywhere in the remaining prime region?
+\end{enumerate}
+The bounds do not assert existence at their endpoints. Surviving
+arithmetic data alone do not establish a fusion ring or a category.
+
+\subsection{Where to find the proofs and computations}
+
+The \href{\repo}{WGT fusion categories repository} and its
+\href{\repo/blob/main/papers/README.md}{manuscript catalogue}
+provide access to all papers and companions. The principal sources are:
+\begin{center}\small
+\renewcommand{\arraystretch}{1.17}
+\begin{tabular}{@{}p{.14\linewidth}rp{.69\linewidth}@{}}
+\toprule
+Source & Pages & Best use\\
+\midrule
+\sourcecite{Dimension} & 29 & Computer-free bounds \(5400^2\) and \(5400\).\\
+\sourcecite{ThreePrime} & 47 & Computer-free three-prime family theorem.\\
+\sourcecite{Rank} & 98 & Ranks \(45/217/219\), perfect classification, rank arithmetic.\\
+\sourcecite{Core} & 252 & Broader dimension families, solvability, general non-WGT rank bounds, decomposition.\\
+\sourcecite{Frontier} & 423 & Coprime splitting, endpoint restrictions, fusion-ring reconstruction.\\
+\bottomrule
+\end{tabular}
+\end{center}
+Two shorter papers give the general rank bound in
+\sourcepdf{rank-bounds/general/Rank_bound.pdf}{24 pages} and both
+the general and odd bounds in
+\sourcepdf{rank-bounds/general-and-odd/Rank_bounds.pdf}{37 pages}.
+The original \sourcepdf{Rank32.pdf}{17-page rank-\(32\) paper}
+records an earlier stage. The rank companion provides a
+\repohref{papers/rank-bounds/full/rank-bound-supplement/proof-map.md}
+{proof-to-computation map} and
+\repohref{papers/rank-bounds/full/rank-bound-supplement/census/README.txt}
+{census regeneration instructions}. The
+\href{\repo/blob/\snapshot/VERIFICATION.md}{verification guide}
+identifies the correct companion for each edition.
+
+Repository references are pinned to the snapshot consulted on
+7 December 2026. Numbered references to \sourcecite{Core} mean the 252-page
+proof manuscript associated with
+\href{https://hexagonmath.org/2611.00233v3}{Hexagon 2611.00233v3}.
+
+\begin{thebibliography}{BDP-F}
+\small
+\bibitem[BDP]{Core}
+S.~Burciu, J.~Dong and S.~Palcoux,
+\sourcepdf{Manuscript.pdf}{\emph{Prime factors of fusion-category dimensions:
+weak group-theoreticity, rank and decomposition}},
+252-page manuscript, 2026.
+\href{https://hexagonmath.org/2611.00233v3}{Hexagon 2611.00233v3}.
+
+\bibitem[BDP-D]{Dimension}
+S.~Burciu, J.~Dong and S.~Palcoux,
+\sourcepdf{Below_5400_squared.pdf}{\emph{Weakly integral braided fusion
+categories below dimension \(5400^2\)}},
+29-page companion to the joint project, 2026.
+
+\bibitem[BDP-F]{Frontier}
+S.~Burciu, J.~Dong and S.~Palcoux,
+\sourcepdf{research-drafts/p6q6r4/p6q6r4_manuscript.pdf}
+{\emph{Arithmetic restrictions on braided fusion categories of dimension
+\(p^6q^6r^4\)}},
+423-page research draft in the joint project, revised November 2026.
+
+\bibitem[BDP-R]{Rank}
+S.~Burciu, J.~Dong and S.~Palcoux,
+\sourcepdf{rank-bounds/full/Rank-modular-data.pdf}
+{\emph{The rank of simple integral modular data}},
+98-page complete manuscript, revised 20 November 2026.
+
+\bibitem[BDP-T]{ThreePrime}
+S.~Burciu, J.~Dong and S.~Palcoux,
+\sourcepdf{three-prime-dimensions/three_prime_dimensions.pdf}
+{\emph{Braided fusion categories with dimension dividing \(p^6q^6r^4\)}},
+47-page companion to the joint project, revised November 2026.
+
+\bibitem[D]{Dong}
+J.~Dong,
+\href{https://doi.org/10.1007/s11401-026-0019-6}
+{\emph{Classification of certain weakly integral fusion categories}},
+Chinese Ann. Math. Ser.~B \textbf{47} (2026), 555--572.
+
+\bibitem[EGNO]{EGNO}
+P.~Etingof, S.~Gelaki, D.~Nikshych and V.~Ostrik,
+\href{https://math.mit.edu/~etingof/egnobookfinal.pdf}{\emph{Tensor Categories}},
+Mathematical Surveys and Monographs, vol.~205, AMS, 2015.
+
+\bibitem[ENO]{ENO}
+P.~Etingof, D.~Nikshych and V.~Ostrik,
+\href{https://doi.org/10.1016/j.aim.2010.06.009}
+{\emph{Weakly group-theoretical and solvable fusion categories}},
+Adv. Math. \textbf{226} (2011), 176--205.
+
+\bibitem[LPR]{LPR}
+Z.~Liu, S.~Palcoux and Y.~Ren,
+\href{https://doi.org/10.1142/S0129167X23500301}
+{\emph{Interpolated family of non-group-like simple integral fusion rings
+of Lie type}}, Internat. J. Math. \textbf{34} (2023), 2350030.
+
+\bibitem[N]{Natale}
+S.~Natale,
+\href{https://doi.org/10.4171/jncg/177}
+{\emph{On weakly group-theoretical non-degenerate braided fusion categories}},
+J. Noncommut. Geom. \textbf{8} (2014), 1043--1060.
+
+\bibitem[NP]{NP}
+S.~Natale and J.~Plavnik,
+\href{https://doi.org/10.2140/ant.2012.6.1171}
+{\emph{On fusion categories with few irreducible degrees}},
+Algebra Number Theory \textbf{6} (2012), 1171--1197.
+\end{thebibliography}
+\end{document}

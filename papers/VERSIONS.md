@@ -8,7 +8,8 @@ Use the **title and edition of the document actually consulted**. The repository
 
 | Document | Identity and relationship |
 | --- | --- |
-| [252-page project manuscript](Manuscript.pdf) | *Prime factors of fusion-category dimensions: weak group-theoreticity, rank and decomposition*, by Sebastian Burciu, Jingcheng Dong and Sébastien Palcoux. This work is recorded as **Hexagon 2611.00233**. [Record](https://hexagonmath.org/2611.00233) · [Version 3](https://hexagonmath.org/2611.00233v3). |
+| [8-page overview](Overview.pdf) | *Investigating the weakly group-theoretical problem for fusion categories*, by Sebastian Burciu, Jingcheng Dong and Sébastien Palcoux. Results-only overview prepared on 7 December 2026, covering the later dimension and rank work as well as the broader project. It was submitted to [Hexagon 2611.00233](https://hexagonmath.org/2611.00233) on 7 December 2026 and is awaiting moderation. |
+| [252-page project manuscript](Manuscript.pdf) | *Prime factors of fusion-category dimensions: weak group-theoreticity, rank and decomposition*, by Sebastian Burciu, Jingcheng Dong and Sébastien Palcoux. This is the proof manuscript recorded as **[Hexagon 2611.00233v3](https://hexagonmath.org/2611.00233v3)**; its original theorem numbering is preserved. |
 | [17-page rank-32 paper](Rank32.pdf) | *A rank bound for simple integral modular categories*. A separate focused proof of the general lower bound 32, with its original [verification companion](rank-bound-supplement/README.md). |
 | [29-page dimension paper](Below_5400_squared.pdf) | *Weakly integral braided fusion categories below dimension 5400²*. A separate computer-free proof of the dimension theorem. |
 | [47-page family paper](three-prime-dimensions/three_prime_dimensions.pdf) | *Braided fusion categories with dimension dividing p⁶q⁶r⁴*. A self-contained extraction attributing its results and methods to the joint project. |
@@ -17,13 +18,15 @@ Use the **title and edition of the document actually consulted**. The repository
 | [37-page general and odd rank paper](rank-bounds/general-and-odd/Rank_bounds.pdf) | *Rank bounds for simple integral modular data*. The rank-45/217 extract shared on 19 November 2026. |
 | [98-page complete rank paper](rank-bounds/full/Rank-modular-data.pdf) | *The rank of simple integral modular data*. The revised complete version shared on 20 November 2026. Only this revised complete edition is supplied in the new rank collection. |
 
-All three new rank manuscripts cite **[Hexagon 2611.00233v3](https://hexagonmath.org/2611.00233v3)** under the bibliography key `BDPcore`, including numbered results from that edition. That reference belongs to the 252-page project manuscript. Adding the new papers here does not create a new version of the Hexagon record or change those references.
+All three new rank manuscripts cite **[Hexagon 2611.00233v3](https://hexagonmath.org/2611.00233v3)** under the bibliography key `BDPcore`, including numbered results from that edition. That reference belongs to the 252-page project manuscript. The submitted overview does not change the source edition or its numbered references.
 
 The original 17-page paper proves the **general bound 32**. The earlier **odd-dimensional bound 57** belongs to the 252-page project manuscript. The new general and odd bounds are **45 and 217**; the complete rank paper also gives **219 in odd nonsquare dimension**.
 
+The overview cites the source snapshot [5b200e1ad74be2613e8036e7c9a50cec495d51f7](https://github.com/sebastienpalcoux/WGT-fusion-categories/tree/5b200e1ad74be2613e8036e7c9a50cec495d51f7). For the perfect-category classification, use Corollary 10.2 of the complete rank paper: its rank-37, dimension-7200 family corrects the older assertion following Proposition 17.2 of the 252-page manuscript. The overview records the correction and uses the later classification.
+
 ## Hexagon history
 
-The [Hexagon version history](https://hexagonmath.org/2611.00233v3) distinguishes a **229-page version 1**, a **252-page version 2**, and a **252-page version 3**. Version 3 records the improved earlier general rank bound 32 and its verification through rank 31. A page or theorem reference to a previous edition should continue to use that edition.
+The [Hexagon version history](https://hexagonmath.org/2611.00233v3) distinguishes a **229-page version 1**, a **252-page version 2**, and a **252-page version 3**. Version 3 records the improved earlier general rank bound 32 and its verification through rank 31. The overview was submitted to the same record on 7 December 2026 and is awaiting moderation; no public version number is assigned here. A page or theorem reference to a previous edition should continue to use that edition.
 
 ## Fixed code and manuscript snapshots
 
