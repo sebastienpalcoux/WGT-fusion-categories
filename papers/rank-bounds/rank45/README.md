@@ -47,6 +47,8 @@ For the remaining commands, follow the [package instructions](package/README.md#
 
 ## Exact edition and publication note
 
+**Permanent links:** [This exact package and its manuscripts](https://github.com/sebastienpalcoux/WGT-fusion-categories/tree/7eebe1158950bdd7f6842fa60a1c89495e7ac299/papers/rank-bounds/rank45) · [ZIP at the same commit](https://github.com/sebastienpalcoux/WGT-fusion-categories/raw/7eebe1158950bdd7f6842fa60a1c89495e7ac299/papers/rank-bounds/rank45/rank45.zip).
+
 The ZIP and all 42 extracted files are byte-identical to the delivered 29 November revision. The PNG above is a rendering of its original diagram PDF, kept outside the checked package.
 
 - ZIP SHA-256: `a5965c8f64524a0d95a1007953c0c274267a7d86f7ac4a2c7dc4e462f9f12746`.

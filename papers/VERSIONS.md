@@ -27,6 +27,8 @@ The overview cites the source snapshot [5b200e1ad74be2613e8036e7c9a50cec495d51f7
 
 ## Focused rank-45 release
 
+**Permanent links:** [This exact package and its manuscripts](https://github.com/sebastienpalcoux/WGT-fusion-categories/tree/7eebe1158950bdd7f6842fa60a1c89495e7ac299/papers/rank-bounds/rank45) · [ZIP at the same commit](https://github.com/sebastienpalcoux/WGT-fusion-categories/raw/7eebe1158950bdd7f6842fa60a1c89495e7ac299/papers/rank-bounds/rank45/rank45.zip).
+
 The [dedicated page](rank-bounds/rank45/README.md) publishes the exact **29 November 2026** delivery, with all **42 package files** and the original [ZIP](rank-bounds/rank45/rank45.zip?raw=1). Its compact and expanded PDFs have **38 and 59 pages**. The earlier 24-page PDF and its matching companion remain unchanged.
 
 The release identifier is **`rank45-2026-11-29`**. The ZIP SHA-256 is `a5965c8f64524a0d95a1007953c0c274267a7d86f7ac4a2c7dc4e462f9f12746`. Both revised manuscripts identify [checks/release.json](rank-bounds/rank45/package/checks/release.json), whose SHA-256 is `93dbc4ab141dcd8bb9053fae0977671e297f0600908e2a89be66154d66472edb`. The [full file manifest](rank-bounds/rank45/package/checks/sha256.txt) binds the extracted delivery.
@@ -41,6 +43,7 @@ The [Hexagon version history](https://hexagonmath.org/2611.00233v3) distinguishe
 
 | Reference | Purpose |
 | --- | --- |
+| [rank45-2026-11-29](https://github.com/sebastienpalcoux/WGT-fusion-categories/tree/7eebe1158950bdd7f6842fa60a1c89495e7ac299/papers/rank-bounds/rank45) | Exact focused rank-45 revision, published on 7 December 2026; commit `7eebe1158950bdd7f6842fa60a1c89495e7ac299` preserves the ZIP and all 42 extracted package files. |
 | [433d1c45795202991f1693e00d9770e4cccf05f6](https://github.com/sebastienpalcoux/WGT-fusion-categories/tree/433d1c45795202991f1693e00d9770e4cccf05f6) | The exact code commit cited throughout the 252-page manuscript and by the 17-page rank-32 paper. |
 | [f2ef6eedb58ade6adcdb5ed9caeba1836b4ba8ce](https://github.com/sebastienpalcoux/WGT-fusion-categories/tree/f2ef6eedb58ade6adcdb5ed9caeba1836b4ba8ce) | The historical 229-page coauthor edition. Existing data/code guides use its specific page and statement numbers. |
 | [independent-referee-2026-11-10](https://github.com/sebastienpalcoux/WGT-fusion-categories/tree/independent-referee-2026-11-10) | The retained publication-snapshot branch. Its recorded immutable commit is [8b44b13483d82d204194549b638cbfe2693437af](https://github.com/sebastienpalcoux/WGT-fusion-categories/tree/8b44b13483d82d204194549b638cbfe2693437af). |
