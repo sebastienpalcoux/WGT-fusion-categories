@@ -1,6 +1,6 @@
 <a id="wgt-for-fusion-categories"></a>
 <a id="weak-group-theoreticity-and-rank-bounds"></a>
-# Weakly integral fusion categories: bounds and structure
+# Weakly group-theoretical fusion categories: bounds and structure
 
 Research on fusion categories by **Sebastian Burciu, Jingcheng Dong and Sébastien Palcoux**. This repository brings together dimension theorems, rank bounds, broader research manuscripts, and the code and data accompanying each work.
 
@@ -12,7 +12,7 @@ The project asks two related questions: **how small can a weakly integral fusion
 
 ### The project in eight pages
 
-**[Weakly integral fusion categories: bounds and structure](papers/Overview.pdf)** is a short overview of the principal results, without proofs. It brings together the dimension bounds, infinite prime-exponent families, the rank bounds **45 / 217 / 219**, the classification of perfect weakly integral modular categories through rank **44**, character and twist restrictions, decomposition theorems, and the open endpoints. Its references link to fixed editions of the supporting manuscripts.
+**[Weakly group-theoretical fusion categories: bounds and structure](papers/Overview.pdf)** is a short overview of the principal results, without proofs. It brings together the dimension bounds, infinite prime-exponent families, the rank bounds **45 / 217 / 219**, the classification of perfect weakly integral modular categories through rank **44**, character and twist restrictions, decomposition theorems, and the open endpoints. Its references link to fixed editions of the supporting manuscripts.
 
 [PDF](papers/Overview.pdf) · [Single-file TeX](papers/Overview.tex) · [Revision notes](papers/overview-revision-notes.md) · [Hexagon metadata](papers/overview-metadata.md)
 

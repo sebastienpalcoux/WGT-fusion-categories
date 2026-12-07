@@ -2,7 +2,7 @@
 
 ## Deliverable
 
-**Weakly integral fusion categories: bounds and structure** is an eight-page overview, without proofs, by Sebastian Burciu, Jingcheng Dong and Sébastien Palcoux.
+**Weakly group-theoretical fusion categories: bounds and structure** is an eight-page overview, without proofs, by Sebastian Burciu, Jingcheng Dong and Sébastien Palcoux.
 
 [PDF](Overview.pdf) · [Single-file TeX](Overview.tex) · [Hexagon metadata](overview-metadata.md)
 
@@ -10,12 +10,13 @@ It was prepared to provide a short, current entry point into the repository and 
 
 ## Editorial changes
 
-- Replaced the prime-factor-centered title with a title covering the project's dimension, rank, classification and structural results.
+- Used a title explicitly naming weakly group-theoretical fusion categories and covering the project's bounds and structural results.
 - Wrote a new abstract and introduction around the size of a possible counterexample and the categories already classified.
 - Organized the material into six sections: questions; dimensions and families; rank and classification; characters, twists and fusion rings; decomposition; endpoints and sources.
 - Used compact tables for exact dimension hypotheses, infinite families, the five perfect-category families, and the endpoint rank bounds.
 - Added a guide to the five principal proof sources and the shorter rank papers.
-- Preserved the three-author byline and historical GPT-6 Astra attribution; identified ChatGPT (GPT-6 Astra Pro)'s role in this overview and retained the pending-human-verification statement.
+- Made project citations direct GitHub hyperlinks throughout the paper and added links to the dimension guide, comparison code, arithmetic checks, rank companion, classification checks, proof map, census instructions and manuscript catalogue.
+- Preserved the three-author byline and simplified the note to: “Prepared with GPT-6 Astra; human verification pending.”
 
 ## Mathematical updates and scope
 

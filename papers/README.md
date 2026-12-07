@@ -6,7 +6,7 @@ This catalogue groups all nine manuscripts by their mathematical purpose. Page c
 
 ## Short overview
 
-**Weakly integral fusion categories: bounds and structure** — **8 pages, without proofs**. A common introduction to the dimension bounds and infinite families, ranks 45 / 217 / 219, the perfect-category classification through rank 44, character arithmetic, decomposition, and unresolved endpoints. All source references use fixed editions.
+**Weakly group-theoretical fusion categories: bounds and structure** — **8 pages, without proofs**. A common introduction to the dimension bounds and infinite families, ranks 45 / 217 / 219, the perfect-category classification through rank 44, character arithmetic, decomposition, and unresolved endpoints. All source references use fixed editions.
 
 [PDF](Overview.pdf) · [Single-file TeX](Overview.tex) · [Revision notes](overview-revision-notes.md) · [Hexagon metadata](overview-metadata.md)
 

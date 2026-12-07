@@ -8,7 +8,7 @@
 
 ## Title
 
-Weakly integral fusion categories: bounds and structure
+Weakly group-theoretical fusion categories: bounds and structure
 
 ## Authors
 
@@ -20,7 +20,7 @@ How small could a weakly integral fusion category be without being weakly group-
 
 ## AI assistance and verification
 
-The underlying work was developed with AI assistance, including GPT-6 Astra. This overview was prepared with ChatGPT (GPT-6 Astra Pro). Full human verification of the underlying proofs is pending.
+Prepared with GPT-6 Astra; human verification pending.
 
 ## Revision summary for the author
 

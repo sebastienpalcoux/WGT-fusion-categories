@@ -8,7 +8,7 @@ Use the **title and edition of the document actually consulted**. The repository
 
 | Document | Identity and relationship |
 | --- | --- |
-| [8-page overview](Overview.pdf) | *Weakly integral fusion categories: bounds and structure*, by Sebastian Burciu, Jingcheng Dong and Sébastien Palcoux. Results-only overview prepared on 7 December 2026, covering the later dimension and rank work as well as the broader project. It is a separate manuscript and has not been submitted as a new Hexagon version. |
+| [8-page overview](Overview.pdf) | *Weakly group-theoretical fusion categories: bounds and structure*, by Sebastian Burciu, Jingcheng Dong and Sébastien Palcoux. Results-only overview prepared on 7 December 2026, covering the later dimension and rank work as well as the broader project. It is a separate manuscript and has not been submitted as a new Hexagon version. |
 | [252-page project manuscript](Manuscript.pdf) | *Prime factors of fusion-category dimensions: weak group-theoreticity, rank and decomposition*, by Sebastian Burciu, Jingcheng Dong and Sébastien Palcoux. This work is recorded as **Hexagon 2611.00233**. [Record](https://hexagonmath.org/2611.00233) · [Version 3](https://hexagonmath.org/2611.00233v3). |
 | [17-page rank-32 paper](Rank32.pdf) | *A rank bound for simple integral modular categories*. A separate focused proof of the general lower bound 32, with its original [verification companion](rank-bound-supplement/README.md). |
 | [29-page dimension paper](Below_5400_squared.pdf) | *Weakly integral braided fusion categories below dimension 5400²*. A separate computer-free proof of the dimension theorem. |
