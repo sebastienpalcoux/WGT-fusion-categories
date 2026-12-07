@@ -11,6 +11,7 @@ The overview was submitted to [Hexagon 2611.00233](https://hexagonmath.org/2611.
 ## Editorial changes
 
 - Adopted the title “Investigating the weakly group-theoretical problem for fusion categories”.
+- Removed the descriptive subtitle below the date, leaving the AI assistance note as the only note before the abstract.
 - Wrote a new abstract and introduction around the size of a possible counterexample and the categories already classified.
 - Organized the material into six sections: questions; dimensions and families; rank and classification; characters, twists and fusion rings; decomposition; endpoints and sources.
 - Used compact tables for exact dimension hypotheses, infinite families, the five perfect-category families, and the endpoint rank bounds.
