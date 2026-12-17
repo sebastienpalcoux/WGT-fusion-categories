@@ -1,0 +1,7 @@
+Disjoint 7 {'lists': 188}
+Disjoint 5 {'lists': 813238, 'vacuum': 1990}
+Mixed {'T': 37, (12, 1): 2, (12, -2): 3, (21, 1): 3}
+Eigenvalue -3 [19600]
+Eigenvalue 6 [9800, 19600]
+Endpoint {'matrices': 126, 'interval': 348, 'span': 24, 'kernel': 2, 'circulant': 96, 'split matrices': 4, 'split singular': 8}
+No remaining degrees.

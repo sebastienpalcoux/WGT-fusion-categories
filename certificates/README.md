@@ -2,7 +2,11 @@
 
 [Overview](../README.md) · [All manuscripts](../papers/README.md) · [Verification map](../VERIFICATION.md) · [Versions and citations](../papers/VERSIONS.md)
 
-**Scope: the original 252-page project manuscript and its rank-32 calculation.** The later 45/217 rank results have [separate companions](../papers/rank-bounds/README.md#verification).
+This directory documents the original 252-page project manuscript and its
+rank-32 calculation. The later 45/217 rank results have
+[separate companions](../papers/rank-bounds/README.md#verification).
+For the newer drafts, see the [rank-78 proof guide](../papers/rank-bounds/rank78/Proof-guide.md)
+and the [dimension-216,000² verification guide](../papers/research-drafts/dimension-216000/START-HERE.md).
 
 Use the commit named in the article’s **Code, data and certificates** section. GitHub’s **Download ZIP** at that commit contains all sources and inputs. Commands below run from the repository root unless indicated. Use Python 3.10 or later with assertions enabled. The compiled searches require C++17 with 128-bit integers and, for the conditional square-dimension searches, GNU MP and its C++ bindings. The seven-position search requires C++20.
 

@@ -1,0 +1,58 @@
+Candidate M below frontier after minimum exponent five 205
+(2, 3, 5) 105
+(2, 3, 7) 51
+(2, 3, 11) 17
+(2, 3, 13) 10
+(2, 3, 17) 4
+(2, 3, 19) 2
+(2, 5, 7) 11
+(2, 5, 11) 2
+(2, 5, 13) 1
+(3, 5, 7) 2
+ordinary
+1 eleven:end
+7 f15:ordinary
+1 later:larger
+3 new:oddcompanion
+18 new:quintic-five
+2 new:sixteen
+8 new:three-seven
+1 next:exclude-forty
+1 nine:ordinary-end
+72 prop:three-three-five
+39 prop:three-two-five
+51 prop:three-two-six
+1 twelve:ordinary-end
+positive
+1 later:larger
+2 new:oddcompanion
+1 new:positive-done
+18 new:quintic-five
+1 new:sixteen
+8 new:three-seven
+1 next:pos9excluded
+1 nine:positive-end
+1 p10:end
+4 prop:positive-seven
+1 prop:positive8-obstruction + dim:posten + red:pos-no-H + core:finishthree
+39 prop:three-four + preceding dyadic argument
+71 prop:three-three-five
+28 prop:three-two-five
+2 red:small2
+1 seven:twice-end + three-family:seven-lift
+1 ten:excluded
+23 three-family:positive-six
+1 twelve:positive
+(2, 3, 5) ordinary [(8, 8, 7), (8, 9, 6), (9, 8, 6), (10, 6, 7), (11, 7, 6), (12, 6, 6), (26, 6, 5)]
+(2, 3, 5) positive [(7, 12, 12), (8, 8, 7), (8, 9, 6), (9, 6, 8), (9, 7, 7), (9, 8, 6), (10, 6, 7), (11, 7, 6), (12, 6, 6), (27, 6, 5)]
+(2, 3, 5) joint [(7, 12, 12), (8, 8, 7), (8, 9, 6), (9, 6, 8), (9, 7, 7), (9, 8, 6), (10, 6, 7), (11, 7, 6), (12, 6, 6), (26, 6, 5)]
+(2, 3, 5) maximal safe boxes [(6, inf, inf), (7, 11, inf), (7, inf, 11), (8, 7, inf), (8, 8, 6), (9, 6, 7), (10, 7, 6), (11, 6, 6), (25, inf, 5), (inf, 5, inf), (inf, inf, 4)]
+(2, 3, 7) ordinary [(8, 8, 6), (10, 6, 6)]
+(2, 3, 7) positive [(9, 6, 8), (9, 8, 6), (10, 6, 6)]
+(2, 3, 7) joint [(8, 8, 6), (9, 6, 8), (10, 6, 6)]
+(2, 3, 7) maximal safe boxes [(7, inf, inf), (8, 7, inf), (9, 7, 7), (inf, 5, inf), (inf, inf, 5)]
+(2, 5, 7) ordinary [(8, 6, 6)]
+(2, 5, 7) positive [(9, 6, 6)]
+(2, 5, 7) joint [(8, 6, 6)]
+(2, 5, 7) maximal safe boxes [(7, inf, inf), (inf, 5, inf), (inf, inf, 5)]
+First open case is an undominated pattern

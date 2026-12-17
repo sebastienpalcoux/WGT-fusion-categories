@@ -1,0 +1,17 @@
+tested 10000 retained 1561 limits 33 atoms 79840
+tested 20000 retained 4876 limits 189 atoms 182705
+tested 30000 retained 7190 limits 205 atoms 268648
+tested 40000 retained 10003 limits 366 atoms 376308
+tested 50000 retained 14285 limits 530 atoms 471070
+tested 60000 retained 17835 limits 608 atoms 557438
+tested 70000 retained 20382 limits 667 atoms 651313
+tested 80000 retained 24299 limits 803 atoms 764676
+tested 81852 retained 25108 limits 806 atoms 783289
+tested 10000 retained 2480 limits 135 atoms 170833
+tested 20000 retained 4150 limits 218 atoms 302389
+tested 25108 retained 4688 limits 257 atoms 369610
+5000: 0 large 38 possible, 5783901 steps
+5258: 0 large 40 possible, 6064024 steps
+928: 0 large 181 possible, 12040702 steps
+3186: 0 large 54 possible, 30858735 steps
+129: 0 large 42 possible, 5752948 steps

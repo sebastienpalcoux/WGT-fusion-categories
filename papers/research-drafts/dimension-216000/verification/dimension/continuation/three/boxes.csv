@@ -1,0 +1,206 @@
+M,p,q,r,v_p,v_q,v_r,ordinary,positive
+24300000,2,3,5,5,5,5,prop:three-three-five,prop:three-three-five
+48600000,2,3,5,6,5,5,prop:three-three-five,prop:three-three-five
+72900000,2,3,5,5,6,5,prop:three-two-five,prop:three-four + preceding dyadic argument
+97200000,2,3,5,7,5,5,prop:three-three-five,prop:three-three-five
+121500000,2,3,5,5,5,6,prop:three-three-five,prop:three-three-five
+130691232,2,3,7,5,5,5,prop:three-three-five,prop:three-three-five
+145800000,2,3,5,6,6,5,prop:three-two-six,prop:three-two-five
+194400000,2,3,5,8,5,5,prop:three-three-five,prop:three-three-five
+218700000,2,3,5,5,7,5,prop:three-two-five,prop:three-four + preceding dyadic argument
+243000000,2,3,5,6,5,6,prop:three-three-five,prop:three-three-five
+261382464,2,3,7,6,5,5,prop:three-three-five,prop:three-three-five
+291600000,2,3,5,7,6,5,prop:three-two-six,three-family:positive-six
+364500000,2,3,5,5,6,6,prop:three-two-five,prop:three-four + preceding dyadic argument
+388800000,2,3,5,9,5,5,prop:three-three-five,prop:three-three-five
+392073696,2,3,7,5,6,5,prop:three-two-five,prop:three-four + preceding dyadic argument
+437400000,2,3,5,6,7,5,prop:three-two-six,prop:three-two-five
+486000000,2,3,5,7,5,6,prop:three-three-five,prop:three-three-five
+522764928,2,3,7,7,5,5,prop:three-three-five,prop:three-three-five
+583200000,2,3,5,8,6,5,new:quintic-five,new:quintic-five
+607500000,2,3,5,5,5,7,prop:three-three-five,prop:three-three-five
+656100000,2,3,5,5,8,5,prop:three-two-five,prop:three-four + preceding dyadic argument
+729000000,2,3,5,6,6,6,prop:three-two-six,prop:three-two-five
+777600000,2,3,5,10,5,5,prop:three-three-five,prop:three-three-five
+784147392,2,3,7,6,6,5,prop:three-two-six,prop:three-two-five
+874800000,2,3,5,7,7,5,prop:three-two-six,three-family:positive-six
+914838624,2,3,7,5,5,6,prop:three-three-five,prop:three-three-five
+972000000,2,3,5,8,5,6,prop:three-three-five,prop:three-three-five
+1045529856,2,3,7,8,5,5,prop:three-three-five,prop:three-three-five
+1093500000,2,3,5,5,7,6,prop:three-two-five,prop:three-four + preceding dyadic argument
+1166400000,2,3,5,9,6,5,new:quintic-five,new:quintic-five
+1176221088,2,3,7,5,7,5,prop:three-two-five,prop:three-four + preceding dyadic argument
+1215000000,2,3,5,6,5,7,prop:three-three-five,prop:three-three-five
+1252332576,2,3,11,5,5,5,prop:three-three-five,prop:three-three-five
+1312200000,2,3,5,6,8,5,prop:three-two-six,prop:three-two-five
+1458000000,2,3,5,7,6,6,prop:three-two-six,three-family:positive-six
+1555200000,2,3,5,11,5,5,prop:three-three-five,prop:three-three-five
+1568294784,2,3,7,7,6,5,prop:three-two-six,three-family:positive-six
+1680700000,2,5,7,5,5,5,prop:three-two-five,prop:three-four + preceding dyadic argument
+1749600000,2,3,5,8,7,5,new:quintic-five,new:quintic-five
+1822500000,2,3,5,5,6,7,prop:three-two-five,prop:three-four + preceding dyadic argument
+1829677248,2,3,7,6,5,6,prop:three-three-five,prop:three-three-five
+1944000000,2,3,5,9,5,6,prop:three-three-five,prop:three-three-five
+1968300000,2,3,5,5,9,5,prop:three-two-five,prop:three-four + preceding dyadic argument
+2091059712,2,3,7,9,5,5,prop:three-three-five,prop:three-three-five
+2187000000,2,3,5,6,7,6,prop:three-two-six,prop:three-two-five
+2332800000,2,3,5,10,6,5,new:quintic-five,new:quintic-five
+2352442176,2,3,7,6,7,5,prop:three-two-six,prop:three-two-five
+2430000000,2,3,5,7,5,7,prop:three-three-five,prop:three-three-five
+2504665152,2,3,11,6,5,5,prop:three-three-five,prop:three-three-five
+2624400000,2,3,5,7,8,5,prop:three-two-six,three-family:positive-six
+2744515872,2,3,7,5,6,6,prop:three-two-five,prop:three-four + preceding dyadic argument
+2887174368,2,3,13,5,5,5,prop:three-three-five,prop:three-three-five
+2916000000,2,3,5,8,6,6,f15:ordinary,prop:positive-seven
+3037500000,2,3,5,5,5,8,prop:three-three-five,prop:three-three-five
+3110400000,2,3,5,12,5,5,prop:three-three-five,prop:three-three-five
+3136589568,2,3,7,8,6,5,new:three-seven,new:three-seven
+3280500000,2,3,5,5,8,6,prop:three-two-five,prop:three-four + preceding dyadic argument
+3361400000,2,5,7,6,5,5,prop:three-two-six,prop:three-two-five
+3499200000,2,3,5,9,7,5,new:quintic-five,new:quintic-five
+3528663264,2,3,7,5,8,5,prop:three-two-five,prop:three-four + preceding dyadic argument
+3645000000,2,3,5,6,6,7,prop:three-two-six,prop:three-two-five
+3659354496,2,3,7,7,5,6,prop:three-three-five,prop:three-three-five
+3756997728,2,3,11,5,6,5,prop:three-two-five,prop:three-four + preceding dyadic argument
+3888000000,2,3,5,10,5,6,prop:three-three-five,prop:three-three-five
+3936600000,2,3,5,6,9,5,prop:three-two-six,prop:three-two-five
+4182119424,2,3,7,10,5,5,prop:three-three-five,prop:three-three-five
+4374000000,2,3,5,7,7,6,prop:three-two-six,three-family:positive-six
+4665600000,2,3,5,11,6,5,new:quintic-five,new:quintic-five
+4704884352,2,3,7,7,7,5,prop:three-two-six,three-family:positive-six
+4860000000,2,3,5,8,5,7,prop:three-three-five,prop:three-three-five
+5009330304,2,3,11,7,5,5,prop:three-three-five,prop:three-three-five
+5248800000,2,3,5,8,8,5,new:quintic-five,new:quintic-five
+5467500000,2,3,5,5,7,7,prop:three-two-five,prop:three-four + preceding dyadic argument
+5489031744,2,3,7,6,6,6,prop:three-two-six,prop:three-two-five
+5774348736,2,3,13,6,5,5,prop:three-three-five,prop:three-three-five
+5832000000,2,3,5,9,6,6,f15:ordinary,prop:positive8-obstruction + dim:posten + red:pos-no-H + core:finishthree
+5904900000,2,3,5,5,10,5,prop:three-two-five,prop:three-four + preceding dyadic argument
+6075000000,2,3,5,6,5,8,prop:three-three-five,prop:three-three-five
+6220800000,2,3,5,13,5,5,prop:three-three-five,prop:three-three-five
+6273179136,2,3,7,9,6,5,new:three-seven,new:three-seven
+6403870368,2,3,7,5,5,7,prop:three-three-five,prop:three-three-five
+6561000000,2,3,5,6,8,6,prop:three-two-six,prop:three-two-five
+6722800000,2,5,7,7,5,5,prop:three-two-six,three-family:positive-six
+6998400000,2,3,5,10,7,5,new:quintic-five,new:quintic-five
+7057326528,2,3,7,6,8,5,prop:three-two-six,prop:three-two-five
+7290000000,2,3,5,7,6,7,prop:three-two-six,three-family:positive-six
+7318708992,2,3,7,8,5,6,prop:three-three-five,prop:three-three-five
+7513995456,2,3,11,6,6,5,prop:three-two-six,prop:three-two-five
+7776000000,2,3,5,11,5,6,prop:three-three-five,prop:three-three-five
+7873200000,2,3,5,7,9,5,prop:three-two-six,three-family:positive-six
+8233547616,2,3,7,5,7,6,prop:three-two-five,prop:three-four + preceding dyadic argument
+8364238848,2,3,7,11,5,5,prop:three-three-five,prop:three-three-five
+8403500000,2,5,7,5,6,5,prop:three-two-five,prop:three-four + preceding dyadic argument
+8661523104,2,3,13,5,6,5,prop:three-two-five,prop:three-four + preceding dyadic argument
+8748000000,2,3,5,8,7,6,f15:ordinary,prop:positive-seven
+9112500000,2,3,5,5,6,8,prop:three-two-five,prop:three-four + preceding dyadic argument
+9331200000,2,3,5,12,6,5,new:quintic-five,new:quintic-five
+9409768704,2,3,7,8,7,5,new:three-seven,new:three-seven
+9720000000,2,3,5,9,5,7,prop:three-three-five,prop:three-three-five
+9841500000,2,3,5,5,9,6,prop:three-two-five,prop:three-four + preceding dyadic argument
+10018660608,2,3,11,8,5,5,prop:three-three-five,prop:three-three-five
+10497600000,2,3,5,9,8,5,new:quintic-five,new:quintic-five
+10585989792,2,3,7,5,9,5,prop:three-two-five,prop:three-four + preceding dyadic argument
+10935000000,2,3,5,6,7,7,prop:three-two-six,prop:three-two-five
+10978063488,2,3,7,7,6,6,prop:three-two-six,three-family:positive-six
+11040808032,2,3,17,5,5,5,prop:three-three-five,prop:three-three-five
+11270993184,2,3,11,5,7,5,prop:three-two-five,prop:three-four + preceding dyadic argument
+11548697472,2,3,13,7,5,5,prop:three-three-five,prop:three-three-five
+11664000000,2,3,5,10,6,6,next:exclude-forty,next:pos9excluded
+11764900000,2,5,7,5,5,6,prop:three-two-five,prop:three-four + preceding dyadic argument
+11809800000,2,3,5,6,10,5,prop:three-two-six,prop:three-two-five
+12150000000,2,3,5,7,5,8,prop:three-three-five,prop:three-three-five
+12441600000,2,3,5,14,5,5,prop:three-three-five,prop:three-three-five
+12546358272,2,3,7,10,6,5,new:three-seven,new:three-seven
+12762815625,3,5,7,5,5,5,prop:three-three-five,red:small2
+12807740736,2,3,7,6,5,7,prop:three-three-five,prop:three-three-five
+13122000000,2,3,5,7,8,6,prop:three-two-six,three-family:positive-six
+13445600000,2,5,7,8,5,5,new:oddcompanion,new:oddcompanion
+13775658336,2,3,11,5,5,6,prop:three-three-five,prop:three-three-five
+13996800000,2,3,5,11,7,5,new:quintic-five,new:quintic-five
+14114653056,2,3,7,7,8,5,prop:three-two-six,three-family:positive-six
+14580000000,2,3,5,8,6,7,f15:ordinary,prop:positive-seven
+14637417984,2,3,7,9,5,6,prop:three-three-five,prop:three-three-five
+15027990912,2,3,11,7,6,5,prop:three-two-six,three-family:positive-six
+15187500000,2,3,5,5,5,9,prop:three-three-five,prop:three-three-five
+15552000000,2,3,5,12,5,6,prop:three-three-five,prop:three-three-five
+15746400000,2,3,5,8,9,5,new:quintic-five,new:quintic-five
+16105100000,2,5,11,5,5,5,prop:three-two-five,prop:three-four + preceding dyadic argument
+16402500000,2,3,5,5,8,7,prop:three-two-five,prop:three-four + preceding dyadic argument
+16467095232,2,3,7,6,7,6,prop:three-two-six,prop:three-two-five
+16728477696,2,3,7,12,5,5,prop:three-three-five,prop:three-three-five
+16807000000,2,5,7,6,6,5,prop:three-two-six,prop:three-two-five
+17323046208,2,3,13,6,6,5,prop:three-two-six,prop:three-two-five
+17496000000,2,3,5,9,7,6,f15:ordinary,new:positive-done
+17714700000,2,3,5,5,11,5,prop:three-two-five,prop:three-four + preceding dyadic argument
+18225000000,2,3,5,6,6,8,prop:three-two-six,prop:three-two-five
+18662400000,2,3,5,13,6,5,new:quintic-five,new:quintic-five
+18819537408,2,3,7,9,7,5,new:three-seven,new:three-seven
+19211611104,2,3,7,5,6,7,prop:three-two-five,prop:three-four + preceding dyadic argument
+19254145824,2,3,19,5,5,5,prop:three-three-five,prop:three-three-five
+19440000000,2,3,5,10,5,7,prop:three-three-five,prop:three-three-five
+19683000000,2,3,5,6,9,6,prop:three-two-six,prop:three-two-five
+20037321216,2,3,11,9,5,5,prop:three-three-five,prop:three-three-five
+20995200000,2,3,5,10,8,5,new:quintic-five,new:quintic-five
+21171979584,2,3,7,6,9,5,prop:three-two-six,prop:three-two-five
+21870000000,2,3,5,7,7,7,prop:three-two-six,three-family:positive-six
+21956126976,2,3,7,8,6,6,new:sixteen,new:sixteen
+22081616064,2,3,17,6,5,5,prop:three-three-five,prop:three-three-five
+22541986368,2,3,11,6,7,5,prop:three-two-six,prop:three-two-five
+23097394944,2,3,13,8,5,5,prop:three-three-five,prop:three-three-five
+23328000000,2,3,5,11,6,6,eleven:end,p10:end
+23529800000,2,5,7,6,5,6,prop:three-two-six,prop:three-two-five
+23619600000,2,3,5,7,10,5,prop:three-two-six,three-family:positive-six
+24300000000,2,3,5,8,5,8,prop:three-three-five,prop:three-three-five
+24700642848,2,3,7,5,8,6,prop:three-two-five,prop:three-four + preceding dyadic argument
+24883200000,2,3,5,15,5,5,prop:three-three-five,prop:three-three-five
+25092716544,2,3,7,11,6,5,new:three-seven,new:three-seven
+25615481472,2,3,7,7,5,7,prop:three-three-five,prop:three-three-five
+25984569312,2,3,13,5,7,5,prop:three-two-five,prop:three-four + preceding dyadic argument
+26244000000,2,3,5,8,8,6,nine:ordinary-end,nine:positive-end
+26891200000,2,5,7,9,5,5,new:oddcompanion,new:oddcompanion
+27337500000,2,3,5,5,7,8,prop:three-two-five,prop:three-four + preceding dyadic argument
+27551316672,2,3,11,6,5,6,prop:three-three-five,prop:three-three-five
+27993600000,2,3,5,12,7,5,new:quintic-five,new:quintic-five
+28229306112,2,3,7,8,8,5,new:three-seven,new:three-seven
+29160000000,2,3,5,9,6,7,f15:ordinary,ten:excluded
+29274835968,2,3,7,10,5,6,prop:three-three-five,prop:three-three-five
+29524500000,2,3,5,5,10,6,prop:three-two-five,prop:three-four + preceding dyadic argument
+30055981824,2,3,11,8,6,5,later:larger,later:larger
+30375000000,2,3,5,6,5,9,prop:three-three-five,prop:three-three-five
+31104000000,2,3,5,13,5,6,prop:three-three-five,prop:three-three-five
+31492800000,2,3,5,9,9,5,new:quintic-five,new:quintic-five
+31757969376,2,3,7,5,10,5,prop:three-two-five,prop:three-four + preceding dyadic argument
+32210200000,2,5,11,6,5,5,prop:three-two-six,prop:three-two-five
+32805000000,2,3,5,6,8,7,prop:three-two-six,prop:three-two-five
+32934190464,2,3,7,7,7,6,prop:three-two-six,three-family:positive-six
+33122424096,2,3,17,5,6,5,prop:three-two-five,prop:three-four + preceding dyadic argument
+33456955392,2,3,7,13,5,5,prop:three-three-five,prop:three-three-five
+33614000000,2,5,7,7,6,5,prop:three-two-six,three-family:positive-six
+33812979552,2,3,11,5,8,5,prop:three-two-five,prop:three-four + preceding dyadic argument
+34646092416,2,3,13,7,6,5,prop:three-two-six,three-family:positive-six
+34992000000,2,3,5,10,7,6,twelve:ordinary-end,twelve:positive
+35429400000,2,3,5,6,11,5,prop:three-two-six,prop:three-two-five
+36450000000,2,3,5,7,6,8,prop:three-two-six,three-family:positive-six
+37129300000,2,5,13,5,5,5,prop:three-two-five,prop:three-four + preceding dyadic argument
+37324800000,2,3,5,14,6,5,new:quintic-five,new:quintic-five
+37533266784,2,3,13,5,5,6,prop:three-three-five,prop:three-three-five
+37639074816,2,3,7,10,7,5,new:three-seven,new:three-seven
+38288446875,3,5,7,6,5,5,new:oddcompanion,red:small2
+38423222208,2,3,7,6,6,7,prop:three-two-six,prop:three-two-five
+38508291648,2,3,19,6,5,5,prop:three-three-five,prop:three-three-five
+38880000000,2,3,5,11,5,7,prop:three-three-five,prop:three-three-five
+39366000000,2,3,5,7,9,6,prop:three-two-six,three-family:positive-six
+40074642432,2,3,11,10,5,5,prop:three-three-five,prop:three-three-five
+41326975008,2,3,11,5,6,6,prop:three-two-five,prop:three-four + preceding dyadic argument
+41990400000,2,3,5,11,8,5,new:quintic-five,new:quintic-five
+42017500000,2,5,7,5,7,5,prop:three-two-five,prop:three-four + preceding dyadic argument
+42343959168,2,3,7,7,9,5,prop:three-two-six,three-family:positive-six
+43740000000,2,3,5,8,7,7,f15:ordinary,prop:positive-seven
+43912253952,2,3,7,9,6,6,new:sixteen,seven:twice-end + three-family:seven-lift
+44163232128,2,3,17,7,5,5,prop:three-three-five,prop:three-three-five
+44827092576,2,3,7,5,5,8,prop:three-three-five,prop:three-three-five
+45083972736,2,3,11,7,7,5,prop:three-two-six,three-family:positive-six
+45562500000,2,3,5,5,6,9,prop:three-two-five,prop:three-four + preceding dyadic argument
+46194789888,2,3,13,9,5,5,prop:three-three-five,prop:three-three-five

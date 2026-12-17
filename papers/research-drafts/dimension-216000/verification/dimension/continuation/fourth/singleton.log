@@ -1,0 +1,67 @@
+prime test 10 94 pairs 9 classes 0
+prime test 10 109 pairs 9 classes 0
+prime test 10 115 pairs 9 classes 0
+hand matrix 50
+20 -15 -1 -1 13 13 13 7
+-15 34 -1 13 -1 -1 13 7
+-1 -1 34 13 -1 13 -15 7
+-1 13 13 6 13 -1 -1 7
+13 -1 -1 13 34 -15 -1 7
+13 -1 13 -1 -15 20 13 7
+13 13 -15 -1 -1 13 20 7
+1 1 1 1 1 1 1 0
+prime test 50 94 pairs 8 classes 0
+prime test 50 109 pairs 7 classes 0
+prime test 50 113 pairs 7 classes 34
+prime test 50 120 pairs 7 classes 8
+prime test 52 122 pairs 12 classes 0
+hand matrix 53
+20 -15 -1 -1 13 13 13 7
+-15 34 -1 13 -1 -1 13 7
+-1 -1 48 -1 -1 -1 -1 7
+-1 13 -1 20 13 13 -15 7
+13 -1 -1 13 34 -15 -1 7
+13 -1 -1 13 -15 34 -1 7
+13 13 -1 -15 -1 -1 34 7
+1 1 1 1 1 1 1 0
+prime test 53 122 pairs 7 classes 0
+hand matrix 112
+34 -15 -1 -1 -1 13 13 7
+-15 20 -1 13 13 -1 13 7
+-1 -1 34 -1 13 13 -15 7
+-1 13 -1 34 -15 13 -1 7
+-1 13 13 -15 20 -1 13 7
+13 -1 13 13 -1 6 -1 7
+13 13 -15 -1 13 -1 20 7
+1 1 1 1 1 1 1 0
+prime test 112 117 pairs 7 classes 0
+prime test 112 122 pairs 8 classes 0
+prime test 114 92 pairs 18 classes 0
+prime test 114 94 pairs 12 classes 0
+prime test 115 92 pairs 8 classes 0
+prime test 115 94 pairs 5 classes 0
+prime test 115 103 pairs 2 classes 0
+prime test 115 107 pairs 2 classes 0
+prime test 115 118 pairs 2 classes 314
+prime test 115 122 pairs 2 classes 314
+hand matrix 125
+34 -15 -1 -1 -1 13 13 7
+-15 34 -1 -1 -1 13 13 7
+-1 -1 34 -1 13 -15 13 7
+-1 -1 -1 48 -1 -1 -1 7
+-1 -1 13 -1 34 13 -15 7
+13 13 -15 -1 13 20 -1 7
+13 13 13 -1 -15 -1 20 7
+1 1 1 1 1 1 1 0
+hand matrix 181
+48 -1 -1 -1 -1 -1 -1 7
+-1 20 -15 -1 13 13 13 7
+-1 -15 34 13 -1 -1 13 7
+-1 -1 13 20 13 13 -15 7
+-1 13 -1 13 34 -15 -1 7
+-1 13 -1 13 -15 34 -1 7
+-1 13 13 -15 -1 -1 34 7
+1 1 1 1 1 1 1 0
+prime test 201 58 pairs 10 classes 0
+counts [('boxes', 188324), ('classes', 670), ('direct', 3650), ('exceptions', 32), ('gcd', 544), ('hand', 11), ('largest split', 93587), ('linear', 56093), ('matrices', 317), ('modular', 20), ('phase', 106), ('residue', 1945), ('size', 69225), ('split', 60485), ('supports', 7460), ('vacuum', 3779)]
+exception (((-67080, 0), (-1980, 1980), (-1980, 1980), (120, 1680), (344, 1376), (11880, 0)), 8385, -8385, 1369)

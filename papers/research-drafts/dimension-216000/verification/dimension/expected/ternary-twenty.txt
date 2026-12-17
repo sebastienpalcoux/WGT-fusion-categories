@@ -1,0 +1,6 @@
+A, degrees, supplemental types, multisets 5 [[1, 375, -75, -48, 24]] 5 20
+A, degrees, supplemental types, multisets 7 [[1, -375, -375, -96, -24]] 3 8
+A, degrees, supplemental types, multisets 7 [[1, -375, -375, -96, -24]] 3 8
+A, degrees, supplemental types, multisets 7 [[1, -375, -96, -24]] 7 42
+{'X': 3994, 'Y': 17838, 'column': 54, 'dimension': 8, 'extend': 4, 'graphs': 14, 'inverse': 8, 'lists': 16, 'norm': 12, 'paired': 3940, 'profiles': 30, 'square': 4, 'tested': 721, 'trace': 2, 'uniform': 24}
+No surviving configurations.

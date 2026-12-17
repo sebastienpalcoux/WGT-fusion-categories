@@ -1,0 +1,14 @@
+43740000000 exceptions 598 max 6029
+38896200000 exceptions 321 max 2399
+34992000000 exceptions 1303 max 12049
+31116960000 exceptions 71 max 379
+Support size, no exceptions, exceptions
+0 1 0
+1 20003 0
+2 107489 326
+3 189044 5739
+4 102636 19008
+5 14124 5344
+6 287 61
+Admit all 433584 max 26083
+Total necessary list size 3452065

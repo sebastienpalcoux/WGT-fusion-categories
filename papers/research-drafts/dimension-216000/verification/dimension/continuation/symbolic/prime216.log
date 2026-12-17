@@ -1,0 +1,2 @@
+5 Counter({'primes': 157, 'orbits': 125, 'lists': 118, 'remaining': 0})
+6 Counter({'lists': 113474, 'orbits': 7661, 'primes': 1070, 'compressed': 656, 'witness': 40, 'internal': 2, 'remaining': 0})

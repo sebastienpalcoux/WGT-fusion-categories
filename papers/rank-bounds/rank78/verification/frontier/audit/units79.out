@@ -1,0 +1,27 @@
+Sparse 5 packets 7 lower residue 26980942947485658302772553825 small cases []
+Sparse 5 packets 77 lower residue 33959111166731466853797740757 small cases []
+Sparse 5 packets 91 lower residue 2885301868097626644619774142 small cases [(116, 140, 9, 15676)]
+Sparse 5 packets 1001 lower residue 3666068518873496067142427180 small cases []
+Sparse 7 packets 55 lower residue 85683118930044254798426677706973116 small cases []
+Sparse 7 packets 65 lower residue 476634124911761386406216008044484485 small cases []
+Sparse 7 packets 85 lower residue 268514210713752096092367381906882544 small cases []
+Sparse 7 packets 715 lower residue 109213017687119208797526093412959794 small cases []
+Sparse 11 packets 35 lower residue 85721002970211921386578380903713793929376297 small cases []
+Sparse 11 packets 455 lower residue 941928170237683310021266067625152629944207394 small cases []
+Sparse 11 packets 595 lower residue 348202321382802463097846517646892641000394258 small cases []
+Sparse 13 packets 35 lower residue 6392181111869628132561906141332933405343827715586 small cases []
+Sparse 13 packets 55 lower residue 4005597345196892573652168551740665146081255581651 small cases []
+Sparse 13 packets 77 lower residue 4777309805578410467765101633151162617905150781132 small cases []
+Sparse 13 packets 385 lower residue 1105045778748923057299054177044713692862559383737 small cases []
+Sparse 17 packets 55 lower residue 4199971928847244088582323914397487018165052647578128103 small cases []
+Sparse 17 packets 385 lower residue 7512923829912287047039332280782748261810517500121210199 small cases []
+Further sparse 7 packets 95 lower residue 636485798083003235934320232078554115
+Further sparse 11 packets 91 lower residue 205630456034508831670297824336891054452521124
+Further sparse 11 packets 665 lower residue 1527880451549343589792162989897076498887948711
+Further sparse 13 packets 595 lower residue 13074150982358611988183597864984095721183589242236
+Further sparse 17 packets 455 lower residue 117659976125230022590689204368126311595264158348551753
+Height table [(2, 8, 3, 3), (3, 15, 3, 3), (4, 22, 3, 3), (5, 29, 3, 3), (6, 36, 3, 3), (8, 8, 3, 2), (9, 15, 3, 2), (10, 22, 3, 2), (11, 29, 3, 2), (12, 36, 3, 2), (13, 43, 3, 2), (14, 50, 3, 2), (15, 57, 3, 2), (16, 6, 5, 3), (16, 64, 3, 2), (37, 4, 3, 1), (44, 2, 3, 3)]
+Double sparse 7 13 {5: 1} no small first exponent unless both powers are high
+Double sparse 11 13 {5: 1, 7: 1} no small first exponent unless both powers are high
+Double sparse 11 13 {5: 1, 7: 2} no small first exponent unless both powers are high
+Every signed sparse-power check passed.

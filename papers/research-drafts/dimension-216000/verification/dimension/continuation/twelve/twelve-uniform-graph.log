@@ -1,0 +1,17 @@
+signed lists and distinct models 54 12
+neutral orbits, reachable blocks, before and after the new support test
+5 1 20 20
+5 3 20 20
+5 4 126 126
+5 7 9 0
+5 8 6 0
+5 9 317 30
+5 10 6 0
+5 11 3 0
+5 12 3 0
+5 27 250 2
+6 1 12 12
+6 4 16 16
+6 9 140 0
+total 928 226
+all branch assertions passed

@@ -1,0 +1,27 @@
+Counter({16: 148, 14: 145, 17: 58, 18: 58, 4: 54, 5: 54, 7: 8, 9: 7, 1: 4, 2: 4, 3: 4, 6: 4, 8: 4})
+spectral totals 25402 1434832 70416 2548966 1616481 51629
+nonzero local records [((1, 10, 8, True), 48), ((2, 20, 16, False), 40), ((4, 24, 8, False), 64), ((4, 28, 8, False), 160)]
+rank eight 1 3 49 48 0
+rank eight 3 1 37 24 0
+rank eight 3 3 16 0 0
+rank eight 1 5 4 0 0
+rank eight 5 1 2 0 0
+rank eight 5 5 8 0 0
+m5 m7 raw reduced p contacts J_zero_mod_35
+1 3 1226 1188 5 592 0
+3 1 13252 13202 7 5842 2
+3 3 10 2 5 0 0
+p exceptions free
+5 176 142
+7 160 130
+through_six eight
+1337 331
+matrices signed_sets vectors spectra partitions
+1668 322880 162226500 935168 54034560
+extra_negative_at_5 at_7 both
+41026 11358 0
+p contacts dual
+5 88 0
+7 1376 384
+matrices records tuples lows pass_high pass_all
+1 384 1132462080 122880 12288 0

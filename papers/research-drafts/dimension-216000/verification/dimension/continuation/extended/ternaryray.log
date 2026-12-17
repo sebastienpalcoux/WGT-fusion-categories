@@ -1,0 +1,6 @@
+A mod 3 = 2 {'X': 6516, 'Y': 8919, 'dimension': 1, 'graphs': 1, 'lists': 16, 'paired': 2554, 'profiles': 3, 'tested': 956, 'uniform': 1}
+By hand (7, ((2, 2, 0, 1, 0, 4), (0, 1, -1, 0, 1, 4), (1, 1, 1, 0, -1, 4)), ((1, 0, 0), (0, 1, -1), (0, -1, 1)))
+By hand (1, ((0, 4, 0, -2, 0, 1), (-2, 1, 0, 0, 1, 2)), ((0, 2), (1, 0)))
+A mod 3 = 1 {'X': 1203, 'Y': 8919, 'cubic': 8, 'dimension': 26, 'graphs': 111, 'lists': 126, 'nineteen': 1, 'open': 2, 'paired': 1558, 'profiles': 38, 'singleton': 8, 'tested': 3300, 'thirteen': 1, 'trace': 67, 'uniform': 17}
+Total {'X': 7719, 'Y': 17838, 'cubic': 8, 'dimension': 27, 'graphs': 112, 'lists': 142, 'nineteen': 1, 'open': 2, 'paired': 4112, 'profiles': 41, 'singleton': 8, 'tested': 4256, 'thirteen': 1, 'trace': 67, 'uniform': 18}
+No additional configurations.

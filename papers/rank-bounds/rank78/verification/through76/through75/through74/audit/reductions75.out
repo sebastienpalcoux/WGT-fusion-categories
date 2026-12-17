@@ -1,0 +1,8 @@
+All arithmetic comparisons passed.
+finite lifts retained 62 rejected 0
+lift tables retained 188 rejected 0
+local residue tests retained 1482 rejected 395
+pure counts retained 1914 rejected 841
+weight tests retained 1877 rejected 190336
+Pure count caps [(5, 19), (7, 21), (11, 30), (13, 30), (17, 33), (19, 27), (23, 27)]
+Preliminary profiles 1914

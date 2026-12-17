@@ -1,0 +1,11 @@
+Graphs 1330 {'degrees': 108, 'open': 557, 'cubic': 588, 'nonic': 14, 'singleton': 60, 'simultaneous': 3}
+Row and recursion limits 40 100
+F multisets tested 1216 accounting {'many multisets': 57, 'many rows': 4, 'no multiset': 4, 'possible': 8} matrices left 62
+A multisets tested 163 accounting {'many multisets': 25, 'no multiset': 5, 'possible': 29} matrices left 39
+Row and recursion limits 400 5000
+F multisets tested 287 accounting {'no multiset': 2, 'possible': 8} matrices left 3
+A multisets tested 6 accounting {'possible': 2} matrices left 2
+A,F,common 14 (1, 375, 24, -96) 2 1 0
+A,F,common 8 (1, -75, -48, 48) 7 2 0
+A,F,common 8 (1, 375, -48, 48) 2 1 0
+No candidate remains.

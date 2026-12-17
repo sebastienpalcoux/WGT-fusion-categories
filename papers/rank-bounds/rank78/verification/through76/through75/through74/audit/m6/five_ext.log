@@ -1,0 +1,9 @@
+L 20443222800 base 2 orbit 184 preperiod 4
+L 20443222800 base 3 orbit 63 preperiod 3
+Initial hits (231, 945, 55, 616, 560, 330) H5 extensions 2 with negative scalar 0
+  exponent and cofactor sets []
+Initial hits (2079, 55, 945, 594, 1540, 540) H5 extensions 0 with negative scalar 0
+  exponent and cofactor sets []
+Initial hits (891, 55, 945, 55, 945, 55, 945) H5 extensions 5 with negative scalar 2
+  exponent and cofactor sets [((2, 4, 11), (4, 2, 1), (8, 0, 11)), ((2, 4, 11), (4, 62, 1), (68, 0, 11))]
+All H5 checks passed

@@ -1,0 +1,21 @@
+Systems before choosing F 135
+Systems with additional orbits recorded 595
+few 222572
+many 5939
+hom 363
+row, mixed U,A and full U,A
+1 6 0 68 64
+2 0 0 18 18
+3 0 310 0 0
+4 0 0 0 0
+5 0 0 24 24
+6 0 0 112 112
+7 16303 16339 258 258
+8 310 310 0 0
+9 0 0 24 24
+10 0 0 112 112
+marked sizes for 5: 4 12 8 0
+marked sizes for 6: 30 50 16 8
+marked sizes for 9: 4 12 8 0
+marked sizes for 10: 30 50 16 8
+marked masks, without and with A of degree 36: 6 12

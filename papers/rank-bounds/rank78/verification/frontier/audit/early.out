@@ -1,0 +1,10 @@
+Prime supports 1003 by size 3=116 4=282 5=342 6=206 7=54 8=3
+Support and activity pairs 6724 by size 3=312 4=1412 5=2739 6=1877 7=373 8=11
+Original tuple listing SHA256 73008bb72c58e3f089f7feb6ecefd5043f125a5937e623ef739659c63d3e3b5d
+Recursive profiles 2480 children 2965 distinct 2665
+Direct profiles 1716 recursive parents 2480 jobs 2665 children 2965 duplicate children 300
+Profiles by m 0=270 1=387 2=646 3=809 4=1021 6=985 8=78
+Direct by m 0=133 1=176 2=230 3=486 4=273 6=340 8=78
+Recursive by m 0=133 1=215 2=423 3=323 4=784 6=787
+Distinct recursive rows 2665
+Distinct preliminary prime sets 75

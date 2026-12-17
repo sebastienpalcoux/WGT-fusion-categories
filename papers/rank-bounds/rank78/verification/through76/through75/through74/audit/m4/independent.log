@@ -1,0 +1,8 @@
+Double seven, distinct support patterns 54
+Double seven, modulus 6814407600 initial intervals and periods [(2, 4, 60), (3, 2, 60), (11, 1, 60)] survivors 38
+Double seven, modulus 2601256998740400 initial intervals and periods [(2, 4, 180), (3, 3, 180), (11, 1, 180)] survivors 3
+Double seven, modulus 124708934978441512498800 initial intervals and periods [(2, 4, 540), (3, 4, 540), (11, 1, 540)] survivors 1
+Double seven, terminal row (3, 3, 1, 1) (1, 5, 0, 5) (0, 0, 1, 5)
+Double seven, P2 traces {(1, 1)} joint gcd obstruction 10 <= 14
+Odd triples, direct modulus 2601256998740400 all three local exponent periods [180, 180, 180] checks 11664000 survivors 0
+Single seven and thirteen, ordered power checks 1001658 survivors 0

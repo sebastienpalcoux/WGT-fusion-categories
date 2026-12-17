@@ -1,0 +1,9 @@
+Counter({'cubic': 19, 'open': 18})
+F multisets tested 60 accounting {'many multisets': 10, 'many rows': 6, 'possible': 11} matrices left 18
+A multisets tested 5 accounting {'many multisets': 2, 'many rows': 15, 'no multiset': 1} matrices left 17
+F multisets tested 657 accounting {'big': 80, 'possible': 44} matrices left 17
+A multisets tested 54 accounting {'many multisets': 3, 'many rows': 6, 'no multiset': 6} matrices left 9
+left 9
+after cubic pair 2 [8, 10]
+try 8 2 7 [1, 1, 1, 1, 1, 1, 1]
+try 10 2 3 [3, 3, 1]

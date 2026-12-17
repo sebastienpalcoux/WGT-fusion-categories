@@ -1,0 +1,4 @@
+A mod 3 = 2 {'X': 6516, 'Y': 8919, 'dimension': 1, 'graphs': 1, 'lists': 16, 'paired': 2554, 'profiles': 3, 'tested': 956, 'uniform': 1}
+A mod 3 = 1 {'X': 1203, 'Y': 8919, 'cubic': 8, 'dimension': 28, 'graphs': 111, 'lists': 126, 'nineteen': 1, 'paired': 1558, 'profiles': 38, 'singleton': 8, 'tested': 3300, 'thirteen': 1, 'trace': 67, 'uniform': 17}
+Total {'X': 7719, 'Y': 17838, 'cubic': 8, 'dimension': 29, 'graphs': 112, 'lists': 142, 'nineteen': 1, 'paired': 4112, 'profiles': 41, 'singleton': 8, 'tested': 4256, 'thirteen': 1, 'trace': 67, 'uniform': 18}
+No unhandled configurations.

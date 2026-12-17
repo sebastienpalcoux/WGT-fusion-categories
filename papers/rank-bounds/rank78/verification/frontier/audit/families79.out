@@ -1,0 +1,3 @@
+final_families.tsv groups 24 totals 4196 1720 2476 2961 2661
+final_prime_sets.tsv groups 75 totals 4196 1720 2476 2961 2661
+Supports with only direct exclusions 2,3,5 2,3,7 2,3,13 2,5,7 2,3,13,19 2,7,11,19 2,3,5,11,13,17

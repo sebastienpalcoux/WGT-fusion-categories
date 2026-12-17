@@ -1,0 +1,38 @@
+# Review of the rank calculation through 74
+
+Section references below use the permanent LaTeX labels in [Rank-78.tex](../../../../../Rank-78.tex). The finite checks use exact arithmetic. The mathematical inputs are the categorical and number-theoretic implications in that manuscript.
+
+## How the cases close
+
+For the even square case write the dimension as M², let S contain the prime divisors of M and let m count the denominators equal to four. The profile index in [profiles.tsv](profiles.tsv) numbers rows in the output of `census.jobs()` from zero. The column j gives the packet indices in the order of S. The products under `edge_products` encode the maximal mixed supports. The exponent and digit vectors likewise follow S. See `census.profiles` for the finite cases and lower-bound conventions. The complete tuple serialization in [profiles.txt](profiles.txt) preserves the numbering and has the same SHA-256 as the inherited preliminary list.
+
+Nine direct arguments account for 35 cases. The code in [new_profiles.py](../rank/new_profiles.py) checks their hypotheses on the actual rows. It records the row numbers to guard against accidental changes in the enumeration. The twelve profiles left open at the start of the continuation now have the following resolutions.
+
+| Profile indices | m | Reason for closing |
+| --- | ---: | --- |
+| 512, 530 | 6 | With five and eleven sparse, the first pure runs have lengths ten and eleven. The norm estimates in `sq:m6runs` apply to the remaining entries. The recursion then closes. |
+| 540, 541, 549 | 4 | The denominator recursion closes. The appendix also treats every row 460–475 and 532–549 by `sq:packet711`. |
+| 564 | 6 | The packet at eleven requires two proper coefficients of absolute value one at equal denominators, and four of absolute value two. The test following `sq:m6runs` enforces these counts in the recursion. |
+| 583, 584 | 4 | The proposition `sq:double71175` treats all ten cases 575–584 by lifting a signed seven-packet equation. |
+| 587 | 6 | The theorem `sq:mix6sparse75` uses the sole neighbour of five and the sparse seven to exclude the whole profile. |
+| 728, 730 | 4 | In `sq:triple71375`, five positions of trivial twist and two further positions with large two-part give separate charges. These strengthen the recursive weight test. |
+| 877 | 6 | The signed three-term computation in `sq:small517` eliminates the profile. A second test in [m6/relax517.py](m6/relax517.py) even drops the conditions at seventeen and several other restrictions. |
+
+The appendix gives two checks on entire families. For `sq:packet711` the only remaining signed triple at seven is (2376, 1000, −3375). All four attempts to complete it at eleven fail the norm bound at five. In profiles 600 and 612 a neutral multiple of fourteen reduces the allowance in the mixed-seven argument. Both alternate calculations run as part of [extra_checks.py](extra_checks.py). The appendix does not remove any further profiles from the main recursion.
+
+## Coverage and arithmetic
+
+- [coverage75.py](coverage75.py) generates the prime sets by a remaining-rank budget. It generates possible mixed supports from squarefree products and uses divisibility to enforce an antichain. The resulting 812 sets and 5,157 support choices agree with the driver. The script also compares the digest of all 1,914 preliminary rows to the archived numbering and verifies the final transcript totals.
+- [branches.tsv](branches.tsv) gives the source lines of executed `continue` statements in `census.profiles`, with the corresponding manuscript labels. The counts come from a temporarily instrumented function in [branches75.py](branches75.py). A branch can reject a partial choice before the remaining parameters have been set. The entries describe control flow, so their sum has no interpretation as a count of profiles.
+- [reductions75.py](reductions75.py) runs a separate calculation at each call of the four indicated routines. The exact-cost and congruence checks agree on 192,213 weight tests, 1,877 local residue tests, 188 tables of finite lifts and 2,755 pure-count tests. The latter remove 841 cases. These comparisons share the driver's calling sequence.
+- The [m4](m4) and [m6](m6) directories contain independent small computations for four and six denominators equal to four. The [m6 notes](m6/README.md) describe the period checks and the enlarged test for 877.
+
+## Points addressed in the proof review
+
+1. **Rank-dependent hypotheses.** The section `sq:census` states the rank-74 extensions of earlier tests. For instance, `sq:runcrt75` supplies the needed extensions of `sq:runcrt74`, `sq:run1174`, `sq:gram-charge` and the bound on the first run in `sq:runfive`. The old mixed test `sq:mixed5711last` is used for at most three fours. At four, `sq:mixtransfer75` has its own hypotheses. For the three-four case needed by `sq:quartets357`, `sq:mixedpair75` and `sq:five-seven` justify the lower bound on the seven-part.
+2. **Pure powers below a full prime part.** A count of inactive pure positions need not count positions strictly below the full prime part. The shipped test bounds the total pure count at sparse p for five primes including three. At p = 5, 7, 11, 13, 17, 19, 23 the maxima are 19, 21, 30, 30, 33, 27, 27. Each is at most p² − 3. Thus `sq:short-run` gives the exact first-run length p times the first nonzero digit. Later compulsory active positions are strictly below the full part. Only these justified bounds enter the strengthened quota.
+3. **Exponent coverage.** The period tests keep the initial powers below saturation and all periodic residues thereafter. The checks include the extended period at two when three is absent, the lifted quartet tests at moduli 36 and 180, and the saturation thresholds for the small gcd tests. In `sq:five1113` all six lifted quartets and fifteen exponent/sign possibilities modulo 60 are used. The first two coordinate minima for the ordered denominator bounds are 83,886,080 and 3,690,987,520.
+4. **Odd hits and competing costs.** The section on combining fours, sixes and packets explains why at least one extra hit is divisible by four and by an odd prime, also when m = 1 and the full two-part is four. In this exceptional situation the stronger requirement for every odd prime is withheld. Elsewhere `sq:largest-two` supplies the dyadic bound with the central-charge hypothesis from `sq:split`. The disjointness and overlapping lower bounds are handled separately in the pooled cost calculation.
+5. **Tail coverage.** For a denominator cutoff the program returns every unresolved prefix for the next stage. The driver checks that each stage has zero completed solutions and reconciles the count of unresolved prefixes. A nonempty final list fails the run. The small- and large-support calculations close with 577,142,480 and 82,847,557 visits respectively. The ordinary run selects GMP when the scale is too large for the fast path. The sanitizer driver instruments both compilations of `search.cpp` and the embedded C++ in `quartets357.py`. The optional GMP-only run uses a different cutoff schedule to probe the arithmetic and prefix transport. It completed all eight previously open recursive cases, with 244,690,180 visits and 1,892,868 intermediate intervals. The transcript ends when the eighth case closes. The longer optional GMP-only run was stopped after these eight finished. Both the ordinary and the sanitizer runs covered all 1,879 recursive cases.
+
+These checks target coverage and several delicate implications. They do not constitute a formal verification of the mathematical manuscript.

@@ -1,6 +1,6 @@
 # Hexagon overview update
 
-**Status:** Submitted to Hexagon 2611.00233 on 7 December 2026 and awaiting moderation.
+**Publication:** [Hexagon 2611.00233v4](https://hexagonmath.org/2611.00233v4).
 
 **Record:** [Hexagon 2611.00233](https://hexagonmath.org/2611.00233)
 

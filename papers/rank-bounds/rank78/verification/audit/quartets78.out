@@ -1,0 +1,11 @@
+M 582120 signed terms (44, 594, -1176, 539) degree 44 allowed arrays 544
+First moment holds at (-41, 14, -11, -36) second moment 746636
+First moment holds at (-16, -6, -11, -16) second moment 28336
+First moment holds at (9, -26, -11, 4) second moment 271436
+Required second moment 1936 impossible. Strong-power margin -10804904
+M 2358720 signed terms (224, 624, -756, -91) degree 91 allowed arrays 720
+First moment holds at (-39, 56, 26, 71) second moment 1327781
+First moment holds at (26, -49, -39, 51) second moment 263081
+First moment holds at (26, 21, 26, -9) second moment -91819
+Required second moment 8281 impossible. Strong-power margin 9606961
+Neither quartet survives.

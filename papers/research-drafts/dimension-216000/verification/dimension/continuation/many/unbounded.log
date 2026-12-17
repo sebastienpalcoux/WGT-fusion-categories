@@ -1,0 +1,21 @@
+Three effective degrees at seven, both indices and all positions, no matches.
+support 7 3 17 period 48 thresholds 3 1 records 0
+support 7 5 17 period 48 thresholds 1 1 records 0
+support 7 3 5 period 36 thresholds 3 1 records 4676
+support 7 3 5 period 180 thresholds 3 2 records 102
+support 7 3 5 period 360 thresholds 3 2 records 4
+At seven, row ((0, 2, 2), (1, 1, 3), (2, 0, 1), (2, 0, 1), (2, 2, 0), (2, 5, 0)) remaining residues modulo 25 [14, 22]
+At seven, row ((0, 2, 5), (1, 1, 3), (1, 3, 2), (2, 0, 1), (2, 0, 4), (2, 8, 0)) remaining residues modulo 25 [6]
+At seven, row ((0, 2, 5), (2, 0, 1), (2, 0, 4), (2, 1, 2), (2, 1, 2), (2, 8, 0)) remaining residues modulo 25 [6]
+At seven, row ((0, 8, 2), (1, 1, 3), (2, 0, 1), (2, 0, 7), (2, 5, 3), (2, 8, 0)) remaining residues modulo 25 [6]
+support 5 3 7 period 36 thresholds 3 1 records 28
+support 5 3 7 period 180 thresholds 3 1 records 1
+support 5 3 7 period 540 thresholds 4 1 records 1
+support 5 3 7 period 1620 thresholds 5 1 records 1
+support 5 3 7 period 4860 thresholds 6 1 records 1
+support 5 3 7 period 14580 thresholds 7 1 records 1
+support 5 3 7 period 102060 thresholds 7 2 records 1
+support 5 3 7 period 714420 thresholds 7 3 records 1
+At five, modulus 4 allowed subsets [(1, 1, 0, 0), (1, 1, 0, 1), (1, 1, 1, 0), (1, 1, 1, 1)]
+At five, modulus 2187 allowed subsets [(1, 1, 1, 0), (1, 1, 1, 1)]
+At five, modulus 343 allowed subsets [(1, 1, 0, 1), (1, 1, 1, 1)]

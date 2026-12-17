@@ -1,0 +1,16 @@
+L 20443222800 base 2 orbit 184 preperiod 4
+L 20443222800 base 3 orbit 63 preperiod 3
+Signed lists (5, 11) (1, 7) 374 26240 74 14938 876
+Index at 11 1 compatible first equations 27 rows 2
+  (-231, 945, 55, -616, 560, -330)
+  (2079, -55, 945, 594, -1540, -540)
+Signed lists (5, 11) (1, 7, 343) 593 39814 117 26386 1388
+Index at 11 1 compatible first equations 36 rows 2
+  (-231, 945, 55, -616, 560, -330)
+  (2079, -55, 945, 594, -1540, -540)
+Index at 11 2 compatible first equations 36 rows 2
+  (-231, 945, 55, -616, 560, -330)
+  (2079, -55, 945, 594, -1540, -540)
+Signed lists (5, 7, 11) (1, 23) 688 49238 136 30256 1608
+Index at 11 1 compatible first equations 43 rows 1
+  (-231, 945, 55, -616, 560, -330)

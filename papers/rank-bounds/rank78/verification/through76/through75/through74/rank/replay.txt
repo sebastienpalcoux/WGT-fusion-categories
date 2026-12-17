@@ -1,0 +1,237 @@
+Three packets   one proper triple   survivors 0
+Doubled five   no signed solution
+Packets 5,7     ordinary 16   repeated 1   gcd 9   survivors 0
+Four primes     residues 5    trace survivors 0
+Five primes     residues 1    packet survivors 0
+Metric groups 30 forms [('direct', 1650), ('echelon', 33), ('pair', 10)] survivors 0
+Three packets, t=8, q=11,13   odd cases 0,8
+  odd five-degree 91 quartets 1 extensions 0
+  odd five-degree 351 quartets 14 extensions 0
+Three packets, t=4, q=11   residues 3   survivors 0
+Sparse prime test   (11, 13, 17, 19, 23, 29, 31)   survivors 0
+Packets (7, 11) indices (1, 1)   t=4,8   survivors 0
+Packets (7, 13) indices (1, 1)   t=4,8   survivors 0
+Packets (5, 7, 17) indices (1, 1, 1)   t=4,8   survivors 0
+Packets (5, 7, 17) indices (1, 2, 1)   t=4,8   survivors 0
+Packets (5, 7, 19) indices (1, 1, 1)   t=4,8   survivors 0
+Packets 5,7,13   quartets 24   three-position extensions 0
+Packets 5,7,11   quartets 11   three-position extensions 0
+Four packets, t=4   short list 5   survivors 0
+Four packets, t=8   odd triples 1   five-extensions 2   survivors 0
+Three packets 5,7,13   restricted quartets 2   paired patterns 1
+Four primes, packet seven   rare residues 5   trace and indicator survivors 0
+Four primes, packet seven   paired residues 5   high-power profiles 3
+Four primes, doubled seven   paired extensions 0
+Doubled seven, q = 11 index 2   triples 3   survivors 0
+Doubled seven, q = 11 index 1   triples 3   survivors 0
+Doubled seven, q = 17 index 1   triples 0   survivors 0
+Doubled seven, q = 19 index 1   triples 0   survivors 0
+Packets (5, 11, 13)  p 1  lists 72 343 21376  survivors 0
+Packets (5, 11)  p 7  lists 98 561 36432  survivors 0
+Packets (5, 13)  p 7  lists 100 336 13166  survivors 0
+Packets (5, 17)  p 7  lists 94 428 11386  survivors 0
+Packets (5, 19)  p 7  lists 90 313 12450  survivors 0
+Packets (5, 7, 13)  p 11  lists 194 983 66782  survivors 0
+Packets (5, 7, 11)  p 13  lists 210 983 67490  survivors 0
+Four primes, packets 7 and 11   three-place profiles 0
+Four primes, packets 7 and 13   three-place profiles 0
+Doubled seven, four primes   triples [10, 4, 7]    exponent bounds 3 5 3
+Three packets 5,7,11   quartets 5   exponent pairs [(10, 31), (61, 4), (68, 5)]    survivors for m>=3   0
+Packets 7,11 in five primes   odd triple 1   six-term rows 5   survivors 0
+Eight fours, q = 13   profiles 456   lists 47   survivors 0
+Eight fours, q = 17   profiles 456   lists 41   survivors 0
+Eight fours, q = 19   profiles 456   lists 42   survivors 0
+Four primes, packet five, six fours   fixed odd tests 0
+Three packets 5,7,17   quartets, triples, one pattern (9, 1989, 18)   two patterns 0
+Three packets 5,7,19   quartets, triples, one pattern (6, 880, 0)   two patterns 0
+Thirteen of index two   lists (493, 507, 507)   signed sum 316   survivors 0
+Four ordinary packets   quartets 268,13,5   triples 6066,23   two patterns 0
+Packets 7,13   four odd labels   profiles 198,24,5   signs impossible
+Packets 7,13   eight odd labels   triples 7   one 5-active per phase 0
+Packets 7,13   doubled seven   fixed and moving 14704,14714   survivors 0
+Packets 5,7 with arbitrary eleven   triples 1   profiles 1370,13,1   survivors 0
+Four packets ending at 17   odd triple 1   five-extensions 2   six-position rows 0
+Four packets with doubled seven   triples 2   extensions 3   lifts 1   survivors 0
+Extended single-phase tests 26 list totals (4978, 19119, 848818) survivors 0
+Four primes, doubled seven   triples 5   two-pattern rows 7   survivors 0
+Single 7 with packet 5 180 65160 survivors 0
+Two packets at 7 and 11 signed triples 0, paired patterns 0
+Two packets at 7 and 13 signed triples 0, paired patterns 0
+Three terms in H7 60 3 survivors 0
+Single phase multiplicities 7,11, eight odd positions   triples 0
+nonzero 3 610 732 1260 396 55800 37346 448
+s 3 zero False rows 448 pairs 12 hits 0
+zero 7 150 10220 1800 732 32400 9756 4
+nonzero 7 1800 732 3600 732 57600 203974 312
+s 7 zero True rows 4 pairs 0 hits 0
+s 7 zero False rows 312 pairs 5 hits 0
+zero 11 93 2439 1800 610 32400 12060 0
+nonzero 11 1800 610 1800 1220 57630 73820 76
+s 11 zero False rows 76 pairs 4 hits 0
+Single 11,13 and doubled 7 8 triples, opposite-sign pairs 0
+Modulo 20443222800 odd and even lists 742 51482
+Single thirteen, doubled seven 182 odd exact, 0 patterns, survivors 0
+Eight odd positions, six odd primes   support covers 31   four small activity factors 0
+Four odd positions, five odd primes   support covers 24   four small activity factors 0, two packets and two large prime powers 0
+odd 82 0
+lists 53 4245
+quartets 44
+lifted 6
+Three packets 5,11,13   quartets, triples, one pattern (6, 16072, 14)   two patterns 0
+Packets 5,11,13 with beta >= 11   tests 90 first two denominator bounds 83886080 3690987520
+Packets 7,13   mixed five   odd list 162   two triples   odd square sum 8 modulo 16
+Single 11,13 and ordinary 7   eight odds   lists 2040 462 660    triples 0
+Single 11,13 and ordinary 7   four odds   signatures, lists, shifts 235 109 41    survivors 0
+Seven signs, two pairs of companions   7149,192,5,2,0
+Mixed five, packets 7,13, index 1 (38, 1874, 14, 14, 6)
+Mixed five, packets 7,13, index 2 (38, 1885, 6, 6, 0)
+Mixed five, packets 7,11, index 1 (64, 4721, 35, 11, 11)
+Mixed five, packets 7,11, index 2 (64, 4721, 33, 11, 0)
+Mixed seven, packets 5,11   six-hit or odd rows 2,1   extensions 2,0,5   negative product 0,0,2
+Single 7,13 and ordinary 5   eight odds   triples 4   lifts 0
+Single 7,13 and ordinary 5   four odds   signatures, lists, shifts 24 17 67    common 3   lifted survivors 0
+Modulo 20443222800 odd and even lists 574 48460
+Single seven and packets 5,13   odd exact list 100   pattern pairs 0
+One four, isolated thirteen, doubled seven   rows 45   fixed 33   completions 0
+Four rows, isolated pair, packet 5   residue and exponent counts [(4, 2, 0), (7, 1, 0), (13, 1, 0), (10, 7, 0)]   final 0
+Four rows, isolated pair, packet 7   residue and exponent counts [(5, 1, 0), (7, 9, 0), (11, 13, 2), (15, 9, 0)]   final 1
+Three packets 5,11,19: no completions.
+Six fours, five-packets 16 list totals (1110, 5310, 346898) survivors 0
+Six fours, doubled seven [(68, 305, 15004), (182, 894, 45492), (150, 1155, 51728), (200, 1470, 55338)] two triples, no extensions
+Four fours  p,j 11 2   exact,odd,even (184, 952, 58776)   modular matches 1   lifts 0
+Four fours  p,j 11 1   exact,odd,even (194, 970, 74462)   modular matches 1   lifts 0
+Four fours  p,j 13 1   exact,odd,even (186, 764, 65436)   modular matches 0   lifts 0
+Sparse short triples {7: [(18, 726), (1, 2), (1, 0), (0, 0)], 5: [(5, 290), (1, 0), (0, 0)]}
+Single 11,17 and doubled 7 0 triples, opposite-sign pairs 0
+Eight fours, packets (7, 11)  profiles 1020  lists 335  survivors 0
+Eight fours, packets (7, 13)  profiles 996  lists 315  survivors 0
+Eight fours, packets (11, 13)  profiles 756  lists 338  survivors 0
+Indices 2 1 quartets 6 seven-extensions 0
+Indices 2 2 quartets 8 seven-extensions 0
+Indices 2 3 quartets 12 seven-extensions 0
+Indices 2 4 quartets 5 seven-extensions 0
+Indices 1 1 quartets (24, 20, 10, 4)
+Indices 1 2 quartets (26, 22, 11, 4)
+Indices 1 3 quartets (16, 12, 7, 3)
+Indices 1 4 quartets (16, 12, 7, 3)
+Packets five and thirteen, sparse seven, six fours   lists 4964 2539 33206    four/eight 3 5
+Four ordinary packets 17, dyadic exponent 3 225 quartets 0
+Single 5 with packet 7 180 66248 before final test 2 survivors 0
+Sparse 7 with packet 5 and small dyadic exponent [93, 13, 12, 0]
+Single 7 with packet 5 40 4 survivors 0
+Six fours, one sparse prime 11 pairs, survivors 0
+Six fours, one further prime 7 pairs, final residues 3
+One packet and single phases [(3, 0), (4, 0), (1, 0), (0, 0), (6, 0), (8, 3), (1, 0), (3, 0), (4, 0), (1, 0), (0, 0), (10, 2), (6, 0), (3, 0)] survivors 0
+Packets 7,11,13 [(80, 392, 20644), (212, 1232, 59234), (204, 1668, 67942), (252, 2100, 73958)] CRT 5
+Simultaneous sparse lifts at five and a larger prime [2328, 2167] solutions 0
+Single seven and doubled eleven, quartet and pattern tests   solutions 0
+Packets five and seven, sparse thirteen, six fours   lists 7142 3236 25980    four/eight 1 1
+Six-companions at seven, doubled eleven   extensions [(1896, 31, 62, 9), (1905, 31, 21, 0), (1897, 31, 21, 0), (1897, 29, 21, 1)]
+Six-companions at seven, packet thirteen   extensions 0
+Simple seven, isolated thirteen   rows 62   lifted 2   completions 0
+Seven-packet index 1 triples and lifts 25 0 0
+Seven-packet index 2 triples and lifts 48 10 8
+Paired seven and thirteen CRT tests 83908
+Sparse five and packets seven, thirteen [(114, 472, 22580, 6), (122, 496, 22608, 2), (126, 542, 30030, 0), (110, 518, 30018, 0)]
+Four odd positions, two fours and packets 5,7,13   patterns 5 1   extensions 6 4
+Companions at both seven and eleven   no extensions from [(1896, 31, 62, 9), (1905, 31, 21, 0), (1897, 31, 21, 0), (1897, 29, 21, 1)]
+Extra sparse lifts at eleven 2425
+Paired CRT, six primes   no small exponent pair
+Sparse five and seven lifts [2928, 1391]
+Seven of index two, signed triples [[51, 3, 3, 3, 3, 3, 3], [24, 0, 0, 0, 0, 0, 0], [36, 2, 1, 1, 0, 0, 0]]
+Five isolated beside double seven, digit sum at least 4
+Lifting two large sparse primes beside 5 and 7   no small exponent pairs
+Four packet primes ending at 17, m=4   two triple extensions and eight shifts excluded
+Mixed seven, packets 5,13: two and two rows, extensions 0,1,37,1; one final dyadic test
+Mixed five, packets 7,13   six quartets, two pairs impossible
+Four rows, mixed pair, packet 5  counts [(4, 2, 2), (7, 3, 2), (13, 3, 2), (10, 8, 2)] 8 0
+Four rows, mixed pair, packet 7  counts [(5, 10, 3), (7, 18, 2), (11, 32, 6), (15, 171, 13)] 19 1
+Single seven, small dyadic part 0 280 (14, 'q=6, overlap', 1, 0) 25585943/1984500000
+Single seven, small dyadic part 1 395 (14, 'q=6, overlap', 1, 0) 828761/3969000000
+Single five, small dyadic part 3109231/81000000
+Four ordinary packets, proper seven with a paired companion [(2648, 151, 78, 0, 0, 0), (2864, 128, 42, 43, 41, 0), (2900, 128, 78, 6, 5, 0), (2900, 151, 78, 4, 3, 0), (2913, 151, 85, 14, 14, 0)]
+Doubled 13, t=4   short list 1   survivors 0
+Doubled 13, t=8   odd triples 1   five-extensions 2   survivors 0
+Sparse run residue tests   4   survivors 0
+Six fours at 23   26 partial triples, 0 lists. Sparse 11   no small exponent pairs
+Ordinary or doubled seven beside 11,13   two signed pairs for each index
+Two fours with ordinary packets 7, 11 (126, 282, 17788) survivors 0
+Two fours with ordinary packets 7, 13 (100, 250, 17018) survivors 0
+One pair with doubled eleven   patterns 3    residual cases [1, 1, 2, 2, 2, 2, 3]    extensions 0
+Doubled seven with one more packet    pairs 9     survivors 0
+Doubled eleven on 2351113   triples 0, halves 49, paired solutions 2
+Five proper labels at seven and eleven [(124, 124, 20), (124, 120, 21)] no matches
+Packets at 23,31 with seven [(23, 132, 100966320, 112, 48, 273, 27830, 201744, 1855), (31, 60, 6814407600, 52, 21, 126, 25444, 24129, 10)] no compatible pattern pairs
+Paired 7,13 sharpened CRT 185 []
+Mixed seven, packets 5 and 11 signed counts 1543 1519 survivors 0
+Mixed seven, packets 5 and 13 signed counts 659 627 survivors 0
+Sparse five with seven and thirteen   CRT classes 24 small lifts 0
+No seven-companion, last prime 17   h 204 lists 1235 284 17 survivors 0
+No seven-companion, last prime 17   h 82944 lists 1234 284 16 survivors 0
+No seven-companion, last prime 17   h 2176 lists 1229 284 17 survivors 0
+No seven-companion, last prime 17   h 7344 lists 1235 284 17 survivors 0
+Single sparse pair 7 17 5 1 classes 576 tests 21 survivors 0
+Single sparse pair 5 13 7 1 classes 12 tests 85 survivors 0
+Single sparse pair 5 13 7 2 classes 12 tests 75 survivors 0
+Mixed five, packets seven and seventeen, index 1 (86, 276, 8172, 134, 38)
+Mixed five, packets seven and seventeen, index 2 (72, 210, 5652, 68, 38)
+Single sparse five and thirteen, doubled seven [(2, 2, 61, 2497, 2497), (3, 2, 85, 3014, 3013), (3, 3, 97, 3517, 3517), (3, 4, 97, 4009, 4009), (4, 2, 109, 3529, 3529), (4, 3, 133, 4045, 4045), (4, 4, 145, 4549, 4549), (4, 5, 146, 5041, 5041), (5, 2, 121, 4034, 4034), (5, 3, 169, 4573, 4573), (6, 2, 121, 4525, 4525), (6, 3, 181, 5077, 5077), (7, 3, 193, 5581, 5581), (8, 3, 205, 6085, 6085), (9, 3, 205, 6577, 6577)]
+Sparse digit tests at rank 74   survivors 0
+Eight fours, packets 7,13,17   profiles 552 odd 84 survivors 0
+Sparse seven beside five, eleven and thirteen   no simultaneous small exponents
+Ordinary seven packet on 2357   three-term lifts [60, 2, 1, 1]    solutions 0
+Two sparse groups at five and one seven-packet   no small exponent pairs
+Two fours, four ordinary packets   t=4 patterns 4   t=8 matches 0
+Five quartets on 2357     411467 33007 3133 1236 982 91 62    profiles 68    sparse 0
+Seven doubled on 2357     111 5 4 15 7 3 7 2    survivors 0
+Four fours, exceptional shifts 23 15 1
+Single seven, small dyadic part 0 298 (16, 'q=6, overlap', 1, 0) -7781239/3969000000
+Single seven, small dyadic part 1 415 (16, 'q=6, overlap', 1, 0) -6713471/441000000
+Six fours, single seven    paired companions with three odd 0
+Six fours and single 23   projected triples and signed rows 43 1
+Seven cube, eleven index 1 partial triples 36 rows 2 survivors 0
+Seven cube, eleven index 2 partial triples 36 rows 2 survivors 0
+Single packets 5,7,13   triple of odd seven-positions (195, 195, 195, -260, -2430)
+Doubled seven and isolated seventeen (173, 515, 1, 5202, 16828) large parts 5184 solutions 0
+Four fours, mixed five, dyadic exponent two 7 types
+Companions at eleven on 23511 720 odd terms, solutions 0
+Two single isolated primes 7 [(0, 13, 14, 205), (0, 0, 1, 0), (0, 0, 0, 0)]
+Two single isolated primes 11 [(1, 0, 0, 4), (0, 0, 0, 0)]
+Packets 5,11,17   quartets 12   lifted 1   triples 2880   patterns 1   pairs 0
+Mixed five, indices 1 and 2   quartets (64, 4721, 34, 10)   three-term rows 0
+Mixed five, indices 2 and 2   quartets (64, 4721, 32, 10)   three-term rows 0
+Dyadic transfer costs   all rational inequalities verified
+Sparse 13   first 120   second 2   final 0
+Sparse 17   first 15816   second 0   final 0
+Six fours with mixed five and sparse seven 88457816273/377300000000 3197535023/188650000000
+Double seven with sparse eleven [38, 3, 1, 0]
+Sparse five, doubled seven and seventeen [(164, 12255, 12257, 0), (164, 14949, 14950, 0)]
+Two sparse primes with six fours [Fraction(2247125563, 6300000000), Fraction(5292772147, 14700000000)]
+Signed odd triples with single seven and thirteen [162, 4, 0]
+Packet bounds, mixed moments and sparse-prime allowances   verified
+Pure count upper bounds at five primes including three [(5, 19), (7, 21), (11, 30), (13, 30), (17, 33), (19, 27), (23, 27)]
+Preliminary profiles 1914 [(3, 6), (4, 433), (5, 993), (6, 478), (7, 4)]
+Theorem sq:five1117 1174 1175 1176
+Theorem sq:mixed711moment 600 612
+Theorem sq:mixdouble75 591 596
+Theorem sq:mixtransfer75 588 592 597 604 607 782 790 804
+Theorem sq:mixtransferthree 789
+Theorem sq:singleshort75 751 752 753 913 914 1108 1109
+Theorem sq:mix6sparse75 587
+Theorem sq:double71175 575 576 577 578 579 580 581 582 583 584
+Theorem sq:small517 877
+Jobs by number of distinct primes [(3, 6), (4, 433), (5, 958), (6, 478), (7, 4)]
+cutoff       300   jobs   482   GMP   0   nodes   47077142   intervals   1078680   rerun  141
+cutoff      8000   jobs   141   GMP   0   nodes   31638919   intervals    174053   rerun   60
+cutoff     45000   jobs    60   GMP  11   nodes    3662081   intervals     21419   rerun   30
+cutoff    350000   jobs    30   GMP  21   nodes     429777   intervals      1174   rerun   11
+cutoff   3000000   jobs    11   GMP  11   nodes      38237   intervals        46   rerun    6
+cutoff  30000000   jobs     6   GMP   6   nodes       1334   intervals         1   rerun    1
+cutoff 300000000   jobs     1   GMP   1   nodes         67   intervals         0   rerun    0
+cutoff      3000   jobs  1397   GMP   0   nodes  462267068   intervals   4166269   rerun  250
+cutoff     80000   jobs   250   GMP  42   nodes  103137470   intervals    306443   rerun  104
+cutoff    350000   jobs   104   GMP  16   nodes    8520499   intervals     70517   rerun   63
+cutoff   3000000   jobs    63   GMP  52   nodes    2880884   intervals      8513   rerun   27
+cutoff  30000000   jobs    27   GMP  22   nodes     331009   intervals       342   rerun    6
+cutoff 300000000   jobs     6   GMP   6   nodes       5550   intervals         0   rerun    0
+No square dimension at rank <= 74.

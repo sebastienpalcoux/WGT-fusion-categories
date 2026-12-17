@@ -1,0 +1,49 @@
+moving 254 Counter({2: 58, 3: 58, 4: 46, 1: 45, 5: 25, 0: 13, 6: 8, 7: 1})
+fixed 2583 Counter({4: 487, 3: 433, 5: 431, 2: 348, 6: 299, 1: 250, 7: 166, 8: 73, 0: 65, 9: 24, 10: 6, 11: 1})
+fixedpair 260 Counter({2: 60, 3: 60, 4: 47, 1: 46, 5: 25, 0: 13, 6: 8, 7: 1})
+doublepair 546 Counter({3: 150, 2: 140, 4: 98, 1: 84, 5: 40, 0: 20, 6: 12, 7: 2})
+51 990
+fixed 3 22436
+fixedpair 3 452
+doublepair 3 160
+fixed 5 4564
+fixedpair 5 96
+doublepair 5 0
+fixed 7 528
+fixedpair 7 4
+doublepair 7 0
+3 2
+Transports 0
+5 0
+Transports 0
+7 0
+Transports 0
+total 2583 starts 9423 matrices
+ 0 2517 8714 42829 191455 685817 1657497 2844393 2998319 1612891 441512 65400 5638 0 0
+total 254 starts 245 matrices
+ 234 568 1281 2312 3124 2868 1352 192 0 0 0 0 0 0 0
+total 260 starts 252 matrices
+ 240 574 1298 2333 3132 2868 1352 192 0 0 0 0 0 0 0
+total 546 starts 400 matrices
+ 500 1532 5216 12172 19100 16971 5374 408 0 0 0 0 0 0 0
+p=3 sizes 20 10
+p=5 sizes 43 10
+p=7 sizes 60 10
+Total 9423 3524 2 18
+p=3 sizes 20 10
+p=5 sizes 43 10
+p=7 sizes 60 10
+Total 245 54 0 0
+Matrices, degree lists, extensions, survivors 2 18 80 0
+Fixed systems 9423 3524 561
+fixed 3 561 561 471240 897804 897788 73637656 62 0
+fixed 5 561 561 1810908 204176 204160 7243773 300 0
+fixed 7 561 561 350064 15888 15888 217336 0 0
+fixedpair 3 252 108 8424 48672 45592 3129848 0 0
+fixedpair 5 252 108 15768 10272 9600 344072 504 48
+fixedpair 7 252 108 864 432 404 1280 0 0
+doublepair 3 400 134 11792 42880 39040 263344 0 0
+doublepair 5 400 134 0 0 0 0 0 0
+doublepair 7 400 134 0 0 0 0 0 0
+Intersections at five Counter({(140, 2205): 24, (140, 315, 315, 210): 24})
+All matrix and degree totals and actions verified.

@@ -1,0 +1,32 @@
+Allowance 934375027/2700000000 digit sums [(1, 1), (1, 2), (2, 1), (2, 2), (3, 1)]
+No two-prime residue solution below both cutoffs
+Digits 1 1 lows 2 2 cutoff 3000 GMP 0 visits 36422 pending 230
+Digits 1 1 lows 2 2 cutoff 28000 GMP 0 visits 778 pending 7
+Digits 1 1 lows 2 2 cutoff 80000 GMP 1 visits 16 pending 1
+Digits 1 1 lows 2 2 cutoff 350000 GMP 1 visits 9 pending 0
+Digits 1 2 lows 44 2 cutoff 3000 GMP 0 visits 185738 pending 203
+Digits 1 2 lows 44 2 cutoff 28000 GMP 0 visits 1198 pending 15
+Digits 1 2 lows 44 2 cutoff 80000 GMP 1 visits 95 pending 4
+Digits 1 2 lows 44 2 cutoff 350000 GMP 1 visits 29 pending 0
+Digits 1 2 lows 2 80 cutoff 3000 GMP 0 visits 104159 pending 36
+Digits 1 2 lows 2 80 cutoff 28000 GMP 0 visits 276 pending 3
+Digits 1 2 lows 2 80 cutoff 80000 GMP 1 visits 10 pending 1
+Digits 1 2 lows 2 80 cutoff 350000 GMP 1 visits 9 pending 0
+Digits 2 1 lows 44 2 cutoff 3000 GMP 0 visits 8294298 pending 147199
+Digits 2 1 lows 44 2 cutoff 28000 GMP 0 visits 1613713 pending 20467
+Digits 2 1 lows 44 2 cutoff 80000 GMP 1 visits 140195 pending 6522
+Digits 2 1 lows 44 2 cutoff 350000 GMP 1 visits 60844 pending 951
+Digits 2 1 lows 44 2 cutoff 3000000 GMP 1 visits 9760 pending 18
+Digits 2 1 lows 44 2 cutoff 30000000 GMP 1 visits 229 pending 1
+Digits 2 1 lows 44 2 cutoff 300000000 GMP 1 visits 3 pending 0
+Digits 2 1 lows 2 80 cutoff 3000 GMP 0 visits 4376815 pending 64046
+Digits 2 1 lows 2 80 cutoff 28000 GMP 0 visits 610077 pending 5149
+Digits 2 1 lows 2 80 cutoff 80000 GMP 1 visits 43906 pending 2368
+Digits 2 1 lows 2 80 cutoff 350000 GMP 1 visits 24968 pending 418
+Digits 2 1 lows 2 80 cutoff 3000000 GMP 1 visits 4596 pending 10
+Digits 2 1 lows 2 80 cutoff 30000000 GMP 1 visits 142 pending 0
+Digits 2 2 lows 44 2 cutoff 3000 GMP 0 visits 184 pending 0
+Digits 2 2 lows 2 80 cutoff 3000 GMP 0 visits 82 pending 0
+Digits 3 1 lows 44 2 cutoff 3000 GMP 0 visits 12820 pending 0
+Digits 3 1 lows 2 80 cutoff 3000 GMP 0 visits 7201 pending 0
+9 runs 15528572 total visits. No leaf or open interval.

@@ -1,0 +1,8 @@
+Primes p with 5 <= p < 2916 tested 419
+p, profiles, after three, after five
+7 16 15 1
+13 4 4 0
+17 5 1 1
+Profiles for the two direct contradictions in the proof
+(7, 1, 36000, ((1000, 1), (288, -1), (288, -1), (288, -1), (225, -1), (90, 1)))
+(17, 1, 108000, ((6000, 1), (1125, -3), (800, -1), (800, -1), (800, -1), (800, -1), (288, 1), (288, 1)))

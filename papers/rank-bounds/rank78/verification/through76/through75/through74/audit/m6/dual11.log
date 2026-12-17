@@ -1,0 +1,7 @@
+Period 60 modulus 6814407600 thresholds {2: 4, 3: 2, 5: 2, 11: 1}
+Omitting 3 signed even residues 36180
+Omitting 5 signed even residues 61320
+Omitting 11 signed even residues 6925
+Complete six-hit matches 0 odd triples [(61, 61, 62, 62, False, True, False)]
+Period 300 modulus 519632651538000 thresholds {2: 4, 3: 2, 5: 3, 11: 1}
+Lifted combinations 625 survivors 0

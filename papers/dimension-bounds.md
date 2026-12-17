@@ -2,7 +2,15 @@
 
 [Overview](../README.md) · [All manuscripts](README.md) · [Rank bounds](../rank/README.md) · [Verification](../VERIFICATION.md) · [Versions and citations](VERSIONS.md)
 
-The dimension investigation asks how small a weakly integral fusion category can be if it is not weakly group-theoretical. The repository offers two focused computer-free papers and two broader sources.
+The dimension investigation asks how small a weakly integral fusion category can be if it is not weakly group-theoretical.
+
+## The current bound 216,000²
+
+Write $Q(n)$ for the largest square-full divisor of $n$, formed by retaining the entire power of each prime occurring at least twice. Every weakly integral braided fusion category of dimension $n$ with $Q(n)<216000^2=46{,}656{,}000{,}000$ is weakly group-theoretical. This includes all dimensions $n<216000^2$ and gives dimension at least $216000^2$ for a non-pointed simple integral modular category. The Drinfeld center gives weak group-theoreticity for every weakly integral fusion category of dimension below **216,000**.
+
+The draft also excludes infinite prime-exponent families. In particular, $176400^2=2^8\cdot3^4\cdot5^4\cdot7^4$ and the families formed by replacing either $5^4$ or $7^4$ by any power of a prime at least 37 are covered. Sections 46–48 discuss the family bounds and the ordinary case at $216000^2$.
+
+[PDF](research-drafts/dimension-216000/Dimension.pdf) · [TeX](research-drafts/dimension-216000/Dimension.tex) · [Guide](research-drafts/dimension-216000/START-HERE.md) · [Verification files](research-drafts/dimension-216000/verification) · [Open cases](research-drafts/dimension-216000/OPEN-CASES.md)
 
 ## Focused proofs
 
@@ -14,7 +22,7 @@ The dimension investigation asks how small a weakly integral fusion category can
 
 ### The three-prime family
 
-**Braided fusion categories with dimension dividing p⁶q⁶r⁴** — 47 pages. This paper proves weak group-theoreticity at proper divisors and gives necessary conditions for an obstruction at the full dimension. In the even case the only possible endpoint within this family is $2^6 3^6 5^4=5400^2$. The full-dimension endpoint remains unresolved. Within the same three-prime family, odd-dimensional categories below $5^6 7^6 23^4=514,422,090,765,625$ are solvable; that endpoint also remains unresolved.
+**Braided fusion categories with dimension dividing p⁶q⁶r⁴** — 47 pages. This paper proves weak group-theoreticity at proper divisors and gives necessary conditions for an obstruction at the full dimension. The later bound covers its sole possible even exception $2^6 3^6 5^4=5400^2$, so weak group-theoreticity holds throughout the even part of the family. Within the same three-prime family, odd-dimensional categories below $5^6 7^6 23^4=514,422,090,765,625$ are solvable. The odd solvability endpoint remains open.
 
 [PDF](three-prime-dimensions/three_prime_dimensions.pdf) · [TeX source](three-prime-dimensions/three_prime_dimensions.tex) · [Paper guide](three-prime-dimensions/README.md) · [Supporting checks](three-prime-dimensions/verification/README.md)
 
@@ -25,12 +33,12 @@ Both focused proofs are computer-free. The bounded arithmetic checks attached to
 | Source | How it complements the focused papers |
 | --- | --- |
 | [252-page project manuscript](Manuscript.pdf) · [TeX](Manuscript.tex) · [Hexagon](https://hexagonmath.org/2611.00233) | A broader catalogue of prime-exponent families, square-full dimension bounds, rank results and decomposition theorems. Its original computations have a [dedicated guide](../certificates/README.md). |
-| [423-page three-prime research draft](research-drafts/p6q6r4/p6q6r4_manuscript.pdf) · [TeX](research-drafts/p6q6r4/p6q6r4_manuscript.tex) | The detailed investigation of $p^6q^6r^4$, including theoretical restrictions at the unresolved endpoint and numerical claims whose additional coverage requirements are stated explicitly. Its [compact companion](research-drafts/p6q6r4/README.md) reproduces specified bounded checks. |
+| [423-page three-prime research draft](research-drafts/p6q6r4/p6q6r4_manuscript.pdf) · [TeX](research-drafts/p6q6r4/p6q6r4_manuscript.tex) | The detailed investigation of $p^6q^6r^4$, including theoretical restrictions at the then-open $5400^2$ endpoint and numerical claims whose additional coverage requirements are stated explicitly. Its [compact companion](research-drafts/p6q6r4/README.md) reproduces specified bounded checks. |
 
 The 47-page paper presents results from the joint Burciu–Dong–Palcoux project in a shorter, self-contained form. The [research guide](research-drafts/README.md) explains the role of the longer texts.
 
 ## The frontier
 
-The investigation repeatedly sought stronger theoretical restrictions, with the aim of pushing the AI model as far as possible on the dimension problem. The current endpoint is still **5400²**: none of the linked manuscripts claims to settle it or to construct a non-WGT category there. The later [rank investigation](../rank/README.md) follows the same approach and substantially improves the earlier rank bounds.
+At **216,000²**, the positive quotient is excluded. The restrictions in the ordinary case reduce it to a reflected problem with both label sets nonempty. Matrix generation finished for five of 64 parts of that problem, and the final degree checks remain incomplete. [Open cases and saved records](research-drafts/dimension-216000/OPEN-CASES.md)
 
 For exact theorem and page references, consult the [version guide](VERSIONS.md). The [verification map](../VERIFICATION.md) separates the original project's computations from the compact three-prime checks.

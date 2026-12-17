@@ -13,15 +13,27 @@ This is the broad manuscript recorded as **Hexagon 2611.00233**. It treats prime
 
 [PDF](../Manuscript.pdf) · [TeX](../Manuscript.tex) · [Hexagon](https://hexagonmath.org/2611.00233) · [Original verification guide](../../certificates/README.md)
 
+## The dimension bound 216,000²
+
+**Dimension bounds for weak group-theoreticity** proves weak group-theoreticity for weakly integral braided fusion categories when the largest square-full divisor of the dimension is less than $216000^2$. It develops infinite prime-exponent families and records the remaining ordinary case at $216000^2$.
+
+[PDF](dimension-216000/Dimension.pdf) · [TeX](dimension-216000/Dimension.tex) · [Guide](dimension-216000/START-HERE.md) · [Open cases](dimension-216000/OPEN-CASES.md)
+
 ## The three-prime arithmetic frontier
 
 **Arithmetic restrictions on braided fusion categories of dimension p⁶q⁶r⁴** — 423 pages.
 
-The draft records more than 30 rounds of work with GPT-6 on this family, including the unresolved dimension **5400²**. Its theoretical discussion is unified in one manuscript. It distinguishes proved restrictions from stronger numerical conclusions whose complete computational coverage is not established by the compact release.
+The draft records more than 30 rounds of work with GPT-6 on this family, including the earlier endpoint **5400²**, now covered by the later dimension bound. Its theoretical discussion is unified in one manuscript. It distinguishes proved restrictions from stronger numerical conclusions whose complete computational coverage is not established by the compact release.
 
 The [47-page computer-free paper](../three-prime-dimensions/three_prime_dimensions.pdf) gives a self-contained treatment of the main family results. The accompanying [compact checks](p6q6r4/verification/README.md) reproduce specified bounded exact calculations. They do not establish the omitted large inventories or turn surviving arithmetic data into categories.
 
 [PDF](p6q6r4/p6q6r4_manuscript.pdf) · [TeX](p6q6r4/p6q6r4_manuscript.tex) · [Package guide](p6q6r4/README.md) · [Dimension-revision response](p6q6r4/revision_letter.pdf)
+
+## The rank-78 draft
+
+**A rank bound for simple integral modular categories** raises the general lower bound to **78** and the nonsquare bound to **79**. The even square case at rank 78 remains open.
+
+[PDF](../rank-bounds/rank78/Rank-78.pdf) · [TeX](../rank-bounds/rank78/Rank-78.tex) · [Guide](../rank-bounds/rank78/README.md) · [Open cases](../rank-bounds/rank78/OPEN-CASES.md)
 
 ## The complete rank investigation
 

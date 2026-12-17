@@ -1,0 +1,7 @@
+Three primes, 14 substitutions: 1188401/405000 < 3 (2.934323457 at (13, 13))
+One simple prime, 187 substitutions: 59392993/19845000 < 3 (2.992844192 at (7, 5, 5, 1, 3, 31))
+Ternary part three, 19 substitutions: 53797/18000 < 3 (2.988722222 at 19)
+At least 42 active, 190 substitutions: 1213687/405000 < 3 (2.996758025 at (11, (2, 5), 2, 13))
+Sparse, two witness sets, 109 substitutions: 3881496167/1296000000 < 3 (2.994981610 at (19, 0, 4, 7, 15))
+Sparse, three witness sets [15, 18, 21]
+Final weight prefixes 49 [('dyadic bound', 5), ('five positions', 13), ('last witness', 7), ('odd denominator', 24)]

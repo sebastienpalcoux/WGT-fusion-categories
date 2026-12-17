@@ -1,0 +1,12 @@
+r 3 cap 81 pairs 595
+period 60 remaining [(5, 53)]
+period 120 remaining []
+r 5 cap 125 pairs 1275
+period 60 remaining []
+period 120 remaining []
+r 7 cap 49 pairs 231
+period 60 remaining [(13, 31)]
+period 120 remaining []
+r 19 cap 19 pairs 36
+period 60 remaining []
+period 120 remaining []

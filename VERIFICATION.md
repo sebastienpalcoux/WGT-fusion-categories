@@ -2,12 +2,14 @@
 
 [Overview](README.md) · [All manuscripts](papers/README.md) · [Dimension bounds](papers/dimension-bounds.md) · [Rank bounds](rank/README.md) · [Versions and citations](papers/VERSIONS.md)
 
-Choose the companion belonging to the **paper and edition you are reading**. The repository contains several generations of rank calculations and two different dimension investigations. Their theorem numbers, inputs and commands have distinct scopes.
+Choose the companion belonging to the **paper and edition you are reading**. The repository contains several generations of rank and dimension calculations. Their theorem numbers, inputs and commands have distinct scopes.
 
 ## Manuscript-to-companion map
 
 | Manuscript | Companion | What it supplies |
 | --- | --- | --- |
+| Dimension bound below 216,000² | [Guide](papers/research-drafts/dimension-216000/START-HERE.md) · [Verification files](papers/research-drafts/dimension-216000/verification) · [Open cases](papers/research-drafts/dimension-216000/OPEN-CASES.md) | Dimension and prime-exponent tables, arithmetic programs, completed checks, and the partial record for the ordinary endpoint. |
+| Rank-78 draft | [Guide](papers/rank-bounds/rank78/README.md) · [Proof map](papers/rank-bounds/rank78/Proof-guide.md) · [Census transcript](papers/rank-bounds/rank78/verification/rank/replay.txt) · [Open cases](papers/rank-bounds/rank78/OPEN-CASES.md) | The completed square census through rank 77, nonsquare exclusions through rank 78, and preliminary data for the unfinished even square case at rank 78. |
 | 29-page dimension theorem | [Manuscript](papers/Below_5400_squared.pdf) | A computer-free proof. No computational certificate is needed for this paper. |
 | 47-page three-prime theorem | [Bounded arithmetic checks](papers/three-prime-dimensions/verification/README.md) | Supporting exact checks outside the computer-free proof. |
 | Focused rank-45 revision, 38 / 59 pages | [Package guide](papers/rank-bounds/rank45/package/README.md) · [Checks](papers/rank-bounds/rank45/package/checks/README.md) · [Lean checking](papers/rank-bounds/rank45/package/lean/README.md) | Exact revised manuscripts, census and checking evidence, preserved formal project and successful kernel record, shared overview and diagram. |
@@ -22,7 +24,14 @@ Choose the companion belonging to the **paper and edition you are reading**. The
 
 Follow the commands in the selected edition's guide. The original rank-32 companion, the earlier extracts, the focused rank-45 revision and the revised complete rank manuscript have different drivers. In particular, `--full` does not have a universal meaning across these packages.
 
-For the **29 November focused revision**, run the package integrity check from the repository root:
+For the two 17 December drafts, the following commands check file integrity from the repository root.
+
+```sh
+(cd papers/research-drafts/dimension-216000 && sha256sum --quiet -c SHA256SUMS)
+(cd papers/rank-bounds/rank78 && sha256sum --quiet -c SHA256SUMS.txt)
+```
+
+The guides for those packages describe the optional arithmetic replays. For the **29 November focused revision**, run the package integrity check from the repository root:
 
 ```sh
 python3 -B papers/rank-bounds/rank45/package/checks/verify.py

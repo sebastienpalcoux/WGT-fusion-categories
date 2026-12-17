@@ -1,0 +1,27 @@
+Systems by orbit count [(1, 3), (2, 9), (3, 30), (4, 47), (5, 74), (6, 59), (7, 72), (8, 35), (9, 51), (10, 62), (11, 40), (12, 36)]
+orbits systems completions
+1 3 8
+2 9 25
+3 30 63
+4 47 36
+5 74 0
+6 59 0
+7 72 0
+8 35 0
+9 51 0
+10 62 0
+11 40 0
+12 36 0
+norm 12446 residual odd parts 49 7
+norm 12544 residual odd parts 63 7 vacuum shortfall -784
+norm 410767 residual odd parts 147 7
+norm 12446 residual odd parts 49 7
+norm 12544 residual odd parts 63 7 vacuum shortfall -784
+norm 410767 residual odd parts 147 7
+norm 315658 residual odd parts 63 63 63 63 63 343
+norm 315658 residual odd parts 63 63 63 63 63 343
+orbits systems congruences norm256
+1 8 0 0
+2 25 425 8
+3 63 37 0
+4 36 6 0

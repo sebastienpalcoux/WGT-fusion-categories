@@ -1,0 +1,34 @@
+Matrix calculation for principal
+Systems before choosing F 97
+Orbit matrices 1102
+Systems with additional orbits recorded 588
+Degree calculation for principal
+Seven or more low orbits, degree lists 40394
+Seven or more low orbits, matrices 620
+At most six low orbits, degree assignments 185
+Seven or more low orbits, odd count of 100 620
+Low degrees -98 -98 -35 -35 -35 1 100 100 100 orbit 1 h -9800 count 78
+Low degrees -392 -392 -140 -140 -14 1 orbit 1 h -20 count 33
+Low degrees -35 -14 -14 1 40 40 40 40 100 orbit 2 h -1400 count 30
+Low degrees -14 -14 1 40 40 100 100 175 175 orbit 2 h -1400 count 36
+Low degrees -140 -140 -35 -20 -14 -14 1 100 100 orbit 2 h 100 count 8
+Survivors 0
+Matrix calculation for mixed
+Systems before choosing F 135
+Orbit matrices 1141
+Systems with additional orbits recorded 595
+Degree calculation for oriented
+Seven or more low orbits, degree lists 5516
+Seven or more low orbits, matrices 140
+At most six low orbits, degree assignments 72
+Neutral degree patterns 5
+Low 20 35 35 700 700 980 980 980 980 high 75 75 count 34
+Low 28 28 28 35 35 35 35 980 980 high 42 42 105 105 105 105 210 210 count 12
+Low 28 28 28 70 70 140 140 980 980 high 42 42 210 210 count 2
+Low 28 28 28 70 980 980 high 42 42 210 210 210 count 16
+Low 28 28 35 35 350 350 350 980 980 high 42 count 148
+Degree calculation for both
+Seven or more low orbits, degree lists 123
+Seven or more low orbits, matrices 0
+At most six low orbits, degree assignments 0
+Neutral degree patterns 0

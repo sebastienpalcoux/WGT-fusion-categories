@@ -1,0 +1,6 @@
+Eleven, period 60 lift sizes [9, 4, 8]
+Eleven, period 120 lift sizes [4, 0, 0]
+Eleven, period 360 lift sizes [0, 0, 0]
+Initial counts [((2, 0), 2364), ((2, 1), 340), ((2, 2), 81), ((3, 0), 8578), ((3, 1), 832), ((3, 2), 366), ((4, 0), 9469), ((4, 1), 479), ((4, 2), 500), ((5, 0), 3344), ((5, 1), 31), ((5, 2), 91), ((6, 0), 308)]
+Remaining counts [((2, 0), 3), ((2, 1), 14), ((3, 0), 20), ((3, 1), 13), ((4, 0), 32), ((4, 1), 1), ((5, 0), 3)]
+All 86 remaining substitutions excluded.

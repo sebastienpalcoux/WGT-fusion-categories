@@ -1,0 +1,14 @@
+valuation 5 {'primes': 65, 'orbit types': 253, 'lists': 262, 'two columns': 2}
+valuation 6 {'primes': 65, 'orbit types': 3824, 'lists': 310459, 'two columns': 3706, 'witness': 1714, 'internal rows': 120, 'external row': 58, 'two witnesses': 26, 'degree pairing': 21, 'remaining': 7}
+  (p,m,t) (1201, 75, -3) (A,lambda,q) [(-4, 21, -1), (-1, 24, -1), (2, 27, -1), (16, -9, 1), (19, -6, 1), (22, -3, 1)]
+  (p,m,t) (1601, 100, -4) (A,lambda,q) [(16, -9, 1)]
+1601 active types [(25, -36), (25, -24), (25, -12), (25, 12), (25, 24), (25, 36), (32, 21), (40, -24), (40, -9), (40, 6), (40, 21), (50, -24), (50, -18), (50, -12), (50, -6), (50, 6), (50, 12), (50, 18), (50, 24), (64, 21), (80, -9), (80, 6), (80, 21)] norm solutions []
+1201 two extra orbits {'pairs': 10, 'I sums': 12} none pass
+1201 large outside orbit 1 [1]
+1201 large outside orbit -1 [-1]
+1201 circulant -18 1 381
+1201 circulant -18 -1 381
+1201 circulant -9 1 219
+1201 circulant -9 -1 219
+1201 circulant 18 1 381
+1201 circulant 18 -1 381

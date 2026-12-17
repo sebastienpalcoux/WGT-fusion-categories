@@ -1,0 +1,10 @@
+Primes tested 57 profile counts {11: 42, 13: 115, 17: 15}
+p  generated  mixing  intersection
+11 251 119 2
+13 338 4 0
+17 15 15 0
+Residual orbit list False (8, 4, 4, 2) 11 [(1, 25200, ((56, -1), (56, -1), (56, -1), (56, -1), (175, 1), (175, 1), (175, 1), (1200, -1), (1200, -1), (2100, 1)))]
+Residual orbit list False (8, 4, 4, 4) 11 [(1, 25200, ((56, -1), (56, -1), (56, -1), (56, -1), (175, 1), (175, 1), (175, 1), (1200, -1), (1200, -1), (2100, 1)))]
+7 54 41 1
+Residual orbit list at seven [(1, 39600, ((99, -1), (225, -1), (225, -1), (330, -1), (440, 1), (440, 1)))]
+Two contradictions are given in the proof.

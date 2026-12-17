@@ -1,0 +1,7 @@
+Full-rank systems 363
+e, before defect zero, after defect zero
+1 50 47
+2 80 78
+3 74 72
+4 54 54
+Neutral support and both phase tests passed.

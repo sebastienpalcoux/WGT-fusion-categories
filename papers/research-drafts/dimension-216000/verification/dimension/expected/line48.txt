@@ -1,0 +1,21 @@
+prime 5 compressions [('cost', 362), ('gram', 550), ('neutral', 120)]
+prime 7 compressions [('cost', 1080), ('gram', 3930), ('neutral', 519)]
+5 1546 5909
+7 1819 7245
+line 1 1 1237 391
+line 1 7 411 0
+line 1 -1 824 957
+line 5 1 0 129
+line 5 7 0 0
+line 5 -1 0 307
+line -1 1 582 260
+line -1 7 184 0
+line -1 -1 383 632
+degrees 105 1 7 5 5 5 2 16 4
+degrees 105 -1 9 7 2 2 2 36 2
+degrees 525 1 11 76 76 76 76 16 2
+degrees 525 -1 5 292 292 74 74 20 2
+degrees 735 1 1 0 0 0 0 0 0
+degrees 735 -1 15 4 2 0 0 0 0
+degrees 3675 1 13 3112 3112 1704 192 11 1
+degrees 3675 -1 3 2843 2527 323 0 0 0

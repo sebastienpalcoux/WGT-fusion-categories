@@ -1,0 +1,11 @@
+Initial profiles 63 Orbit splittings 275
+Last rejection 24 (1, 196, -392, -392, 40, -200) (175, 175) 2520 1 42 mod 196
+Last rejection 24 (1, 196, -392, -392, 40, -200) (175, 175) 2520 1 42 mod 196
+Last rejection 24 (1, 196, -392, 40, -200) (175, 175) 2520 1 42 mod 196
+Central matrices 13485
+Exterior row choices 15999
+Exact Gram decompositions 4969
+Degree tuples 394132
+Allowing I3 299164
+After degree pairing 3
+Survivors 0

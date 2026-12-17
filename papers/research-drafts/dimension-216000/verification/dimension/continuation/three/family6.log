@@ -1,0 +1,17 @@
+n N R b J K
+4 3 6 2 2 5
+4 5 0 0 0 0
+4 7 40 2 2 3
+4 9 224 38 37 37
+4 11 220 5 5 5
+4 13 278 43 42 42
+4 15 142 25 25 25
+8 4 16 0 0 0
+8 6 103 0 0 0
+8 8 302 0 0 0
+8 10 1090 0 0 0
+8 12 2284 0 0 0
+8 14 656 0 0 0
+unbounded-prime other-valuation-bound initial nodes complete nonzero-diagonal closed-row
+5 11 117 31526 13292 6 0
+3 11 25636 1293170 398811 2 0

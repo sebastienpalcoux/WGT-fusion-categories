@@ -1,0 +1,6 @@
+d 1 -15444 51 936 -233064 -17680
+z 1273 -15444 1275 9360 0 -7072
+d 1 -15444 51 -233064 936 -17680
+z 1273 -15444 1275 0 9360 -7072
+neutral [('exception', 2), ('gcd', 31), ('integer', 54), ('largest split', 28), ('matrices', 33), ('size', 4703), ('split', 2343), ('supports', 350), ('systems', 104)]
+active [('matrices', 13), ('size', 76), ('supports', 76), ('systems', 76)]

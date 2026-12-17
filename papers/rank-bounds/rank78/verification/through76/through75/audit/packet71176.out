@@ -1,0 +1,8 @@
+Four odd labels 7 3 11 modulus 6814407600 [(-231, -847, 21)]
+Four odd labels 11 3 5 modulus 2601256998740400 [(-495, -55, -891), (2475, 6875, 99)]
+Eight odd labels 11 3 5 thresholds 4 2 [(-1, 1, -1, 541, 2, 2, 541)]
+Eight odd labels 11 3 7 thresholds 4 1 [(1, -1, -1, 2, 2, 2, 2)]
+Four odd labels 11 5 7 modulus 6814407600 [(1155, 539, 55)]
+Character choices 3840 640 9 5 4 [(77616, 2)]
+Proper even choices [56, 98, 144, 252, 1176] [28, 72, 126, 336, 588]
+No packet at seven or eleven, with (7,3,5) checked in sevenfusion76.

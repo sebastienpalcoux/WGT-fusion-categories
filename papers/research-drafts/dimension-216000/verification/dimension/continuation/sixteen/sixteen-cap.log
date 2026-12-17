@@ -1,0 +1,10 @@
+p  profiles  subsets  profiles with signatures  signatures
+7 83 4 4 7
+11 1 0 0 0
+13 72 9 7 13
+Seven, singleton test by degree [(1000, 7)]
+Thirteen, signatures after the degree 1728 rows
+(1728, 1728, -1600, -1600, -1080, -1080, -1080, 675, 675, 675, 480, 480) 1
+(1728, 1728, -1600, -1600, -1080, 675, 480, 480, -300, -300, -300, 90) 2
+Thirteen, counts by test [('480', 1), ('90', 2), ('rational', 3), ('signatures', 13)]
+Remaining profiles: 0

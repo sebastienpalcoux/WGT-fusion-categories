@@ -1,0 +1,2 @@
+#!/bin/sh
+exec g++ -fsanitize=signed-integer-overflow,shift,integer-divide-by-zero -fno-sanitize-recover=all "$@"

@@ -4,10 +4,11 @@
 
 ## The general rank bound
 
-The new manuscripts strengthen the general bound for **non-pointed simple integral modular fusion categories over ℂ** from **32 to 45**. The versions treating odd dimension give **217**; the revised complete paper also gives **219 in odd nonsquare dimension**.
+The rank-78 draft strengthens the general lower bound for **non-pointed simple integral modular fusion categories over ℂ** to **78**, following the earlier bounds 32 and 45. It gives **79** in nonsquare dimension. The complete 98-page paper gives **217** in odd dimension and **219** in odd nonsquare dimension.
 
 | Reading route | Scope | Paper and matching companion |
 | --- | --- | --- |
+| Rank-78 draft | Rank at least **78** in general and at least **79** in nonsquare dimension | [PDF](../papers/rank-bounds/rank78/Rank-78.pdf) · [TeX](../papers/rank-bounds/rank78/Rank-78.tex) · [Guide](../papers/rank-bounds/rank78/README.md) |
 | Focused revision · 38 / 59 pages | Two expositions of rank at least 45, with shared overview, diagram and complete checking package | [Compact PDF](../papers/rank-bounds/rank45/package/compact.pdf) · [Expanded PDF](../papers/rank-bounds/rank45/package/expanded.pdf) · [Dedicated page](../papers/rank-bounds/rank45/README.md) |
 | Earlier focused general proof · 24 pages | Rank at least 45 | [PDF](../papers/rank-bounds/general/Rank_bound.pdf) · [Guide](../papers/rank-bounds/general/README.md) · [Update](../papers/rank-bounds/rank45/README.md) |
 | General and odd proof · 37 pages | Rank at least 45, and 217 in odd dimension | [PDF](../papers/rank-bounds/general-and-odd/Rank_bounds.pdf) · [Guide](../papers/rank-bounds/general-and-odd/README.md) |
@@ -16,11 +17,13 @@ The new manuscripts strengthen the general bound for **non-pointed simple integr
 
 The [new rank collection](../papers/rank-bounds/README.md) compares the precise hypotheses and additional results. The complete paper's classification concerns **perfect weakly integral** modular categories; its simple-category rank theorem concerns **non-pointed simple integral** modular categories.
 
-For this investigation, as for the [dimension investigation](../papers/dimension-bounds.md), we tried to push the AI model to its limits through repeated theoretical improvements. Rank 45 and odd rank 217 remain undecided.
+For this investigation, as for the [dimension investigation](../papers/dimension-bounds.md), we tried to push the AI model to its limits through repeated theoretical improvements. Rank **78** in even square dimension and attainment of **217** in odd dimension remain undecided. [Rank-78 open cases](../papers/rank-bounds/rank78/OPEN-CASES.md)
 
 ## Verification for the new manuscripts
 
-Follow the instructions for the selected edition. The [38-/59-page focused revision](../papers/rank-bounds/rank45/package/README.md) supplies its preserved Lean project, census, source review and checking records; its [formal scope](../papers/rank-bounds/rank45/package/lean/scope.md) identifies the external coverage input. The [complete rank supplement](../papers/rank-bounds/full/rank-bound-supplement/README.md) distinguishes bounded audits, full odd replays, and fresh general enumeration. The earlier [24-page](../papers/rank-bounds/general/README.md#verification) and [37-page](../papers/rank-bounds/general-and-odd/README.md#verification) extracts have their own drivers and source records.
+The rank-78 companion contains the completed square-dimension census through rank 77, the nonsquare results through rank 78, and partial records of the rank-78 even square search. [Proof guide](../papers/rank-bounds/rank78/Proof-guide.md) · [Census transcript](../papers/rank-bounds/rank78/verification/rank/replay.txt) · [Source manifest](../papers/rank-bounds/rank78/verification/audit/cert78final.sha256)
+
+The [38-/59-page focused revision](../papers/rank-bounds/rank45/package/README.md) supplies its preserved Lean project, census, source review and checking records; its [formal scope](../papers/rank-bounds/rank45/package/lean/scope.md) identifies the external coverage input. The [complete rank supplement](../papers/rank-bounds/full/rank-bound-supplement/README.md) distinguishes bounded audits, full odd replays, and fresh general enumeration. The earlier [24-page](../papers/rank-bounds/general/README.md#verification) and [37-page](../papers/rank-bounds/general-and-odd/README.md#verification) extracts have their own drivers and source records.
 
 Their companions are separate from the original rank-32 programs described below. The [verification map](../VERIFICATION.md) and [version guide](../papers/VERSIONS.md) identify the corresponding manuscripts and fixed references.
 

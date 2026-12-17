@@ -1,0 +1,12 @@
+Branch N empty
+Graphs 1076 b3d5c412067be43284f8f68bf714ec3181c9cbbace3242ce5285823273029264
+After F 796
+After A 214
+Initial tests 214 {'cubic': 5, 'open': 209}
+Row and recursion limits 40 100
+F multisets tested 566 accounting {'many multisets': 30, 'many rows': 2, 'no multiset': 1, 'possible': 158} matrices left 65
+A multisets tested 24 accounting {'many multisets': 11, 'many rows': 17, 'no multiset': 35} matrices left 28
+Row and recursion limits 400 5000
+F multisets tested 361 accounting {'many multisets': 4, 'possible': 187} matrices left 19
+A multisets tested 11 accounting {'no multiset': 16} matrices left 0
+No candidate remains.

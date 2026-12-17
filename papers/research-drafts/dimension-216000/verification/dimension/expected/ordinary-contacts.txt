@@ -1,0 +1,1 @@
+Counter({'degree': 70, 'traces': 28})

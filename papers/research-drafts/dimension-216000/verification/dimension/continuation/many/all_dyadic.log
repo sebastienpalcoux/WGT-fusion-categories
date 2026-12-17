@@ -1,0 +1,468 @@
+primes 3 5 7   odd parts dividing 11025
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 1184 17 0 0
+7 2 128 8 0 0
+8 80 15987336 9257 0 0
+16 10 151638992 2371254 0 0
+primes 3 5 11   odd parts dividing 27225
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 864 4 0 0
+7 2 64 4 0 0
+8 80 14386656 11738 0 0
+16 10 19438612 305826 0 0
+primes 3 7 11   odd parts dividing 53361
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 508 12 0 0
+7 2 0 0 0 0
+8 80 6399260 9436 0 0
+16 10 74781300 1169291 0 0
+primes 3 5 13   odd parts dividing 38025
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 152 0 0 0
+7 2 0 0 0 0
+8 80 3596160 6305 0 0
+16 10 416 28 0 0
+primes 3 7 13   odd parts dividing 74529
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 352 22 0 0
+7 2 0 0 0 0
+8 80 3507168 14896 0 0
+16 10 200 16 0 0
+primes 3 11 13   odd parts dividing 184041
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 48 0 0 0
+7 2 0 0 0 0
+8 80 322836 2016 0 0
+16 10 544 36 0 0
+primes 3 5 17   odd parts dividing 65025
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 384 9 0 0
+7 2 0 0 0 0
+8 80 2121344 4538 0 0
+16 10 1080 24 0 0
+primes 3 7 17   odd parts dividing 127449
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 392 14 0 0
+7 2 0 0 0 0
+8 80 6523484 28444 0 0
+16 10 41612 10 0 0
+primes 3 11 17   odd parts dividing 314721
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 224 2 0 0
+7 2 0 0 0 0
+8 80 4998868 2989 0 0
+16 10 54820 906 0 0
+primes 3 13 17   odd parts dividing 439569
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 68 0 0 0
+7 2 0 0 0 0
+8 80 1215788 792 0 0
+16 10 128080 2160 0 0
+primes 3 5 19   odd parts dividing 81225
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 0 0 0 0
+7 2 0 0 0 0
+8 80 643808 2550 0 0
+16 10 8192 0 0 0
+primes 3 7 19   odd parts dividing 159201
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 16 0 0 0
+7 2 0 0 0 0
+8 80 154588 192 0 0
+16 10 2032 130 0 0
+primes 3 11 19   odd parts dividing 393129
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 0 0 0 0
+7 2 0 0 0 0
+8 80 52876 130 0 0
+16 10 72 0 0 0
+primes 3 13 19   odd parts dividing 549081
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 8 1 0 0
+7 2 0 0 0 0
+8 80 392368 305 0 0
+16 10 1180 36 0 0
+primes 3 17 19   odd parts dividing 938961
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 4 1 0 0
+7 2 0 0 0 0
+8 80 213164 209 0 0
+16 10 16924 144 0 0
+primes 3 5 23   odd parts dividing 119025
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 8 0 0 0
+7 2 0 0 0 0
+8 80 0 0 0 0
+16 10 0 0 0 0
+primes 3 7 23   odd parts dividing 233289
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 152 0 0 0
+7 2 0 0 0 0
+8 80 0 0 0 0
+16 10 0 0 0 0
+primes 3 11 23   odd parts dividing 576081
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 0 0 0 0
+7 2 0 0 0 0
+8 80 0 0 0 0
+16 10 0 0 0 0
+primes 3 13 23   odd parts dividing 804609
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 4 0 0 0
+7 2 0 0 0 0
+8 80 0 0 0 0
+16 10 0 0 0 0
+primes 3 17 23   odd parts dividing 1375929
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 8 0 0 0
+7 2 0 0 0 0
+8 80 0 0 0 0
+16 10 0 0 0 0
+primes 3 19 23   odd parts dividing 1718721
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 0 0 0 0
+7 2 0 0 0 0
+8 80 0 0 0 0
+16 10 0 0 0 0
+primes 3 5 29   odd parts dividing 189225
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 312 8 0 0
+7 2 0 0 0 0
+8 80 6904 29 0 0
+16 10 96 20 0 0
+primes 3 7 29   odd parts dividing 370881
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 0 0 0 0
+7 2 0 0 0 0
+8 80 0 0 0 0
+16 10 0 0 0 0
+primes 3 11 29   odd parts dividing 915849
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 0 0 0 0
+7 2 0 0 0 0
+8 80 1152 0 0 0
+16 10 0 0 0 0
+primes 3 13 29   odd parts dividing 1279161
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 0 0 0 0
+7 2 0 0 0 0
+8 80 1152 0 0 0
+16 10 288 0 0 0
+primes 3 17 29   odd parts dividing 2187441
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 0 0 0 0
+7 2 0 0 0 0
+8 80 0 0 0 0
+16 10 0 0 0 0
+primes 3 19 29   odd parts dividing 2732409
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 0 0 0 0
+7 2 0 0 0 0
+8 80 0 0 0 0
+16 10 0 0 0 0
+primes 3 23 29   odd parts dividing 4004001
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 0 0 0 0
+7 2 0 0 0 0
+8 80 0 0 0 0
+16 10 0 0 0 0
+primes 3 5 31   odd parts dividing 216225
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 304 6 0 0
+7 2 0 0 0 0
+8 80 0 0 0 0
+16 10 56 8 0 0
+primes 3 7 31   odd parts dividing 423801
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 0 0 0 0
+7 2 0 0 0 0
+8 80 320 0 0 0
+16 10 0 0 0 0
+primes 3 11 31   odd parts dividing 1046529
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 0 0 0 0
+7 2 0 0 0 0
+8 80 0 0 0 0
+16 10 0 0 0 0
+primes 3 13 31   odd parts dividing 1461681
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 0 0 0 0
+7 2 0 0 0 0
+8 80 0 0 0 0
+16 10 0 0 0 0
+primes 3 17 31   odd parts dividing 2499561
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 0 0 0 0
+7 2 0 0 0 0
+8 80 0 0 0 0
+16 10 0 0 0 0
+primes 3 19 31   odd parts dividing 3122289
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 0 0 0 0
+7 2 0 0 0 0
+8 80 0 0 0 0
+16 10 0 0 0 0
+primes 3 23 31   odd parts dividing 4575321
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 0 0 0 0
+7 2 0 0 0 0
+8 80 0 0 0 0
+16 10 0 0 0 0
+primes 3 29 31   odd parts dividing 7273809
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 0 0 0 0
+7 2 0 0 0 0
+8 80 0 0 0 0
+16 10 0 0 0 0
+primes 3 5 37   odd parts dividing 308025
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 0 0 0 0
+7 2 0 0 0 0
+8 80 4480 16 0 0
+16 10 56 0 0 0
+primes 3 7 37   odd parts dividing 603729
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 0 0 0 0
+7 2 0 0 0 0
+8 80 2420 0 0 0
+16 10 0 0 0 0
+primes 3 11 37   odd parts dividing 1490841
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 0 0 0 0
+7 2 0 0 0 0
+8 80 756 0 0 0
+16 10 0 0 0 0
+primes 3 13 37   odd parts dividing 2082249
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 0 0 0 0
+7 2 0 0 0 0
+8 80 0 0 0 0
+16 10 0 0 0 0
+primes 3 17 37   odd parts dividing 3560769
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 0 0 0 0
+7 2 0 0 0 0
+8 80 0 0 0 0
+16 10 0 0 0 0
+primes 3 19 37   odd parts dividing 4447881
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 0 0 0 0
+7 2 0 0 0 0
+8 80 0 0 0 0
+16 10 0 0 0 0
+primes 3 23 37   odd parts dividing 6517809
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 0 0 0 0
+7 2 0 0 0 0
+8 80 0 0 0 0
+16 10 0 0 0 0
+primes 3 29 37   odd parts dividing 10361961
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 0 0 0 0
+7 2 0 0 0 0
+8 80 0 0 0 0
+16 10 0 0 0 0
+primes 3 31 37   odd parts dividing 11840481
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 0 0 0 0
+7 2 0 0 0 0
+8 80 0 0 0 0
+16 10 0 0 0 0
+primes 3 5 41   odd parts dividing 378225
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 0 0 0 0
+7 2 0 0 0 0
+8 80 0 0 0 0
+16 10 0 0 0 0
+primes 3 7 41   odd parts dividing 741321
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 0 0 0 0
+7 2 0 0 0 0
+8 80 0 0 0 0
+16 10 0 0 0 0
+primes 3 11 41   odd parts dividing 1830609
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 0 0 0 0
+7 2 0 0 0 0
+8 80 0 0 0 0
+16 10 0 0 0 0
+primes 3 13 41   odd parts dividing 2556801
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 0 0 0 0
+7 2 0 0 0 0
+8 80 0 0 0 0
+16 10 0 0 0 0
+primes 3 17 41   odd parts dividing 4372281
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 0 0 0 0
+7 2 0 0 0 0
+8 80 0 0 0 0
+16 10 0 0 0 0
+primes 3 19 41   odd parts dividing 5461569
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 0 0 0 0
+7 2 0 0 0 0
+8 80 0 0 0 0
+16 10 0 0 0 0
+primes 3 23 41   odd parts dividing 8003241
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 0 0 0 0
+7 2 0 0 0 0
+8 80 0 0 0 0
+16 10 0 0 0 0
+primes 3 29 41   odd parts dividing 12723489
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 0 0 0 0
+7 2 0 0 0 0
+8 80 0 0 0 0
+16 10 0 0 0 0
+primes 3 31 41   odd parts dividing 14538969
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 0 0 0 0
+7 2 0 0 0 0
+8 80 0 0 0 0
+16 10 0 0 0 0
+primes 3 37 41   odd parts dividing 20711601
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 0 0 0 0
+7 2 0 0 0 0
+8 80 0 0 0 0
+16 10 0 0 0 0
+primes 3 5 43   odd parts dividing 416025
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 0 0 0 0
+7 2 0 0 0 0
+8 80 0 0 0 0
+16 10 0 0 0 0
+primes 3 7 43   odd parts dividing 815409
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 0 0 0 0
+7 2 0 0 0 0
+8 80 0 0 0 0
+16 10 0 0 0 0
+primes 3 11 43   odd parts dividing 2013561
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 0 0 0 0
+7 2 0 0 0 0
+8 80 0 0 0 0
+16 10 0 0 0 0
+primes 3 13 43   odd parts dividing 2812329
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 0 0 0 0
+7 2 0 0 0 0
+8 80 0 0 0 0
+16 10 0 0 0 0
+primes 3 17 43   odd parts dividing 4809249
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 0 0 0 0
+7 2 0 0 0 0
+8 80 0 0 0 0
+16 10 0 0 0 0
+primes 3 19 43   odd parts dividing 6007401
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 0 0 0 0
+7 2 0 0 0 0
+8 80 0 0 0 0
+16 10 0 0 0 0
+primes 3 23 43   odd parts dividing 8803089
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 0 0 0 0
+7 2 0 0 0 0
+8 80 0 0 0 0
+16 10 0 0 0 0
+primes 3 29 43   odd parts dividing 13995081
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 0 0 0 0
+7 2 0 0 0 0
+8 80 0 0 0 0
+16 10 0 0 0 0
+primes 3 31 43   odd parts dividing 15992001
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 0 0 0 0
+7 2 0 0 0 0
+8 80 0 0 0 0
+16 10 48 7 0 0
+primes 3 37 43   odd parts dividing 22781529
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 0 0 0 0
+7 2 0 0 0 0
+8 80 0 0 0 0
+16 10 0 0 0 0
+primes 3 41 43   odd parts dividing 27973521
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 0 0 0 0
+7 2 0 0 0 0
+8 80 0 0 0 0
+16 10 0 0 0 0
+primes 3 5 73   odd parts dividing 1199025
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 0 0 0 0
+7 2 0 0 0 0
+8 80 0 0 0 0
+16 10 0 0 0 0
+primes 3 7 73   odd parts dividing 2350089
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 0 0 0 0
+7 2 0 0 0 0
+8 80 0 0 0 0
+16 10 0 0 0 0
+primes 3 11 73   odd parts dividing 5803281
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 0 0 0 0
+7 2 0 0 0 0
+8 80 0 0 0 0
+16 10 0 0 0 0
+primes 3 13 73   odd parts dividing 8105409
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 0 0 0 0
+7 2 0 0 0 0
+8 80 0 0 0 0
+16 10 0 0 0 0
+primes 3 17 73   odd parts dividing 13860729
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 0 0 0 0
+7 2 0 0 0 0
+8 80 0 0 0 0
+16 10 0 0 0 0
+primes 3 19 73   odd parts dividing 17313921
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 0 0 0 0
+7 2 0 0 0 0
+8 80 0 0 0 0
+16 10 0 0 0 0
+primes 3 23 73   odd parts dividing 25371369
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 0 0 0 0
+7 2 0 0 0 0
+8 80 0 0 0 0
+16 10 0 0 0 0
+primes 3 29 73   odd parts dividing 40335201
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 0 0 0 0
+7 2 0 0 0 0
+8 80 0 0 0 0
+16 10 0 0 0 0
+primes 3 31 73   odd parts dividing 46090521
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 0 0 0 0
+7 2 0 0 0 0
+8 80 0 0 0 0
+16 10 0 0 0 0
+primes 3 37 73   odd parts dividing 65658609
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 0 0 0 0
+7 2 0 0 0 0
+8 80 0 0 0 0
+16 10 0 0 0 0
+primes 3 41 73   odd parts dividing 80622441
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 0 0 0 0
+7 2 0 0 0 0
+8 80 0 0 0 0
+16 10 0 0 0 0
+primes 3 43 73   odd parts dividing 88679889
+labels  forms  tuples  modulo16  exact  unresolved
+5 6 0 0 0 0
+7 2 0 0 0 0
+8 80 0 0 0 0
+16 10 0 0 0 0

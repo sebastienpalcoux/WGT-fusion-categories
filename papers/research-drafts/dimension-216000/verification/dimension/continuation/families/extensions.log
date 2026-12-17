@@ -1,0 +1,3 @@
+(2, 3, 5) maximal boxes [(6, inf, inf), (7, 11, inf), (7, inf, 11), (8, 8, inf), (9, 7, inf), (10, 7, 6), (11, 6, 6), (25, inf, 5), (inf, 5, inf), (inf, inf, 4)]
+(2, 3, 7) maximal boxes [(7, inf, inf), (9, 7, inf), (inf, 5, inf), (inf, inf, 5)]
+(2, 5, 7) maximal boxes [(7, inf, inf), (inf, 5, inf), (inf, inf, 5)]

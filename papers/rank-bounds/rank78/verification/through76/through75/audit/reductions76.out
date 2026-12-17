@@ -1,0 +1,9 @@
+Preliminary hash 9b1057e4737b5cda759fabfe6eb639b364ae427567cb0dc56739bfe24fad847e
+All arithmetic comparisons passed.
+finite lifts retained 66 rejected 0
+lift tables retained 210 rejected 0
+local residue tests retained 1855 rejected 485
+pure counts retained 2448 rejected 903
+weight tests retained 2340 rejected 207870
+Pure count caps [(5, 20), (7, 25), (11, 31), (13, 31), (17, 34), (19, 28), (23, 28)]
+Preliminary profiles 2448

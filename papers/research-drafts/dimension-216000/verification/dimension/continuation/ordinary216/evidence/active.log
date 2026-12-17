@@ -1,0 +1,51 @@
+Branch P profiles
+Graphs 81852 19e33d5bcd7ceaac68d47b17bcdf205189194eeafaa193549033a5cc9a38ade2
+After F 25108
+After A 4688
+Initial tests 4688 {'cubic': 1918, 'degrees': 523, 'nonic': 58, 'open': 1936, 'simultaneous': 3, 'singleton': 250}
+Row and recursion limits 40 100
+F multisets tested 5258 accounting {'many multisets': 324, 'many rows': 17, 'no multiset': 16, 'possible': 40} matrices left 353
+A multisets tested 928 accounting {'many multisets': 134, 'many rows': 16, 'no multiset': 26, 'possible': 181} matrices left 262
+Row and recursion limits 400 5000
+F multisets tested 3186 accounting {'many multisets': 5, 'no multiset': 9, 'possible': 54} matrices left 30
+A multisets tested 129 accounting {'possible': 42} matrices left 18
+Joint test 912
+A,F,common 11 (1, 48, -96, -75, -48) 10 0 0
+Joint test 1788
+A,F,common 14 (1, 375, 24, -96) 6 1 0
+Joint test 2508
+Joint test 2806
+Joint test 2814
+Joint test 2815
+A,F,common 19 (1, -375, 192, -48) 2 1 1
+Neutral vector (-1197, 875, 896, 16) divisibility False orbit link False
+Joint test 2828
+A,F,common 19 (1, -375, -375, 192, -24) 1 0 0
+Joint test 2830
+A,F,common 19 (1, -15, 75, 192, 192) 3 1 0
+A,F,common 19 (1, 75, -15, 192, 192) 3 1 0
+Joint test 2833
+A,F,common 19 (1, -375, 192, -48, -48) 2 1 1
+Neutral vector (-1197, 875, 896, 16, 16) divisibility False orbit link False
+Joint test 2854
+A,F,common 19 (1, -48, -375, -375, 192) 1 0 0
+Joint test 2884
+Joint test 2886
+A,F,common 19 (1, 75, -375, 192, 192, -48) 2 0 0
+A,F,common 19 (1, -375, -375, 192, 192, -48) 2 1 0
+Joint test 2889
+A,F,common 19 (1, -375, -375, 192, 192, -48) 2 1 1
+Neutral vector (-1197, 875, 875, 896, 896, 16) divisibility False orbit link True
+Joint test 2904
+Joint test 2905
+A,F,common 19 (1, -375, -375, 192, -24, -24) 1 0 0
+Joint test 2980
+A,F,common 19 (1, -375, -375, 192, 192, -48, -48) 2 1 1
+Neutral vector (-1197, 875, 875, 896, 896, 16, 16) divisibility False orbit link True
+Joint test 4111
+A,F,common 7 (1, -375, -96, -24) 1 1 1
+Neutral vector (-77, -125, 192, -112) divisibility False orbit link False
+Joint test 4415
+A,F,common 8 (1, -75, -48, 48) 10 5 0
+A,F,common 8 (1, 375, -48, 48) 4 2 0
+No candidate remains.

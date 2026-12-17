@@ -1,0 +1,5 @@
+valuation 5 {'primes': 7, 'orbit types': 59, 'lists': 90, 'two columns': 10}
+valuation 6 {'primes': 7, 'orbit types': 742, 'lists': 826279, 'two columns': 83272, 'witness': 36488, 'internal rows': 2352, 'external row': 2344, 'two witnesses': 2012, 'endpoint pairing': 1617, 'modulo 5': 515, 'modulo 25': 119, 'force disjoint': 115, 'fixed high': 1, 'large norm': 28}
+  (n,w) by orbit ((42, 1), (42, 1), (56, 1)) count 1
+  (n,w) by orbit ((42, 2), (56, 1)) count 1
+  (n,w) by orbit ((56, 1), (84, 1)) count 1

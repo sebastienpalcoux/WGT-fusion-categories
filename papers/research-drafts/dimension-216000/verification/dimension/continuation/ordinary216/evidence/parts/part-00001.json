@@ -1,0 +1,17 @@
+{
+  "graphs": 22398,
+  "index": 1,
+  "profiles": 446969,
+  "run": {
+    "branch": "reflected",
+    "compiler": "/workspace/continuation/front16/corrected/checked-gcc",
+    "parts": 64,
+    "sanitizer": false,
+    "sha256_driver": "40a932f1cc59bceb39214b71a9183bdd434d8bdd746b75618c0378a64378dd57",
+    "sha256_parallel": "610ea7e9aaa57d3d8403881b4c713d15f3a3d99ffbb3c165014d8764253bdb39",
+    "sha256_source": "cca3c38c20ef003c802a198223809cf5dcf7ee8feac92be45b92e3176dc07ecb",
+    "version": "g++ (Debian 14.2.0-19) 14.2.0"
+  },
+  "seconds": 579.76,
+  "sha256": "9a75eb640c1aedb6e477811216012df7c40b5d80e34773de59b1e49b8592d4b5"
+}

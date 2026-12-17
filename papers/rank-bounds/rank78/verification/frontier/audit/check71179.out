@@ -1,0 +1,10 @@
+Signed lift 12 remaining 4263
+Signed lift 60 remaining 404
+Signed lift 180 remaining 8
+Signed lift 540 remaining 8
+Signed lift 1620 remaining 8
+Signed lift 3240 remaining 7
+Signed lift 6480 remaining 6
+Signed lift 71280 remaining 7
+Deficient-pair test [((2, 3, 71281, 5), (9, 0, 0, 13), (0, 0, 71281, 65))]
+Disjoint residues modulo 769 [166, 265, 281, 295, 474, 488, 504, 603] [100, 267, 405]

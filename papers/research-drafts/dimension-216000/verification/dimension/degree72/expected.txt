@@ -1,0 +1,11 @@
+degree lists single 1337 29243
+degree lists complete 166 10308
+rows 39551 selected 23794 intersections 30374 with ell 5251488
+records 2453484 grouped 435 pairs 1687 final 0
+scalar choices 9
+315 1 3 80 38 38 38 10
+315 -1 5 60 37 12 12 6
+1575 1 7 7 0 0 0 0
+1575 -1 1 4 0 0 0 0
+2205 1 5 351 174 91 0 0
+2205 -1 3 849 514 514 0 0

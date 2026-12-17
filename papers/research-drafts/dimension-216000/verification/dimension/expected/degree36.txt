@@ -1,0 +1,25 @@
+profiles (1, 3, 1) 1226 without rank eight 1188 costs 19 19 -
+profiles (1, 5, 1) 16 without rank eight 0 costs - - -
+profiles (2, 2, 0) 56 without rank eight 56 costs 6 6 -
+profiles (2, 2, 1) 758 without rank eight 758 costs 1 1 -
+profiles (2, 2, 2) 56 without rank eight 56 costs 3 3 -
+profiles (3, 1, 1) 13252 without rank eight 13202 costs 5 13 -
+profiles (3, 2, 1) 28 without rank eight 28 costs 17 17 -
+profiles (3, 3, 1) 10 without rank eight 2 costs - 25 -
+profiles (5, 1, 1) 18 without rank eight 4 costs 25 25 -
+profiles (5, 5, 1) 8 without rank eight 0 costs - - -
+negative corrections [((0, 1), 14), ((0, 2), 14), ((2, 1), 14), ((2, 2), 14)]
+nonzero local records [((1, 10, 8, True), 48), ((2, 20, 16, False), 40), ((4, 24, 8, False), 64), ((4, 28, 8, False), 160)]
+rank eight 1 3 49 48 0
+rank eight 3 1 37 24 0
+rank eight 3 3 16 0 0
+rank eight 1 5 4 0 0
+rank eight 5 1 2 0 0
+rank eight 5 5 8 0 0
+negative blocks 139 [(2, 18), (3, 13), (6, 18), (7, 18), (17, 13), (18, 53), (30, 6)]
+negative intersections 5 65 [(2, 9), (3, 7), (6, 8), (7, 8), (17, 6), (18, 25), (30, 2)]
+exceptional [((315, 315, 315, 315, 0, -35), 1225), ((315, 315, 315, 315, 15, 0), 1275), ((2205, 2205, 2205, 2205, 0, -245), 8575), ((2205, 2205, 2205, 2205, 0, -45), 8775)]
+negative intersections 7 61 [(2, 9), (3, 7), (6, 8), (7, 8), (17, 6), (18, 21), (30, 2)]
+exceptional []
+Counter({16: 148, 14: 145, 17: 58, 18: 58, 4: 54, 5: 54, 7: 8, 9: 7, 1: 4, 2: 4, 3: 4, 6: 4, 8: 4})
+spectral totals 25402 1434832 70416 2548966 1616481 51629

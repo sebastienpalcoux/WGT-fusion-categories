@@ -1,0 +1,10 @@
+ID 2875 symmetries 32 ternary pairs 50
+ID 2875 marks 3 orbits 17 residual 13 row nodes 50961303 complete 22333 feasible 22333 ternary 28714 powers 10270144 leaves 0 zero starts 0 hits 0
+ID 2971 symmetries 384 ternary pairs 1250
+ID 2971 marks 5 orbits 23 residual 17 row nodes 147312975 complete 50466 feasible 50466 ternary 205735 powers 65948834 leaves 0 zero starts 0 hits 0
+ID 2972 symmetries 48 ternary pairs 250
+ID 2972 marks 5 orbits 22 residual 16 row nodes 16653750 complete 10456 feasible 10456 ternary 31191 powers 14646883 leaves 0 zero starts 0 hits 0
+ID 8706 marks 1 orbits 9 residual 7 row nodes 911317 complete 324 feasible 324 ternary 324 powers 794803 leaves 520 zero starts 6 hits 0
+Gram systems 17673 selected 17673 omitted 0 marked residue 14469 first check 14448
+row nodes 320194255 complete K 306088 dyadically feasible 299733 ternary patterns 907918
+nodes 159394730 largest level 580 leaves 574 zero starts 6 hits 0

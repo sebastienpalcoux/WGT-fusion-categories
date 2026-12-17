@@ -1,0 +1,9 @@
+Neutral
+Surviving rows before primitive-character tests
+t,w,m = (11, 1, 11) count = 5
+t,w,m = (18, 2, 9) count = 6
+After primitive-character tests: 0
+Nontrivial cubic twist
+Surviving rows before primitive-character tests
+t,w,m = (18, 2, 9) count = 12
+After primitive-character tests: 0

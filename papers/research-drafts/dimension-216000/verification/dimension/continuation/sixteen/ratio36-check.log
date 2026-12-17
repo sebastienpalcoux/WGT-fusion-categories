@@ -1,0 +1,5 @@
+Even case at residue 2 [(1,), (1, 1), (1, 1, 1, 1), (2,), (2, 2)]
+Odd case at residue 1 [('9', 6), ('W', 6)]
+Odd case at residue 2 [('1', 1)]
+Odd case at residue 3 [('2', 1), ('9', 1), ('W', 1)]
+Odd case at residue 4 []

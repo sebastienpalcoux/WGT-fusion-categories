@@ -1,0 +1,5 @@
+Index at 11 1 parameters (5, 11) (1, 7, 343) 100 signed terms, triples []
+Index at 11 2 parameters (5, 11) (1, 7, 343) 102 signed terms, triples []
+Index at 11 1 parameters (5, 7, 11, 23) (1,) 148 signed terms, triples [(-1035, -231, 1265), (-805, -231, 1035)]
+Index at 11 1 parameters (5, 11) (1, 7) 74 signed terms, triples [(-891, -55, 945)]
+All exact triple tests passed

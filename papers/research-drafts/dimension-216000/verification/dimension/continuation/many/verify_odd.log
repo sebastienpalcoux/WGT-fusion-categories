@@ -1,0 +1,18 @@
+N / proper lists / coarse intersections / ordinary / positive
+144 14 3 0 0
+216 21 8 0 0
+392 28 2 0 0
+2125764 10 0 0 0
+976562500 11 2 0 0
+55365148804 1 0 0 0
+12553713506884 7 0 0 0
+93192340489924 0 0 0 0
+2330488948919044 3 0 0 0
+8853259676264644 3 3 0 0
+87658497728081284 1 0 0 0
+1415259132821876164 0 0 0 0
+3150651135154199044 0 0 0 0
+432 820 76 1 1
+Only p=5, t=7 and signed terms [-216, -56, 84, 189]
+At t=7, the intersection modulo 49 and mixing force exponent two.
+Swapping p and t leaves no profile at p=7.

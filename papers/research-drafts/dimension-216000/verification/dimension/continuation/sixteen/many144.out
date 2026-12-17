@@ -1,0 +1,4 @@
+singleton 1000: 0
+m 2 {'partners': 88, 'arrays': 1} remaining 0
+m 3 {'partners': 364, 'arrays': 1497, 'full': 660} remaining 0
+m 4 {'partners': 1053, 'arrays': 4} remaining 0

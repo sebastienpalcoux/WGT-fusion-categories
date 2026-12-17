@@ -1,0 +1,13 @@
+n, A, B, number of residues 36 3 1 9
+n, A, B, number of residues 108 4 1 27
+n, A, B, number of residues 324 5 1 12
+n, A, B, number of residues 972 6 1 4
+n, A, B, number of residues 2916 7 1 4
+n, A, B, number of residues 8748 8 1 2
+(-4375, -1701, 6075) base 8505000 counts 34848 7344 3 3 2 1
+(-4375, 15309, -10935) base 76545000 counts 52464 12496 0 0 0 0
+Unique character block (-4375, -1701, 6075) ((4375, -485, -625, -525), (1701, -243, -299, -259), (6075, -729, -925, -785)) 17010000
+Y signed degree -4375 alternative row counts 68 1
+Y signed degree 6075 alternative row counts 3 1
+Odd sums of the row at X with degree 1701 -216 -104 -184
+No admissible character table.

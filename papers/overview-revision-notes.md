@@ -6,7 +6,7 @@
 
 [PDF](Overview.pdf) · [Single-file TeX](Overview.tex) · [Hexagon metadata](overview-metadata.md)
 
-The overview was submitted to [Hexagon 2611.00233](https://hexagonmath.org/2611.00233) on 7 December 2026 and is awaiting moderation. The existing 252-page proof manuscript remains available as [Hexagon 2611.00233v3](https://hexagonmath.org/2611.00233v3), with its original numbered references.
+The overview submitted on 7 December 2026 is available as [Hexagon 2611.00233v4](https://hexagonmath.org/2611.00233v4). The existing 252-page proof manuscript remains available as [Hexagon 2611.00233v3](https://hexagonmath.org/2611.00233v3), with its original numbered references.
 
 ## Editorial changes
 

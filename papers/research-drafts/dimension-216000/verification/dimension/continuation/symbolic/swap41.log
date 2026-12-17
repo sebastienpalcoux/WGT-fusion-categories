@@ -1,0 +1,3 @@
+Sizes 20 and 10 excluded
+Cost 6 4 degree triples and 7 exterior matrices
+Cost 12 {'matrices': 917, 'unique': 87, 'patterns': 712, 'lift': 54, 'nodes': 82513, 'free': 242, 'assigned': 58058, 'residue': 11920}

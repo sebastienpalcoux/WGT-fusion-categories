@@ -1,0 +1,16 @@
+After the 5-isolation and ternary orbit bounds [211, 229, 241, 251, 271, 281, 313, 409, 521, 547]
+p  m21  m10  m12  c125(p)  c27(p)  c27(2p)
+211 10 21 21 16 11 8
+229 12 38 19 6 2 1
+241 12 24 20 14 13 7
+251 25 25 25 1 10 5
+271 15 27 27 6 1 13
+281 14 28 28 4 5 11
+313 24 39 26 2 5 11
+409 24 51 34 11 7 10
+521 26 52 52 6 10 5
+547 26 78 78 8 4 2
+Degree 288 present: p,m,abs(4000m),abs(8000m) [(211, 21, 22, 44), (241, 24, 82, 77), (251, 25, 102, 47)]
+Both isolated: p and three-free degree [(229, 8000), (271, 8000)]
+Remaining p, absolute vacuum coefficient and absolute sum [(229, 4, 15)]
+Orbit lengths through 20 [12, 19]
