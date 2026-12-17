@@ -45,6 +45,7 @@ The [Hexagon version history](https://hexagonmath.org/2611.00233v3) distinguishe
 
 | Reference | Purpose |
 | --- | --- |
+| [December verification snapshot](https://github.com/sebastienpalcoux/WGT-fusion-categories/tree/a4a10e3aa67b572c6fb5124ea3745ca80731f8db) | Code, inputs and recorded results for the rank-78 and dimension-216,000² drafts. The linked editions of both manuscripts cite this snapshot. The package guides explain which endpoint calculations were completed. |
 | [rank45-2026-11-29](https://github.com/sebastienpalcoux/WGT-fusion-categories/tree/7eebe1158950bdd7f6842fa60a1c89495e7ac299/papers/rank-bounds/rank45) | Exact focused rank-45 revision, published on 7 December 2026; commit `7eebe1158950bdd7f6842fa60a1c89495e7ac299` preserves the ZIP and all 42 extracted package files. |
 | [433d1c45795202991f1693e00d9770e4cccf05f6](https://github.com/sebastienpalcoux/WGT-fusion-categories/tree/433d1c45795202991f1693e00d9770e4cccf05f6) | The exact code commit cited throughout the 252-page manuscript and by the 17-page rank-32 paper. |
 | [f2ef6eedb58ade6adcdb5ed9caeba1836b4ba8ce](https://github.com/sebastienpalcoux/WGT-fusion-categories/tree/f2ef6eedb58ade6adcdb5ed9caeba1836b4ba8ce) | The historical 229-page coauthor edition. Existing data/code guides use its specific page and statement numbers. |

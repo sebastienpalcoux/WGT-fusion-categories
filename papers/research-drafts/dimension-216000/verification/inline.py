@@ -8,7 +8,7 @@ import re
 from pathlib import Path
 from sys import argv
 
-DIGEST="b2343845e7430a26dea26e89b26112afa02e1aff12f9fa2fc9eab912b68e6027"
+DIGEST="805226554d87ee399122eafbe8e4282750ce66fcea3fc825eae5309465de8ff2"
 
 def run(label,code):
     print("Begin",label,flush=True)

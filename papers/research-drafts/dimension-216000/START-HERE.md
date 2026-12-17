@@ -62,11 +62,11 @@ Use Linux, Python 3.10 or later with assertions enabled, a C++20 compiler named 
 ```sh
 sha256sum --quiet -c SHA256SUMS
 unset PYTHONOPTIMIZE
-python3 -B verification/dimension/continuation/replay.py
+python3 -B verification/dimension/continuation/replay.py --part symbolic
 python3 -B verification/inline.py
 ```
 
-The first Python command recalculates the additions in temporary directories and may take considerable time. It checks all four indices, comparing the decompressed rows. The [run transcript](family-replay12.txt) records all 83 matched references of the earlier completed audit. The later section `--part extended` has its own [partial replay log](verification/dimension/continuation/extended/extend-replay.log). The separate endpoint calculation is described in [OPEN-CASES.md](OPEN-CASES.md). To check individual parts use `--part families` for the initial ledger, `--part symbolic` and `--part fourth` for the new family calculations, or `--part indices` for the three additional indices. The inline verifier checks the manuscript digest and the collection of 29 verbatim blocks, with adjustments for examples and command lines. All 29 are unchanged from the completed audit. Its [printed calculations](verification/printed.txt) are archived.
+The example replays the symbolic family calculations in temporary directories. Running `replay.py` without a part selection includes the lengthy extended runs. The `families` and `indices` parts check the four divisor and family tables by comparing decompressed rows. The [run transcript](family-replay12.txt) records all 83 matched references of the earlier completed audit. The later section `--part extended` has its own [partial replay log](verification/dimension/continuation/extended/extend-replay.log). The separate endpoint calculation is described in [OPEN-CASES.md](OPEN-CASES.md). To check individual parts use `--part families` for the initial ledger, `--part symbolic` and `--part fourth` for the new family calculations, or `--part indices` for the three additional indices. The inline verifier checks the manuscript digest and the collection of 29 verbatim blocks, with adjustments for examples and command lines. All 29 are unchanged from the completed audit. Its [printed calculations](verification/printed.txt) are archived.
 
 The fresh-prime generator includes the upper endpoint, in particular at 97 and 193. A preliminary version omitted these equality cases in 41 rows. The supplied tables and lookup use the corrected version.
 

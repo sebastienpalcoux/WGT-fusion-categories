@@ -9,6 +9,12 @@
 \definecolor{trim}{RGB}{65,77,86}
 \usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,hypertexnames=false,bookmarksnumbered=true]{hyperref}
 \usepackage{bookmark}
+
+% Permanent links to the published computational evidence.
+\newcommand{\WGTblob}{https://github.com/sebastienpalcoux/WGT-fusion-categories/blob/a4a10e3aa67b572c6fb5124ea3745ca80731f8db/papers/research-drafts/dimension-216000}
+\newcommand{\WGTtree}{https://github.com/sebastienpalcoux/WGT-fusion-categories/tree/a4a10e3aa67b572c6fb5124ea3745ca80731f8db/papers/research-drafts/dimension-216000}
+\newcommand{\WGTfile}[2]{\href{\WGTblob/#1}{#2}}
+\newcommand{\WGTdir}[2]{\href{\WGTtree/#1}{#2}}
 \setlength{\emergencystretch}{2.4em}
 \setlist{topsep=4pt,itemsep=3pt}
 \raggedbottom
@@ -152,6 +158,16 @@ At $216\,000^2$ the positive case is excluded by
 Theorem~\ref{p11:end}. Section~\ref{dim:open} specifies the
 part of the ordinary case still open. Its calculation is
 independent of the strict inequality in Theorem~\ref{dim:main}.
+
+\paragraph{Computational records.}
+The GitHub snapshot includes the
+\WGTfile{verification/dimension/README.md}{verification guide},
+\WGTfile{verification/dimension/continuation/families/ledger.tsv.gz}{divisor audit},
+\WGTfile{verification/dimension/continuation/families/rays.tsv.gz}{exponent index},
+\WGTfile{verification/dimension/continuation/families/exceptions.tsv.gz}{prime exception index}
+and \WGTfile{family-replay12.txt}{completed audit transcript}.
+The \WGTfile{verification/SHA256SUMS}{verification manifest}
+identifies the archived computational files.
 
 \paragraph{The problem with the center argument.}
 The forgetful functor of a Drinfeld center supplies a distinguished
@@ -2530,7 +2546,7 @@ This proves \eqref{new:fourth-test}.
 
 \subsection{The finite calculation}
 Here are complete instructions for the computation, implemented
-in \texttt{check\_profiles.py} with integer arithmetic.
+in \WGTfile{verification/dimension/check_profiles.py}{\texttt{check\_profiles.py}} with integer arithmetic.
 \begin{enumerate}
 \item Take $2\le n<300\,000$ with at least four prime divisors
 and $L$ any square-free divisor with $n^2L<300\,000^2$. There are
@@ -3019,7 +3035,7 @@ one can split the lists into two collections and match the
 residues of their partial images by $B$ modulo sixteen, including
 the vacuum summand in the first collection.
 \end{enumerate}
-The self-contained verifier \texttt{check\_dyadic.cpp} gives
+The self-contained verifier \WGTfile{verification/dimension/check_dyadic.cpp}{\texttt{check\_dyadic.cpp}} gives
 the following counts. For each $N$ the numbers of matrices
 in sizes $5,7,8,16$ are respectively $6,2,80,10$. The next
 table aggregates these four sizes and gives the counts of lists
@@ -3947,7 +3963,7 @@ The claimed divisibility follows from Lemma~\ref{core:transport}.
 
 \paragraph{Finite verification.}
 For reproducibility we give the search order. The files
-\texttt{dyadic6.cpp} and \texttt{dyadic6.py} implement it using
+\WGTfile{verification/dimension/dyadic6.cpp}{\texttt{dyadic6.cpp}} and \WGTfile{verification/dimension/dyadic6.py}{\texttt{dyadic6.py}} implement it using
 integer operations.
 \begin{enumerate}
 \item List $A$-orbits with weights $2,4$ and residues
@@ -4364,7 +4380,7 @@ the second $114$ counting an unordered pair once.
 \end{array}
 \]
 These two loops over the displayed data are also supplied in
-\texttt{coset15.py}.
+\WGTfile{verification/dimension/spectra/coset15.py}{\texttt{coset15.py}}.
 
 For $\lambda$ outside $\mu_{30}$ the relative trace $R_{15}\lambda$
 is zero or a rational multiple of a $\rho$ with coefficient of
@@ -5530,7 +5546,7 @@ of the selected degrees $y$ has $(p^2-1)y^2\le R_*$, since
 $u_R\ne0$ there.
 
 \paragraph{The finite calculation.}
-The short integer search in \texttt{quintic.py} is specified by
+The short integer search in \WGTfile{verification/dimension/quintic.py}{\texttt{quintic.py}} is specified by
 the following steps.
 \begin{enumerate}
 \item Try $1\le k_0<p^2$ prime to $p$ and all multisets of
@@ -8565,7 +8581,7 @@ at least five is eventually closed. For the shorter cycles test
 
 Here and below we give implementation details to allow
 independent reproduction of the finite test. The first program,
-\texttt{positive8.py}, uses only integer and rational arithmetic.
+\WGTfile{verification/dimension/degree18/positive8.py}{\texttt{positive8.py}}, uses only integer and rational arithmetic.
 Fix $p$ in \eqref{eq:p8-mod5}. The graph of nonzero off-diagonal
 entries of $R$ has maximum degree two by \eqref{eq:p8-cost}.
 We list its connected components as paths, including isolated
@@ -8607,7 +8623,7 @@ No saturation of the lattice of eigenvectors is needed, as
 each test is necessary separately.
 
 \paragraph{Enumeration of the remaining column entries.}
-The second program, \texttt{gram8.cpp}, uses
+The second program, \WGTfile{verification/dimension/degree18/gram8.cpp}{\texttt{gram8.cpp}}, uses
 $N=4,8,12$ and partitions $N-1$ into powers of two to
 give $O$. At each marked singleton we require
 \[
@@ -8664,7 +8680,7 @@ contribute zero, and all ties are retained. This is just a
 choice of order, requiring no injectivity assumption.
 
 \paragraph{Degrees and the complementary column.}
-Here \path{fastdeg.cpp} uses a further linear test before
+Here \WGTfile{verification/dimension/degree18/fastdeg.cpp}{\path{fastdeg.cpp}} uses a further linear test before
 assigning the degrees. At five the complementary column $c$
 vanishes modulo five on all residual positions. Indeed a
 residual degree is divisible by five or is dyadically active.
@@ -8765,8 +8781,8 @@ upwards. Every successful row is adjoined before the next is
 tried, with all possible choices retained.
 
 \paragraph{The count.}
-The programs are in \path{degree18/}. Use \path{positive8.py},
-\path{gram8.cpp}, \path{fastdeg.cpp} and \path{extra.cpp},
+The programs are in \WGTdir{verification/dimension/degree18}{\path{degree18/}}. Use \WGTfile{verification/dimension/degree18/positive8.py}{\path{positive8.py}},
+\WGTfile{verification/dimension/degree18/gram8.cpp}{\path{gram8.cpp}}, \WGTfile{verification/dimension/degree18/fastdeg.cpp}{\path{fastdeg.cpp}} and \WGTfile{verification/dimension/degree18/extra.cpp}{\path{extra.cpp}},
 in this order, with depth four in the last step.
 Compile each C++ program with its base name as executable.
 \begin{verbatim}
@@ -9146,7 +9162,7 @@ $BB^*=4I$. Then $L$ vanishes on the image of $B^*$ and satisfies
 $L^2=16I$ on $\ker B$. The latter space has dimension at most
 one, by the same calculation before inertia averaging.
 Thus $L=\pm(4I-B^*B)$. Now test \eqref{eq:positive72-degree}
-with $72$ present. The program \texttt{dyadic72.py} runs
+with $72$ present. The program \WGTfile{verification/dimension/dyadic72.py}{\texttt{dyadic72.py}} runs
 these loops with Python 3.9 or later and no input.
 The counts include both signs $\sigma$.
 \[
@@ -10451,7 +10467,7 @@ orbit sizes on $X$.
 
 
 We describe the exhaustive test implemented in
-\path{ternary.py}. The preliminary grouping of rows avoids a
+\WGTfile{verification/dimension/ternary.py}{\path{ternary.py}}. The preliminary grouping of rows avoids a
 large search over sparse matrices. It only uses sums of entries,
 so different Galois orbits can have identical row data.
 
@@ -10913,7 +10929,7 @@ lines of the calculation are
  8&26&112&0
  \end{array}
 \]
-The short integer calculation is supplied as \texttt{positive9.py}.
+The short integer calculation is supplied as \WGTfile{verification/dimension/positive9.py}{\texttt{positive9.py}}.
 It proves the following assertion.
 \begin{proposition}\label{next:pos9allten}
 At positive dimension $2^93^65^6$, every ternary-active
@@ -12901,7 +12917,7 @@ $27$-eigenvector on the vacuum and $X$ has vacuum entry
 divisible by nine.
 
 \paragraph{The first rows.}
-The enumeration is supplied as \path{ternary-twenty.py}.
+The enumeration is supplied as \WGTfile{verification/dimension/ternary-twenty.py}{\path{ternary-twenty.py}}.
 Here are the precise changes to Section~\ref{core:types}.
 Retain the signed coordinates in \eqref{core:signedmatrix},
 but on $X$ choose $a_i\in\{\pm1,\pm2\}$ representing the
@@ -13273,7 +13289,7 @@ at the vacuum using the two singleton factors. Thus
 the single-coordinate invariant at this position gives
 divisibility by ten on the ternary-active degrees,
 a contradiction. Excluding that value, the two tests have
-no solution, as checked by \path{ordinary-contacts.py}. There are $28$
+no solution, as checked by \WGTfile{verification/dimension/ordinary-contacts.py}{\path{ordinary-contacts.py}}. There are $28$
 even configurations with $|u|=Y$ and $70$ extensions passing
 the first divisibility test.
 \end{proof}
@@ -13467,7 +13483,7 @@ kernel on its compression space. In particular
 where $d_N$ denotes the degree vector restricted to $N$.
 
 We give all details of the last small test in
-\path{ordinary-twenty.py}, function \verb|exceptional|.
+\WGTfile{verification/dimension/ordinary-twenty.py}{\path{ordinary-twenty.py}}, function \verb|exceptional|.
 Order the three odd positions with one supporting $v$ first.
 Call their degrees $y,l,j$ and their vacuum entries
 $5\epsilon_1,5\epsilon_2,5\epsilon_3$.
@@ -13561,7 +13577,7 @@ One of them is $4$ or $-8$. If they are all prime to five
 they match and the compression is invertible. Otherwise the
 divisibilities $u\mid2(v+w)$, $3v\mid u-w$, $3w\mid u-v$
 force $u$ to equal one of $v,w$ and to lie in $\{4,-8\}$.
-This small list is checked in \path{ordinary-twenty.py},
+This small list is checked in \WGTfile{verification/dimension/ordinary-twenty.py}{\path{ordinary-twenty.py}},
 function \verb|blocks|. Adding the singleton and this pair
 now gives a positive invariant on matching labels, impossible.
 
@@ -13748,7 +13764,7 @@ solutions are
 \[
   e=1,\qquad (\delta d_R,s d_J)=(50,-675),\ (-250,-75),
 \]
-as also checked by \verb|partners| in \path{ordinary-twenty.py}.
+as also checked by \verb|partners| in \WGTfile{verification/dimension/ordinary-twenty.py}{\path{ordinary-twenty.py}}.
 The pair at degree $250$ is impossible. Fifth inertia
 interchanges the two labels of $F$ by their two marked
 roots, and must interchange their partners as well.
@@ -13954,7 +13970,7 @@ the claim.
 
 
 \paragraph{Signed lists.}
-The remaining check is given in \path{ordinary-seventy.py},
+The remaining check is given in \WGTfile{verification/dimension/ordinary-seventy.py}{\path{ordinary-seventy.py}},
 run with Python 3.9 or later. We describe its full input.
 Change signs so each $R_i$ has entry two in $w^i$ and
 each proper odd position has entry one in $w^1$. On the
@@ -14548,9 +14564,9 @@ prime to five.
 \end{proposition}
 \begin{proof}
 Suppose to the contrary that the divisibility by ten holds.
-The exact enumeration uses \path{ordinary-all.py} and
-\path{ordinary-all.cpp}. Put the two files together
-and run \verb|python3 ordinary-all.py|, with a
+The exact enumeration uses \WGTfile{verification/dimension/ordinary-all.py}{\path{ordinary-all.py}} and
+\WGTfile{verification/dimension/ordinary-all.cpp}{\path{ordinary-all.cpp}}. Put the two files together
+and run \WGTfile{verification/dimension/ordinary-all.py}{\texttt{python3 ordinary-all.py}}, with a
 C++20 compiler \verb|g++| supporting signed 128-bit integers.
 The following describes the tests in addition to the row
 construction in Section~\ref{core:types}.
@@ -15053,7 +15069,7 @@ has squared norm at least $25/(25+M)$. Hence
 On each proper supporting orbit change the coordinate
 sign so that $v$ has positive value $x$. Write $b$ and $d$
 for its signed vacuum entry in $T$ and signed degree.
-The script \path{ordinary-eighteen.py} lists multisets
+The script \WGTfile{verification/dimension/ordinary-eighteen.py}{\path{ordinary-eighteen.py}} lists multisets
 of rows $(x,m,b,d)$ as follows.
 \begin{enumerate}
 \item Use $1\le M\le7$, $x=1,2$ and $m\le M/x^2$,
@@ -15374,7 +15390,7 @@ If all three are in $\{-2,4,-8\}$ invertibility again
 suffices. If $u$ and one pair value are four, the singleton
 and the pair give a positive invariant supported on matching
 labels. The only remaining triple is $(16,4,4)$.
-Indeed the short check in \path{ordinary-low.py} takes the
+Indeed the short check in \WGTfile{verification/dimension/ordinary-low.py}{\path{ordinary-low.py}} takes the
 three values in
 \[
        \{\,\pm2^i5^j:0\le i\le5,\ 0\le j\le3,\ i+j>0\,\}
@@ -15403,7 +15419,7 @@ to the remaining signed values, the only possibility is
 with an additional copy of the signed active value $c$
 in the four-neutral case. Here
 $c\in\{-2000,-800,-80,160,400,4000\}$.
-This is the second check in \path{ordinary-low.py}.
+This is the second check in \WGTfile{verification/dimension/ordinary-low.py}{\path{ordinary-low.py}}.
 
 As in Proposition~\ref{next:only72}, write $R$ for the degree
 $180$ and $A'$ for the degree $144$. The invariants
@@ -15788,7 +15804,7 @@ where $J_m$ is the all-ones matrix. In the first case the
 two orbits have equal size, in the second they are singletons
 and in the last their sizes are $1,2,2$.
 
-For clarity, the program \path{eighty.py} uses the following
+For clarity, the program \WGTfile{verification/dimension/eighty.py}{\path{eighty.py}} uses the following
 rules. Write $a$ for the signed neutral degrees divided by
 nine, $c$ for the signed active degree divided by nine
 when used. The alphabet is
@@ -15934,7 +15950,7 @@ five-free member of $U$.
 Here and below the lists are necessary conditions.
 
 \paragraph{Verification of the local fact.}
-Use \path{twocolor.py}. A single neutral inertia orbit
+Use \WGTfile{verification/dimension/twocolor.py}{\path{twocolor.py}}. A single neutral inertia orbit
 is impossible by the different pairs. For the two-orbit
 matrix with diagonal one and off-diagonal $-2$, the
 neutral orbit lengths are both one or both two. We include
@@ -16295,7 +16311,7 @@ is five-free, we impose \eqref{later:ann} on every ternary
 invariant supported on $P\cap\mathcal B$.
 
 \paragraph{The short calculation.}
-The details are provided in \path{ordinary-shadow.py}.
+The details are provided in \WGTfile{verification/dimension/ordinary-shadow.py}{\path{ordinary-shadow.py}}.
 Use the same alphabet, matrices, masks $b,s$ and two-adic
 transport test as in the proof of Theorem~\ref{later:eighty}.
 No neutral entry can be $-2$. Indeed the $18$ crossing
@@ -16475,7 +16491,7 @@ and equal character residues. If the singleton alone is
 marked and $8\mid c$, the invariant with the $c$-pair
 also forces evenness. Removing these cases leaves exactly
 the masks in the statement. The full output of this last
-step in \path{ordinary-shadow.py} has seventeen records
+step in \WGTfile{verification/dimension/ordinary-shadow.py}{\path{ordinary-shadow.py}} has seventeen records
 before identifying exchangeable pairs.
 \end{proof}
 
@@ -17162,7 +17178,7 @@ five. Thus $(V\mathscr E)_i/d_i=q_i$ there on reduction,
 contradicting the last column of the table. Third,
 on all marked positions $(Wd)_i/d_i$ has the same parity
 $\delta$ as $(Wd)_0$, by transport at two.
-The verification in \path{neutral80.py} gives no row
+The verification in \WGTfile{verification/dimension/neutral80.py}{\path{neutral80.py}} gives no row
 in shapes three and four. For shape two it gives just
 \[
 \begin{array}{cc|cc|c}
@@ -17460,7 +17476,7 @@ $i$ of $K$. A single contribution $\pm16\cdot48$ is
 not divisible by nine. Hence both $48$'s belong to
 $Q$ or neither does, and $t_i=0$ as well.
 
-All tests in \path{ordinary-shadow.py} now apply,
+All tests in \WGTfile{verification/dimension/ordinary-shadow.py}{\path{ordinary-shadow.py}} now apply,
 with the indicated change to the interpretation of $s$.
 For the eliminations of $1,11,W'$ and $2,22$ in
 Proposition~\ref{next:projected} only $P$, the nonzero
@@ -17791,7 +17807,7 @@ of pairs. We use the notation of Proposition~\ref{next:projected}.
  \end{array}
 \]
 This little check can be made by the generation of
-\verb|shapes2| in \path{ordinary-shadow.py}, retaining
+\verb|shapes2| in \WGTfile{verification/dimension/ordinary-shadow.py}{\path{ordinary-shadow.py}}, retaining
 all active parameters divisible by five with some
 parameter not divisible by eight. More explicitly for
 $3I_m-J_m$ take $c$ divisible by four and five but not
@@ -18054,7 +18070,7 @@ in $Q$ whose dyadic block has minimum valuation at most two.
 \end{theorem}
 \begin{proof}
 We derive a contradiction from the triples. The following
-finite calculation is given in \path{ordinary-forty.py}.
+finite calculation is given in \WGTfile{verification/dimension/ordinary-forty.py}{\path{ordinary-forty.py}}.
 We spell it out using degree coordinates, where an entry $x_i$
 represents coefficient $d_i x_i$ on the label $i$. This
 convention is applied after reduction to five-free labels.
@@ -18792,7 +18808,7 @@ In particular $(q_F,q_A)=(2l,3l)$ on the singleton
 and pair of each triple, by \eqref{eleven:swap}.
 The matrix entries, spectral polynomials, weighted
 symmetries and the neutral norm bound are unchanged.
-The same check in \path{ordinary-forty.py} therefore
+The same check in \WGTfile{verification/dimension/ordinary-forty.py}{\path{ordinary-forty.py}} therefore
 leaves exactly the three rows there. The final
 divisibility by $24$, the strict bounds from the
 nonzero vacuum contributions and the diagonal test
@@ -18865,7 +18881,7 @@ defect-one pair. If $\Lambda\ne1$, some ternary-active
 degree is five-free by $(Wd)_0\equiv\Lambda$ and Bruhat.
 Thus the same invariant test applies, as does the common
 sign change at $\beta_0=-1/2$. This gives all the same
-inputs of \path{ordinary-shadow.py}. The odd character
+inputs of \WGTfile{verification/dimension/ordinary-shadow.py}{\path{ordinary-shadow.py}}. The odd character
 tests of Lemmas~\ref{next:oddtest} and~\ref{next:oddtest2}
 continue to hold, using defect one at $96$ to exclude
 a position of dyadic valuation at most two in that block.
@@ -18963,7 +18979,7 @@ Proposition~\ref{eleven:noequal}. The calculation at three
 uses Proposition~\ref{eleven:ternary}, the same masks,
 the transported values \eqref{eleven:swap} and the same
 $q_i=2\kappa$ at a $72$ in $N$ outside $U$. Its inputs
-in \path{twocolor.py} are therefore unchanged. With
+in \WGTfile{verification/dimension/twocolor.py}{\path{twocolor.py}} are therefore unchanged. With
 Lemma~\ref{eleven:smallphases} this leaves shape two
 with two neutral members of $U$, or shapes three and
 four with $r=1,9$ and $p_0=2$.
@@ -19019,7 +19035,7 @@ Lemma~\ref{eleven:compressed}, with values $2,4,1$ in the
 three respective shapes. The other columns were verified
 above. Thus the conclusion of Lemma~\ref{later:hom-pair}
 holds in all three shapes. The same check
-\path{neutral80.py} applies since it adds just the matching
+\WGTfile{verification/dimension/neutral80.py}{\path{neutral80.py}} applies since it adds just the matching
 test, the last-column test at $72$ and the parity of the
 ternary ratio.
 
@@ -19631,7 +19647,7 @@ in signed coordinates, using the last value at every
 active position. Require divisibility by the dyadic
 parts of the corresponding degrees. The short list
 in the statement results, also checked by
-\path{positive-forced.py}.
+\WGTfile{verification/dimension/positive-forced.py}{\path{positive-forced.py}}.
 \end{proof}
 
 
@@ -20359,7 +20375,7 @@ product of the column with $d$ therefore gives
 since $Kd=1024c$ and $9\mid c_X$. Here $r$ is the signed
 degree of the three-free term and $j$ that of the proper
 odd term. There is no solution. The short check in
-\path{positive20.py} takes
+\WGTfile{verification/dimension/positive20.py}{\path{positive20.py}} takes
 \[
    r=\pm2^a5^b,\qquad j=\pm3^h5^\ell,\qquad
    1\le a,b,\ell\le3,\qquad 1\le h\le2 .
@@ -20410,7 +20426,7 @@ would have $16\mid\widehat S_{FZ}$ at two, since
 $W^{-1}\widehat S=\pm27 K K_5$ contributes on $\mathcal B$
 only at active positions. Principality of $F$ at two
 would make every such $d_Z$ even. By the signed list
-in \path{ordinary-twenty.py}, the neutral parameters
+in \WGTfile{verification/dimension/ordinary-twenty.py}{\path{ordinary-twenty.py}}, the neutral parameters
 are consequently
 \[
           (-8,-2,10),\qquad c'\in\{40,-200,1000\},
@@ -20470,7 +20486,7 @@ leaves just
 \[
                  (j,r,s,c_F)=(-375,-100,-360,-9)
 \]
-as verified by \path{positive20.py}. There can be
+as verified by \WGTfile{verification/dimension/positive20.py}{\path{positive20.py}}. There can be
 only one pair of $F$'s. In fact the images under $K$
 of distinct pair indicators would have to be orthogonal.
 At every position where both are nonzero their signs
@@ -21086,7 +21102,7 @@ by transport as in Lemma~\ref{p10:block-list}.
 
 Use the same list calculation as there, allowing the
 full signed alphabet of Proposition~\ref{next:projected}.
-The file \path{positive-active.py} gives the details.
+The file \WGTfile{verification/dimension/positive-active.py}{\path{positive-active.py}} gives the details.
 Require a marked parameter $4$ or $-8$. In signed
 coordinates write $y,z,t$ for the actual vacuum entries
 of $K$ on the three neutral orbits. At each marked
@@ -21139,7 +21155,7 @@ the block has the same nontrivial ternary phase.
 In particular no degree there is divisible by $27$.
 
 For clarity we give the full orbit calculation, implemented
-in \path{positive-144.py}. Take the matrix $J=K/2^b$ on
+in \WGTfile{verification/dimension/positive-144.py}{\path{positive-144.py}}. Take the matrix $J=K/2^b$ on
 indicators of dyadic inertia orbits with sizes $m$ at
 the minima and $n$ at the remaining positions. Thus
 $m$ is a partition of four into powers of two and
@@ -24110,7 +24126,7 @@ entries works. For four, the signed multisets are exactly
 \end{gathered}
 \]
 These two loops over unordered lists begin the file
-\texttt{orbit40.py}. Thus $A$ is unique in $C$. A second
+\WGTfile{verification/dimension/orbit40.py}{\texttt{orbit40.py}}. Thus $A$ is unique in $C$. A second
 degree-$72$ column would have identical signs at the
 nines, and none of the displayed lists permits changing
 exactly two other signs as orthogonality requires.
@@ -24146,7 +24162,7 @@ of multiples of $27$ and the dyadic restrictions already
 established. In \eqref{eq:positive72-degree} replace
 the modulus $15$ by $5$. This weaker test gives exactly
 the same four rows and counts, as checked by
-\texttt{d72.py}. For $b=2$ the unique high label $A$ has
+\WGTfile{verification/dimension/d72.py}{\texttt{d72.py}}. For $b=2$ the unique high label $A$ has
 degree $72$. The four lower positions form a set $L$
 with one $Y$ of degree $36$ and three of degree $180$.
 The program checks the two columns
@@ -24176,7 +24192,7 @@ It contains no neutral degree $18$ by the classification
 above.
 
 We give details of the test \texttt{query} in
-\texttt{orbit40.py}. Use the matrix calculation of the
+\WGTfile{verification/dimension/orbit40.py}{\texttt{orbit40.py}}. Use the matrix calculation of the
 small test in Section~\ref{new:four72}, marking the
 coordinate $a_i=4$ of $Y$ instead. It is outside $P$.
 In addition impose
@@ -24284,7 +24300,7 @@ small test of Section~\ref{new:four72} with
 indicators. In signed coordinates the entry in this column
 on every orbit of degree $360$ or $1800$ in its ternary
 block is $-1$. These two additional checks are the first
-branch of \texttt{projected} in \texttt{orbit40.py}.
+branch of \texttt{projected} in \WGTfile{verification/dimension/orbit40.py}{\texttt{orbit40.py}}.
 In the rank-one exception $(-8,4)$, signed coordinates
 for the singleton and pair, \eqref{new:local-five} fixes
 the sign giving diagonal two directly.
@@ -24540,7 +24556,7 @@ cannot meet a pair uses only its $Q$-divisibility.
 Its mark entry is again $+4$ by reduction modulo five.
 In the final arithmetic test replace the equation
 $w^{\mathsf t}d=0$ by divisibility by $17280$. The last
-loop of \texttt{orbit40.py} checks the modified test.
+loop of \WGTfile{verification/dimension/orbit40.py}{\texttt{orbit40.py}} checks the modified test.
 Every surviving column in fact gives zero, with exactly
 the same signs and remaining terms as before.
 
@@ -24577,7 +24593,7 @@ rank. In signed coordinates twice the average on $B$ has
 values $2,8/h,-4/k$ at respective signed degrees divided
 by nine $-125,4,-50$, and is zero elsewhere. Call this
 vector $z$. The routine \texttt{testfixed} in
-\texttt{orbit40.py} tries the singleton, the two sets of
+\WGTfile{verification/dimension/orbit40.py}{\texttt{orbit40.py}} tries the singleton, the two sets of
 orbits and both signs. There are $46$ choices satisfying
 $Mz=\pm3z$. None permits a degree vector $a$ with
 $9a_i\mid(Ma)_i$ throughout, even allowing all remaining
@@ -29790,7 +29806,7 @@ thirteenth-primary field. Thus the number of its
 conjugates divides four and must equal four.
 
 Here we give a small finite calculation, reproduced by
-\path{inertia13.py}. Write $t$ for the list of sizes of
+\WGTfile{verification/dimension/inertia13.py}{\path{inertia13.py}}. Write $t$ for the list of sizes of
 the odd residual orbits and $m$ for the list of marked
 sizes in this calculation. Equation~\eqref{eq:p8-cost}
 and the vacuum norm give
@@ -33890,7 +33906,7 @@ This gives $2583$ and $254$ starts respectively.
 
 For each start form the allowed rows of $2L$ and join them
 subject to weighted symmetry and the cubic equation. The
-following pruning describes the calculation in \texttt{mat.cpp}.
+following pruning describes the calculation in \WGTfile{verification/dimension/p7/mat.cpp}{\texttt{mat.cpp}}.
 Put $H'=8NW^{-1}$, so
 \[
                 H'\succeq0,\qquad H'WH'=128H',\qquad QH'=0 .
@@ -33959,7 +33975,7 @@ One must be able to choose three pairwise disjoint subsets,
 since every remaining degree has odd part in $\mathcal D$ and
 the odd part divides its entry in $Cd^+$.
 
-This test in \texttt{mask.cpp} leaves no moving case.
+This test in \WGTfile{verification/dimension/p7/mask.cpp}{\texttt{mask.cpp}} leaves no moving case.
 The fixed case leaves two matrices, each with nine degree
 lists. They differ by exchanging the first two columns of
 $F$ and the corresponding two positions of $O$. In one order
@@ -34370,7 +34386,7 @@ For $j=0$ omit $u$ from the span, require $u^{\mathsf t}x=0$
 and omit the equation on $u^{\mathsf t}z_O$.
 These equations follow from $Cz=d^+$ and the saturation on
 the high columns, together with the two degree congruences.
-The routine \texttt{bone.py} tests $x_i\in\pm\mathcal D$
+The routine \WGTfile{verification/dimension/p7/bone.py}{\texttt{bone.py}} tests $x_i\in\pm\mathcal D$
 and $|j|$ any nonunit divisor of $m$ or zero. For $j\ne0$
 the last line is a one-variable congruence test using the
 fourth Hadamard coordinate of $z_O$. For $j=0$ use just the
@@ -34522,7 +34538,7 @@ the remaining coordinates respecting their weights, and
 overall sign. Such permutations of the first three coordinates
 just permute the four rows of $F$. The signed degree search is
 unchanged since all orders of $x$ and both overall signs of $Q$
-are tried. The procedure in \texttt{relabel.cpp} keeps $561$
+are tried. The procedure in \WGTfile{verification/dimension/p7/relabel.cpp}{\texttt{relabel.cpp}} keeps $561$
 representatives, possibly retaining some equivalent ones.
 For a summand with only one top coordinate there are at most
 four other coordinates by the corresponding row bound.
@@ -34551,7 +34567,7 @@ step. The pivot itself can also be checked when the
 actual degree is assigned.
 
 In the three cases, the counts of complete degree assignments
-reaching the transport test in \texttt{dyadic.cpp} are
+reaching the transport test in \WGTfile{verification/dimension/p7/dyadic.cpp}{\texttt{dyadic.cpp}} are
 \[
  \begin{array}{c|rrr}
                &p=3&p=5&p=7\\\hline
@@ -34562,7 +34578,7 @@ reaching the transport test in \texttt{dyadic.cpp} are
 \]
 Only case 2 at five admits intersections, $24$ of each of
 the types $(140,2205)$ and $(140,315,315,210)$ in
-\eqref{p6:fivecases}. The check in \texttt{check.py} compares
+\eqref{p6:fivecases}. The check in \WGTfile{verification/dimension/p7/check.py}{\texttt{check.py}} compares
 the actions after restoring unsigned coordinates and summing
 columns at repeated degrees. This proves the lemma.
 \end{proof}
@@ -35240,9 +35256,9 @@ The two moduli $256,27$ in the elimination for
 ordering conventions of the preceding test.
 
 \paragraph{Numerical results and the remaining norm.}
-The three programs in \path{seven/} have the same names
+The three programs in \WGTdir{verification/dimension/seven}{\path{seven/}} have the same names
 and use the same input and output conventions as the
-first three programs in \path{degree18/}. In order of
+first three programs in \WGTdir{verification/dimension/degree18}{\path{degree18/}}. In order of
 the number of marked orbits from one to twelve, the
 numbers of marked squares are
 \[
@@ -35328,7 +35344,7 @@ sets $F_+,F_-$. Its norm and row bounds use
 Lemma~\ref{next:half} at $a=4$, transport at three and five,
 and the fact that the proper three-free members of $P\cap Q$
 are even and have positive sign. The printed conditions and
-the calculation in \texttt{positive9.py} are therefore
+the calculation in \WGTfile{verification/dimension/positive9.py}{\texttt{positive9.py}} are therefore
 unchanged, yielding the same contradiction.
 \end{proof}
 
@@ -36228,7 +36244,7 @@ are still three-free with degrees $2^j5^k$ for
 $1\le j\le3$, $1\le k\le3$, and all odd degrees are
 still among $3^j5^k$ for $1\le j,k\le3$.
 Thus the same signed lists and the same check
-in \texttt{ordinary-seventy.py} give a contradiction.
+in \WGTfile{verification/dimension/ordinary-seventy.py}{\texttt{ordinary-seventy.py}} give a contradiction.
 
 There is therefore a degree $36$ in $N$. If all such
 positions had $5\mid K_{0F}$, the neutral vacuum norm
@@ -38429,7 +38445,7 @@ constant height two.
 \begin{proof}
 By Lemma~\ref{twelve:mixed-min}, it suffices to
 exclude minimum one. We give the finite calculation
-in detail. It is reproduced by \path{transfer/run.py}
+in detail. It is reproduced by \WGTfile{verification/dimension/transfer/run.py}{\path{transfer/run.py}}
 in the verification files. All matrix searches use
 integer arithmetic.
 
@@ -38672,7 +38688,7 @@ values on marks and imposing the witness restrictions,
 maps injectively to its marked coordinates.
 \end{lemma}
 \begin{proof}
-The calculation uses \path{twelve-hom.py} with integer
+The calculation uses \WGTfile{verification/dimension/twelve-hom.py}{\path{twelve-hom.py}} with integer
 arithmetic and linear equations over prime fields.
 We describe the tests for reproducibility.
 \begin{enumerate}
@@ -39014,7 +39030,7 @@ the complementary column, and $(Ma)_J=-36$,
 $(Ma)_A=36$ in the local signs. All these matrix facts
 follow by substitution in the list of
 Lemma~\ref{twelve:hlist}, as checked in \texttt{verify}
-of \path{twelve-hom.py}.
+of \WGTfile{verification/dimension/twelve-hom.py}{\path{twelve-hom.py}}.
 
 Each member of $D_\nu$ has a witness in its dyadic
 block. In fact both signs must occur in the proof of
@@ -39148,7 +39164,7 @@ Finally with $B=K_{00}$ the two vacuum equations are
 
 \paragraph{A finite calculation.}
 The remaining matrix calculation is supplied in
-\path{twelve-type-I.py}. Use $c=1$ for the first dyadic
+\WGTfile{verification/dimension/twelve-type-I.py}{\path{twelve-type-I.py}}. Use $c=1$ for the first dyadic
 spectrum and $c=0$ for the second. The vacuum estimate is
 \[
  (B-8c)^2+16\sum_i r_i(p_i^2+2q_i^2)
@@ -39945,7 +39961,7 @@ at heights zero, one or two. The dyadic divisibilities
 and vacuum estimates are unchanged.
 
 
-Use the second run in \path{transfer/run.py}. Starting
+Use the second run in \WGTfile{verification/dimension/transfer/run.py}{\path{transfer/run.py}}. Starting
 with the same $228\,511$ assignments, impose the same
 higher-phase condition, then \eqref{twelve:uniform-test}.
 For the latter test all nonzero entries of $CD$ must be
@@ -40292,15 +40308,15 @@ marked parts of the unmarked columns are constant.
 \end{lemma}
 \begin{proof}
 We give the complete calculation. It is implemented
-in \path{twelve-targets.py} and \path{twelve-targets.cpp}.
+in \WGTfile{verification/dimension/twelve-targets.py}{\path{twelve-targets.py}} and \WGTfile{verification/dimension/twelve-targets.cpp}{\path{twelve-targets.cpp}}.
 By Lemma~\ref{twelve:mixed-min} the possible ternary
 minima are one and two. In the latter case the block
 is homogeneous and its neutral matrix is invertible
 by Proposition~\ref{twelve:nonsingular}. Use exactly the
-$363$ full-rank lists of \path{twelve-hom.py}, before
+$363$ full-rank lists of \WGTfile{verification/dimension/twelve-hom.py}{\path{twelve-hom.py}}, before
 any restrictions involving witnesses. In the mixed
 case use the initial $222\,572+5\,939$ assignments
-of \path{transfer/run.py} as in the proof of
+of \WGTfile{verification/dimension/transfer/run.py}{\path{transfer/run.py}} as in the proof of
 Lemma~\ref{twelve:mixed-full}. None of these initial
 assignments uses a lower bound on the dyadic minima
 of the witnesses.
@@ -41162,7 +41178,7 @@ $108,216$ by Lemma~\ref{twelve:paired}. Now use
 
 \paragraph{Neutral entries and totals.}
 We spell out the small integer enumeration, implemented in
-\path{twelve-shape-four.py}. Take $o=0$ if $w=0$, otherwise
+\WGTfile{verification/dimension/twelve-shape-four.py}{\path{twelve-shape-four.py}}. Take $o=0$ if $w=0$, otherwise
 take the lower bound $o=5$ for $o_*$. At the $\ell$ positions
 of degree $36$ in $u,z$ write
 \[
@@ -41619,7 +41635,7 @@ twists trivial, of degree $24,48$ or $96$.
 \end{theorem}
 \begin{proof}
 We give the small additional check on the $363$ full-rank
-lists in \texttt{twelve-hom.py}. No assumption concerning
+lists in \WGTfile{verification/dimension/twelve-hom.py}{\texttt{twelve-hom.py}}. No assumption concerning
 dyadic minima of witnesses is used. Recall that in signed
 coordinates the neutral matrix of $L/9$ on $B$ is $M$.
 Test
@@ -41671,7 +41687,7 @@ positions occur at exactly the negative or positive
 phase, respectively. For $e=1,4$ each remaining list
 has some neutral $a_i$ prime to five with $(Ma)_i=0$
 on reduction, and both active phases have five-free
-labels. The check in \texttt{twelve-coverage.py} uses
+labels. The check in \WGTfile{verification/dimension/twelve-coverage.py}{\texttt{twelve-coverage.py}} uses
 only these substitutions and linear equations.
 
 By Lemma~\ref{twelve:meet}, the phases found on $B$
@@ -41838,7 +41854,7 @@ labels just obtained. By Proposition~\ref{twelve:only-seven}
 it is homogeneous with $M^2=9I$. We claim that the five-free
 positions of $\mathcal B$ meeting $U\cup A$ are all in $U$
 or all in $A$. Here are the details of the short check
-in \path{twelve-shape-three-local.py}. In the notation of
+in \WGTfile{verification/dimension/twelve-shape-three-local.py}{\path{twelve-shape-three-local.py}}. In the notation of
 Theorem~\ref{twelve:uniform-split}, retain every full-rank
 list satisfying $(Ma)_j\in\{0,e a_j\}$ and having a
 $a_j=4$ with $(Ma)_j\ne0$, where $e=\gamma/27$ with the
@@ -42348,14 +42364,14 @@ one has $\gamma^2=1$ in Theorem~\ref{twelve:compulsory}.
 \end{theorem}
 \begin{proof}
 Suppose $\gamma^2=-1$, so $e=1$ or $4$ at five.
-First retain the lists of \path{twelve-hom.py} in which
+First retain the lists of \WGTfile{verification/dimension/twelve-hom.py}{\path{twelve-hom.py}} in which
 every entry of $Ma$ is zero or $e a_i$ at five and
 $J$, its support, has a member with $a_i=4$.
 As in Theorem~\ref{twelve:uniform-split} these are
 $50$ and $54$ lists respectively. On \emph{all} these
 lists $a^{\rm all}$ has no entry divisible by five,
 and \eqref{twelve:phase-line} holds. The short check
-in \path{twelve-phase.py} solves the homogeneous
+in \WGTfile{verification/dimension/twelve-phase.py}{\path{twelve-phase.py}} solves the homogeneous
 equations on $J$ over $\mathbb F_5$ and counts four
 nonzero solutions in every case.
 
@@ -42409,7 +42425,7 @@ At least one coordinate with $a_i=4$, $i\in J$,
 has $x_i\ne0$ by criticality of $H$.
 
 The resulting linear system is the second check in
-\path{twelve-phase.py}. On each neutral row with $a_i=4$
+\WGTfile{verification/dimension/twelve-phase.py}{\path{twelve-phase.py}}. On each neutral row with $a_i=4$
 impose $e(Mx)_i=9x_i$, since either $i\in P$ or both
 vectors vanish there, and $2/(9\gamma)=9/e$ at five.
 On neutral rows with $a_i\ne4,-8$ impose
@@ -42551,7 +42567,7 @@ respectively have the property that every five-free neutral
 position is in the support of $Ma$ on reduction, as
 required by $EFd\equiv d_U+d_A$. All these $150$ lists have
 even neutral degrees. This is also checked
-in \path{twelve-negative.py}. The blocks for $H$ and
+in \WGTfile{verification/dimension/twelve-negative.py}{\path{twelve-negative.py}}. The blocks for $H$ and
 the contacts in $A$ are disjoint by the same proposition.
 The single $+2$ at $H$ contributes $72$, so by
 \eqref{twelve:negative-piece} at least one more even
@@ -43289,7 +43305,7 @@ trace is fixed by $\tau$, hence rational by the orbit
 condition. Its modulus is less than five, but it must be
 congruent to five modulo ten, a contradiction.
 
-The enumeration in \path{twelve-combine72.py} tests the
+The enumeration in \WGTfile{verification/dimension/twelve-combine72.py}{\path{twelve-combine72.py}} tests the
 two equations and the two divisibilities on $P$, with
 marked entries of dyadic height at most two and the
 last two pairs unordered. There are twelve rows, seven
@@ -43379,8 +43395,8 @@ We can moreover discard any list having a neutral
 singleton of degree $18$. This is impossible by
 Theorem~\ref{eighteen:second}.
 
-Here are the counts in \path{twelve-neutral-six.py} on
-the $363$ full-rank lists of \path{twelve-hom.py}.
+Here are the counts in \WGTfile{verification/dimension/twelve-neutral-six.py}{\path{twelve-neutral-six.py}} on
+the $363$ full-rank lists of \WGTfile{verification/dimension/twelve-hom.py}{\path{twelve-hom.py}}.
 In the second test one only needs $x_i\ne0$ at some
 neutral orbit with $a_i=4$. The tests are cumulative.
 \[
@@ -43558,8 +43574,8 @@ We detail the finite local calculation and then give the
 elimination using the dyadic neutral compression.
 
 \paragraph{Signed data.}
-The file \path{twelve-graph.py} starts with the $24+30$ lists
-of \path{twelve-neutral-six.py}. In the local orientation,
+The file \WGTfile{verification/dimension/twelve-graph.py}{\path{twelve-graph.py}} starts with the $24+30$ lists
+of \WGTfile{verification/dimension/twelve-neutral-six.py}{\path{twelve-neutral-six.py}}. In the local orientation,
 write $C$ for the signed $L/9$ as before. The neutral orbit
 weights are $m=(1,2^4)$ or $m=(2^6)$. Every list has $27$
 positions. The entries of $C$ are third roots of unity.
@@ -43833,7 +43849,7 @@ In each of the cases with nine vertices in rows one and two
 of the calculation, there is an active vertex requiring a
 witness that meets $B$ at dyadic height two, for which every
 automorphism in the graph test preserves its $\tau$-orbit.
-This last check is included in \path{twelve-graph.py}.
+This last check is included in \WGTfile{verification/dimension/twelve-graph.py}{\path{twelve-graph.py}}.
 Its witness must therefore have degree $72$ by
 Lemma~\ref{twelve:odd-graph}. Apply
 Theorem~\ref{twelve:compulsory} and its proof.
@@ -43992,7 +44008,7 @@ $U'$ is stable under $\tau$ by its definition and the
 witnesses come in pairs. This proves the claim, which
 is also preserved by the field projection.
 
-The check in \path{twelve-nine.py} takes the $448$ cases
+The check in \WGTfile{verification/dimension/twelve-nine.py}{\path{twelve-nine.py}} takes the $448$ cases
 with nine vertices from rows one and two of the preceding
 calculation. The indicated active vertex is unique up to
 $\tau$. The displayed equation excludes $400$, leaving
@@ -44204,8 +44220,8 @@ its pair.
 \paragraph{The local calculation.}
 We detail which parts of the computation in the proof of
 Theorem~\ref{twelve:principal-marks} apply here. The file
-\path{twelve-uniform-graph.py} uses the routines of
-\path{twelve-graph.py} and \path{twelve-hom.py}.
+\WGTfile{verification/dimension/continuation/twelve/twelve-uniform-graph.py}{\path{twelve-uniform-graph.py}} uses the routines of
+\WGTfile{verification/dimension/twelve-graph.py}{\path{twelve-graph.py}} and \WGTfile{verification/dimension/twelve-hom.py}{\path{twelve-hom.py}}.
 A mark is a member of $P\cap B$. The $24+30$ lists in
 Theorem~\ref{twelve:neutral-count-result} give the following
 data, with $n$ the number of neutral orbits.
@@ -44598,7 +44614,7 @@ must contain a degree prime to three, by the intersection
 just proved.
 
 \paragraph{Finite lists.}
-The calculation in \texttt{isolate.py} takes all divisors
+The calculation in \WGTfile{verification/dimension/common48/isolate.py}{\texttt{isolate.py}} takes all divisors
 $d>1$ of $4m$ subject to the stated exclusions, tries
 $-8\le k\le8$, and forms multisets in increasing order of
 $(mk^2-\tau kd,d,k)$ summing in the first coordinate to
@@ -44833,7 +44849,7 @@ two sign vectors, which is $2(2-a-b)$.
 
 \paragraph{The two finite checks.}
 For clarity we give all loops, also implemented in
-\texttt{pure.py}. Try $h=\pm p$, $a=0,2$, the indicated
+\WGTfile{verification/dimension/common48/pure.py}{\texttt{pure.py}}. Try $h=\pm p$, $a=0,2$, the indicated
 $c$, and all signed even $p$-free divisors $y$ of $4m$
 excluding absolute values
 \[
@@ -45133,7 +45149,7 @@ is annihilated by $C$. Thus the columns of $LG$ are integral
 combinations of the columns of $U$. Appending them to $U$
 cannot change the gcd of minors of any fixed order $1,2,3$.
 None of the $34$ cases passes this test. These computations
-are included in \texttt{seven.py}, using the principal minors
+are included in \WGTfile{verification/dimension/common48/seven.py}{\texttt{seven.py}}, using the principal minors
 for each positive semidefiniteness condition and adding one
 column at a time in the multiset step.
 \end{proof}
@@ -45373,7 +45389,7 @@ the proof of the high bound. Now apply the signed degree
 calculation of \eqref{four:jointdeg}, using
 $u^{\mathsf t}T_pd=p s\operatorname{sgn}(k)D_H$ and
 $p^2 D_H\mid u^{\mathsf t}d$. The loops and counts are
-in \texttt{low.py}.
+in \WGTfile{verification/dimension/common48/low.py}{\texttt{low.py}}.
 
 \paragraph{Degree $252$.}
 In all three surviving pairs, $S_7$ consists of two
@@ -45556,7 +45572,7 @@ $-4-10\cdot120-4\cdot63$ is divisible by $49$.
 This excludes the high neutral orbit. The remaining
 assertion follows by transport against $d_{P_7}$ as above.
 The degree and subset tests are included in
-\texttt{joint5.py}.
+\WGTfile{verification/dimension/common48/joint5.py}{\texttt{joint5.py}}.
 \end{proof}
 
 \begin{lemma}\label{o8:jointfull}
@@ -45699,7 +45715,7 @@ are
 The last line uses transport at two and three.
 Taking $2v_i^2\le G_{ii}$ gives no possibilities.
 All orbit matrix and last row tests are included in
-\texttt{common.py}. This proves the theorem.
+\WGTfile{verification/dimension/common48/common.py}{\texttt{common.py}}. This proves the theorem.
 \end{proof}
 
 \subsection{The ternary comparison at dyadic valuation eight}
@@ -46054,7 +46070,7 @@ For $f=8$ use multiplicities $(1,1,1,1,2,2)$ in the matrix
 products and set the mutual pair entry to zero. The counts
 are $1,15,6$ respectively, exactly the permutations and
 sign normalizations of the first three displayed shapes.
-The loops are recorded in \texttt{forms.py}.
+The loops are recorded in \WGTfile{verification/dimension/degree144/forms.py}{\texttt{forms.py}}.
 In case two the degree assertions follow from $r=Lz$
 and \eqref{o8:r2gram}. In case three the Gram matrices on the
 first four columns give the negative rows $b^{\mathsf t}$
@@ -46197,7 +46213,7 @@ nonzero contribution modulo $35$ must come from a
 homogeneous ternary block of valuation one, by
 Lemma~\ref{o8:nonmin}. We describe the complete small
 calculation with these blocks. The code is in
-\texttt{rank8.py}.
+\WGTfile{verification/dimension/degree144/rank8.py}{\texttt{rank8.py}}.
 
 Use the ternary signs of Lemma~\ref{four:hom-shapes}, with
 neutral degrees $3h_i$. The intersection $R$ is a nonempty
@@ -46420,7 +46436,7 @@ Every nonunit of $P\cap T$ has degree divisible by $35$
 and $v$ is integral by the ternary residue argument above.
 
 \paragraph{Paired lists.}
-The last loop of \texttt{rank8.py} uses the local records
+The last loop of \WGTfile{verification/dimension/degree144/rank8.py}{\texttt{rank8.py}} uses the local records
 with $(4,28,8)$ to list for each higher $r_i$ the possible
 partner $r'_j=3\epsilon h_j/4$ on $I'$ and the residue of
 $b_i/9$ modulo sixteen. Take the two signed lists of length
@@ -46510,7 +46526,7 @@ on $F$. If $F$ is exceptional then $\|\ell_F\|^2\ge8$.
 \end{lemma}
 \begin{proof}
 We give a finite calculation on at most ten neutral
-coordinates. The files \texttt{r16.py} and \texttt{r16.cpp}
+coordinates. The files \WGTfile{verification/dimension/degree144/r16.py}{\texttt{r16.py}} and \WGTfile{verification/dimension/degree144/r16.cpp}{\texttt{r16.cpp}}
 record it. Use the signs of Lemma~\ref{o8:sixteen} and
 take all entries of $r=d/4$ there from the signed divisors
 of $11\,025$ of magnitude greater than one. Take the active
@@ -46644,7 +46660,7 @@ two congruences there. The squared vacuum bound
 $(k-3)^2+j^2\le34$ uses $I_3,S_5$. If $9I-R$ is singular,
 test $9\mid x+dy$ on the primitive vector proportional to
 $(j,9-k)$. There are no solutions, as also checked in
-\texttt{spectral.py}.
+\WGTfile{verification/dimension/degree144/spectral.py}{\texttt{spectral.py}}.
 
 \subsection{Neutral high positions at the larger primes}
 
@@ -46869,7 +46885,7 @@ Retain
 \]
 by the spectral interval of \(C_5\).
 No tuple satisfies both congruences. Both short
-calculations are recorded in \texttt{mixed/high.py}.
+calculations are recorded in \WGTfile{verification/dimension/degree144/mixed/high.py}{\texttt{mixed/high.py}}.
 \end{proof}
 
 \subsection{A ternary transfer at degree one hundred forty-four}
@@ -47755,9 +47771,9 @@ are
  \text{after the test at three}&0 .
  \end{array}
 \]
-Run \texttt{mixed/check.py} for both calculations,
-using the files \texttt{matrix.py}, \texttt{six.cpp}
-and \texttt{eight.cpp} in that directory.
+Run \WGTfile{verification/dimension/degree144/mixed/check.py}{\texttt{mixed/check.py}} for both calculations,
+using the files \WGTfile{verification/dimension/degree144/mixed/matrix.py}{\texttt{matrix.py}}, \WGTfile{verification/dimension/degree144/mixed/six.cpp}{\texttt{six.cpp}}
+and \WGTfile{verification/dimension/degree144/mixed/eight.cpp}{\texttt{eight.cpp}} in that directory.
 \end{proof}
 
 \begin{corollary}\label{o8:stablesplit}
@@ -48343,9 +48359,9 @@ In signed coordinates one may take
 \(\epsilon_i\equiv r_i/3\bmod3\), which changes both
 signs in the congruence by a common factor.
 No pair passes. The calculation is in
-\texttt{mixed/pairs.py}, using \texttt{saturated.py},
-\texttt{single.cpp}, \texttt{complete.cpp} and
-\texttt{join.cpp} in that directory.
+\WGTfile{verification/dimension/degree144/mixed/pairs.py}{\texttt{mixed/pairs.py}}, using \WGTfile{verification/dimension/degree144/mixed/saturated.py}{\texttt{saturated.py}},
+\WGTfile{verification/dimension/degree144/mixed/single.cpp}{\texttt{single.cpp}}, \WGTfile{verification/dimension/degree144/mixed/complete.cpp}{\texttt{complete.cpp}} and
+\WGTfile{verification/dimension/degree144/mixed/join.cpp}{\texttt{join.cpp}} in that directory.
 \end{proof}
 
 \subsection{The local test at three for a common degree of 144}
@@ -48684,7 +48700,7 @@ The sum of these bounds in each row, repeating each
 column $M_j$ times, must be at most $p^2$.
 
 \paragraph{Enumeration.}
-The loops in \texttt{defect.py} take all $\sigma\ne0$ and
+The loops in \WGTfile{verification/dimension/degree144/defect.py}{\texttt{defect.py}} take all $\sigma\ne0$ and
 all signed residues of the $h_i$ as specified above.
 For the neutral square take the orbit types
 $(M_i,h_i\bmod p,B_{ii})$ in nondecreasing lexicographic
@@ -48841,8 +48857,8 @@ nonzero ratios \((v_p)_i/h_i\) are
  7&475&-1,1,7
  \end{array}
 \]
-These tests are in \texttt{scalars.py} using
-\texttt{defect.py}. Since \(E_p h\equiv-v_p\bmod q\),
+These tests are in \WGTfile{verification/dimension/degree144/scalars.py}{\texttt{scalars.py}} using
+\WGTfile{verification/dimension/degree144/defect.py}{\texttt{defect.py}}. Since \(E_p h\equiv-v_p\bmod q\),
 we have \(v_p=-E_p h\) exactly at both primes.
 Now
 \(\kappa=Q_p v_q/p^2=-E_q v_p=E_q E_p h\).
@@ -48945,7 +48961,7 @@ Form multisets of the pairs with positive term and the
 indicated total. At \(s\) take all nonempty sublists of
 pairs of degree prime to \(s\) for \(I_s\).
 Equivalently, keep the maximum weight for each attained
-residue, as done in \texttt{scalars.py}.
+residue, as done in \WGTfile{verification/dimension/degree144/scalars.py}{\texttt{scalars.py}}.
 
 For \(m'=2205,\tau=1\), \(\eta=-1\) and
 \(\alpha_7=7\). By \eqref{o8:scalarvac} at seven we have
@@ -49040,7 +49056,7 @@ On \(I_5\) it remains to test
 \]
 For the sublists \(I_5\) surviving the earlier tests
 with \(24(25+w_5)\ge800\), trying the integers
-\(-5\le a_i\le5\) in \texttt{scalars.py} gives no
+\(-5\le a_i\le5\) in \WGTfile{verification/dimension/degree144/scalars.py}{\texttt{scalars.py}} gives no
 solution. This completes the proof.
 \end{proof}
 
@@ -49183,8 +49199,8 @@ that block. For $f=6$ the three signed pair values are again
 $-t,a,-a$ with $a\mid t$, as in the proof of
 Proposition~\ref{o8:local3}, since $3q\mid t/3$.
 
-The computation is recorded in \texttt{larger.py}, reading
-the degree lists from \texttt{r16.cpp} with argument
+The computation is recorded in \WGTfile{verification/dimension/degree144/larger.py}{\texttt{larger.py}}, reading
+the degree lists from \WGTfile{verification/dimension/degree144/r16.cpp}{\texttt{r16.cpp}} with argument
 $315$ or $1575$. For $f=8,10$ in rank sixteen use the same
 degree generation as in Lemma~\ref{o8:large16}.
 In rank sixteen with $f=6$ use positive $t$ divisible by
@@ -49592,7 +49608,7 @@ In particular the third row above is impossible.
 \end{lemma}
 \begin{proof}
 We give the finite comparison in detail. It is implemented
-by the first part of \texttt{active.py}. For each prime
+by the first part of \WGTfile{verification/dimension/degree144/active.py}{\texttt{active.py}}. For each prime
 and each matrix from the preceding subsection take all
 signed $h_i$ with $|h_i|\mid8q$, and impose \eqref{o8:qtest}
 to get $v_p$. Record the possible ratios $(v_p)_i/h_i$ as
@@ -49805,7 +49821,7 @@ $\mu,\lambda_P,\lambda_F,b$. In these lists $b,L_G$
 are integral and $\lambda_P=1$. For each group take all
 multisets of the pairs $(s,L_G)$ with $\sum s=8-f$.
 Then $L=\sum L_G/(8-f)$ by \eqref{o8:xy}.
-The second part of \texttt{active.py} produces $216$
+The second part of \WGTfile{verification/dimension/degree144/active.py}{\texttt{active.py}} produces $216$
 distinct tuples
 \begin{equation}\label{o8:commonparams}
                       (f,e,\mu,\lambda_F,b,x_0,2L),
@@ -49830,16 +49846,16 @@ in one through a $C_*$ position it is $252$.
 The following tests finish the calculation.
 
 \paragraph{Degree and orbit choices.}
-Use the matrices at five from \texttt{defect.py} and choose
+Use the matrices at five from \WGTfile{verification/dimension/degree144/defect.py}{\texttt{defect.py}} and choose
 a distinguished orbit $j$ with prescribed absolute value
 as above, its sign being determined by the residue. The
 degree generation in \eqref{o8:qtest} still applies,
 now with $a=5$. If $j$ is a row of $U$, its value
 determines one of the unknown neutral entries by
-$h_j=-(U h_N)_j$. The input of \texttt{contact.cpp} is
+$h_j=-(U h_N)_j$. The input of \WGTfile{verification/dimension/degree144/contact.cpp}{\texttt{contact.cpp}} is
 the list of \eqref{o8:commonparams}, the allowed values
 of $h_i$ by residue, and the matrices with each possible
-distinguished orbit, generated by \texttt{active.py}.
+distinguished orbit, generated by \WGTfile{verification/dimension/degree144/active.py}{\texttt{active.py}}.
 
 One possibility is $s=1$ and $\mu=M_j$. For a $C_*$
 position and $s=2$ use either $\mu=M_j/2$ on one orbit
@@ -49897,7 +49913,7 @@ prime to $21$, by the fifth inertia orbit sizes.
 
 \paragraph{Counts and junction.}
 At $f=4$ impose \eqref{o8:contactfinal} already on the
-block through $B_*$. The counts in \texttt{contact.cpp}
+block through $B_*$. The counts in \WGTfile{verification/dimension/degree144/contact.cpp}{\texttt{contact.cpp}}
 are as follows. The first numerical row counts degree
 assignments with the distinguished orbit before choosing
 $R$. The second counts outputs including the choices of
@@ -49911,7 +49927,7 @@ parameters, $R$ and $T_G$.
 \]
 Group these by \eqref{o8:commonparams}, $|h_j|$, $s$
 and the pair of residues $(N_G\bmod21,N_{3,G}\bmod9)$.
-In \texttt{contact.py} take one block through $B_*$ and
+In \WGTfile{verification/dimension/degree144/contact.py}{\texttt{contact.py}} take one block through $B_*$ and
 at $f=6$ also one with $s=2$ or two with $s=1$ through
 the $C_*$ positions. Use common parameters and impose
 \eqref{o8:contactfinal}. There are just five possibilities.
@@ -49957,8 +49973,8 @@ each degree and odd ratios on the intersection.
 The latter parity holds at the vacuum by $D_3=0$ and
 the principal dyadic residues as in
 Lemma~\ref{o8:parity}. This last test is also in
-\texttt{contact.py}, using the orbit matrices in
-\texttt{larger.py}. The lists of absolute degree parameters
+\WGTfile{verification/dimension/degree144/contact.py}{\texttt{contact.py}}, using the orbit matrices in
+\WGTfile{verification/dimension/degree144/larger.py}{\texttt{larger.py}}. The lists of absolute degree parameters
 $d_i/3$ on the intersection are
 \[
   (5,5,10),(5,20,25)\quad\text{in rank six},\qquad
@@ -50510,7 +50526,7 @@ on their two-part here. For the remaining lists take a
 neutral $i$ outside $R$ with $4\mid h_i$, $16\nmid h_i$,
 and at least one $h_j$ prime to $q$ on $R$. The test
 $3|h_i|/4\in\{3,6\}$ or $35/q\mid h_i$ holds throughout
-(\texttt{spectral.py}, function \texttt{high}).
+(\WGTfile{verification/dimension/degree144/spectral.py}{\texttt{spectral.py}}, function \texttt{high}).
 \end{proof}
 
 \paragraph{A common list of dyadic shapes.}
@@ -50581,9 +50597,9 @@ In the first four items we need only $x=5,25,7,49$ where
 $x$ occurs. Where there is only $t$, require that at
 least one neutral $|r_i|$ belong to that list. These
 are necessary for a type position. This gives $552$
-lists in \texttt{shapelist.py}. In item five there are
-$52\,903$ before filtering, from \texttt{r16.cpp} with
-argument $1$. The following tests are in \texttt{status.cpp}.
+lists in \WGTfile{verification/dimension/degree36/shapelist.py}{\texttt{shapelist.py}}. In item five there are
+$52\,903$ before filtering, from \WGTfile{verification/dimension/degree144/r16.cpp}{\texttt{r16.cpp}} with
+argument $1$. The following tests are in \WGTfile{verification/dimension/degree36/status.cpp}{\texttt{status.cpp}}.
 \begin{enumerate}
 \item Take $A$ to be any subset of the neutral positions
 of degree prime to three, requiring some degree not
@@ -50646,7 +50662,7 @@ has both omissions. A dash means absence.
 \end{array}
 \end{equation}
 The grouping and all the tests on these records below
-are in \texttt{spectral.py} and \texttt{partners.py}.
+are in \WGTfile{verification/dimension/degree144/spectral.py}{\texttt{spectral.py}} and \WGTfile{verification/dimension/degree36/partners.py}{\texttt{partners.py}}.
 
 \subsection{The eight-position blocks in the spectral test}
 
@@ -50826,7 +50842,7 @@ Try both signs for the normalized $\ell$ of the
 spectral calculation and impose this last congruence.
 For each value $\lambda_3=0,2$ and each omission $p$,
 there are fourteen records with signs and replacements
-(\texttt{spectral.py}, function \texttt{anti}).
+(\WGTfile{verification/dimension/degree144/spectral.py}{\texttt{spectral.py}}, function \texttt{anti}).
 
 There is just one neutral coordinate $i$ of degree
 divisible by three. Using its physical sign, the possibilities
@@ -50975,7 +50991,7 @@ using the available active rows as well.
        w_i/(4r_i)\bmod p\quad\text{constant on }A_p .
 \]
 For the first require the specified constant $-1/2$.
-The counts in \texttt{negative.py} are as follows, with
+The counts in \WGTfile{verification/dimension/degree36/negative.py}{\texttt{negative.py}} are as follows, with
 all other shapes absent.
 \[
 \begin{array}{l|rrr}
@@ -51541,7 +51557,7 @@ $z_j\in r_j\mathbb Z$ and the common residue at three.
 The congruence forces equality.
 
 There are two short integer tests left, given in
-\path{negative48.py}. Take signed divisors of $19\,600$
+\WGTfile{verification/dimension/negative48.py}{\path{negative48.py}}. Take signed divisors of $19\,600$
 of magnitude at least four, congruent to one modulo three.
 In the four-singleton shape take a nondecreasing quadruple
 of divisors of the active parameter $t$ with sum $t$.
@@ -51780,7 +51796,7 @@ members of $P$ one has
 \begin{proof}
 We repeat the simultaneous comparison in the proof of
 Lemma~\ref{o8:active}, now on $\Omega$ using \eqref{c48:recip}.
-The files \texttt{active.py} and \texttt{defect.py} of the
+The files \WGTfile{verification/dimension/degree144/active.py}{\texttt{active.py}} and \WGTfile{verification/dimension/degree144/defect.py}{\texttt{defect.py}} of the
 degree-$144$ calculation work unchanged. In fact the
 hypotheses for the local enumeration are still $h_i\mid280$,
 with $p\nmid h_i$ and $h_i\mid8q$ on a nonfull $p$-block,
@@ -51814,7 +51830,7 @@ of remaining nonfull lists at the two primes.
 In each case the entries with $u_i\ne0$ are exactly the
 three values $\lvert u_i\rvert=1,2,4$ with \eqref{c48:line}
 and positive $h_i$. This last test and the following
-degree calculation are in \texttt{line48.py}.
+degree calculation are in \WGTfile{verification/dimension/line48.py}{\texttt{line48.py}}.
 \end{proof}
 
 
@@ -52137,7 +52153,7 @@ $M d_B=3d_B-E_3 K_3d_B/3$ and stability under ternary
 inertia. The two sums are integers between zero and four.
 Hence they agree exactly, giving the comparison.
 
-For reproducibility, \texttt{neutral48.py} uses the same
+For reproducibility, \WGTfile{verification/dimension/neutral48.py}{\texttt{neutral48.py}} uses the same
 enumeration at $Y$, allowing factors of five, with
 $|r_Y|=5,25$. At $X$ with $h_X=-1$ the multisets are
 \[
@@ -52850,7 +52866,7 @@ There is no nonzero list of outside minimum valuation one
 in the negative transfer.
 \end{proposition}
 \begin{proof}
-Here are the loops of \texttt{negative/check.py}. Use
+Here are the loops of \WGTfile{verification/dimension/degree72/negative/check.py}{\texttt{negative/check.py}}. Use
 the orbit notation in Proposition~\ref{o8:onetwoprimes}.
 All degree lists are signed. Take \(r_i=a_i\) on minima
 and \(r_i=2h_i\) on high positions, with the same low
@@ -53358,7 +53374,7 @@ We get
      &\le\frac75\left(r(24-r)-\frac8{99}r^2\right).
 \end{align*}
 
-The short loop in \texttt{scalar.py} takes \(r=1,3,\ldots,23\),
+The short loop in \WGTfile{verification/dimension/degree72/scalar.py}{\texttt{scalar.py}} takes \(r=1,3,\ldots,23\),
 \(\eta=\pm1\) and the three remaining scalar choices.
 For each negative choice take integers \(0\le n_p\le(p+1)r/q^2\).
 When both choices are negative try \(0\le t\le48r/35\) and the four
@@ -53422,7 +53438,7 @@ with at least two distinct odd prime factors and
 Impose the two displayed list conditions and try at
 each \(s\) a nonempty sublist of degrees prime to \(s\)
 with the required residue, imposing also \(r^2\le11w_3\).
-The loops are in \texttt{scalar.py}.
+The loops are in \WGTfile{verification/dimension/degree72/scalar.py}{\texttt{scalar.py}}.
 
 In both remaining cases the two scalar choices are
 negative. Put \(v=K_5 b/5\), and let \(Z\) be the fifth-active
@@ -53654,7 +53670,7 @@ between the pairs are \(\omega,\omega^2\) in either order,
 with conjugate rows. One choice of order suffices since
 all \(I\) are tried. Use the basis \(1,\omega\) to check
 integrality and residues, with \(\omega^2=-1-\omega\).
-All these tests are implemented in \texttt{odd.py}.
+All these tests are implemented in \WGTfile{verification/dimension/fourth72/odd.py}{\texttt{odd.py}}.
 
 At minimum one require \(a_{FP}=0\) by \eqref{o8:recip}.
 For the \(368\) local choices, counted over both primes,
@@ -53820,7 +53836,7 @@ Use the lists through the tests on \(U\) in
 Proposition~\ref{o8:rank8}, including the equal-parameter
 three-neutral rank-nine case at both dyadic valuations.
 This gives \(|h_i|=4\) or \(p\mid h_i\)
-(\texttt{exception.py}). The former is excluded.
+(\WGTfile{verification/dimension/fourth72/exception.py}{\texttt{exception.py}}). The former is excluded.
 
 \begin{proposition}\label{o8:fourthone}
 A block \(F\) as above can only occur for \(p=7\).
@@ -53843,8 +53859,8 @@ Also \(m_p=5\) is impossible here, since then
 \eqref{o8:fourthxy}. This proves both conclusions in this case.
 
 For at most six neutral minima we give the entire finite
-test, implemented in \texttt{check\_four.py} and
-\texttt{four.cpp}. The orbit matrices are the same \(1337\)
+test, implemented in \WGTfile{verification/dimension/fourth72/check_four.py}{\texttt{check\_four.py}} and
+\WGTfile{verification/dimension/fourth72/four.cpp}{\texttt{four.cpp}}. The orbit matrices are the same \(1337\)
 as in the first shape test, allowing a single high orbit.
 The matrix bounds of Proposition~\ref{o8:onetwoprimes}
 through the equations for \(A,F_0,R_0\) are independent
@@ -54188,7 +54204,7 @@ tuples over the records. For each tuple take the three
 high pairs independently, imposing the displayed
 divisibilities on both rows of each pair. The resulting
 \(12\,288\) full tuples all fail on the low rows.
-These tests are in \texttt{third.py} and \texttt{third.cpp}.
+These tests are in \WGTfile{verification/dimension/continuation/third/third.py}{\texttt{third.py}} and \WGTfile{verification/dimension/continuation/third/third.cpp}{\texttt{third.cpp}}.
 \end{proof}
 
 \begin{theorem}\label{o8:thirdend}
@@ -54223,7 +54239,7 @@ The two records in the last column are full singletons
 of cost \(25\). To check these statements use the degree
 list and subset of each record, and test
 \((C/4-4I)\ell\equiv0\bmod35\) on the neutral set
-(\texttt{third.py}).
+(\WGTfile{verification/dimension/continuation/third/third.py}{\texttt{third.py}}).
 
 Since \(S_p\) is nonempty, only the first two rows remain.
 Use \(y\) of \eqref{o8:thirdy}. Symmetry of \(K_3\)
@@ -54520,7 +54536,7 @@ of $(d_i,k_i,U_i,L_i)$ on $I$, with multiplicity $n$,
 we must have $s\mid nU_i$. These four quantities are
 constant on each $p$-orbit.
 
-For the short calculation in \texttt{columns48.py}
+For the short calculation in \WGTfile{verification/dimension/columns48.py}{\texttt{columns48.py}}
 take all sublists $I$ from the surviving positive-term
 lists with $p\nmid d_i$, $9\nmid d_i$,
 $\sum k_i d_i\equiv r\bmod p$. Their distinct counts
@@ -54682,7 +54698,7 @@ whole by invariance of $u$.
 Form the multiset of $3\epsilon_i a_i/4$, repeated $w_i$
 times on $I$, retaining only lists constant modulo
 four. There are $30$ distinct lists in
-\texttt{tern48.py}. For $t_2$ the positive dyadic
+\WGTfile{verification/dimension/tern48.py}{\texttt{tern48.py}}. For $t_2$ the positive dyadic
 parameter, take the rank-eight signed neutral degrees
 $r_i$ as in \eqref{o8:eightdata}. Discard full cases
 $p^2\mid t_2$ as before. Require the multiset of
@@ -54782,7 +54798,7 @@ These are exactly the active divisibility, neutral
 divisibility and odd ratio tests of that proof, since
 the signed neutral matrix applied to $a_I$ gives
 $3a_I-fs$. The separate one-orbit and $D$ arguments
-are unchanged. The lists in \texttt{tern48.py} are
+are unchanged. The lists in \WGTfile{verification/dimension/tern48.py}{\texttt{tern48.py}} are
 still $(5,5,10),(5,20,25)$ in rank six and $(5,5,5)$
 in rank nine. None contains a multiple of seven.
 The contradiction to ternary invariance of $x$ at
@@ -54964,7 +54980,7 @@ list before the parity test is $(-5,-20,25,100)$
 with active parameter $100$. No three of its
 $h_i$ have equal parity, contradicting transport
 of $K_3d$ on $P$. This small check is also in
-\texttt{positive48.py}.
+\WGTfile{verification/dimension/positive48.py}{\texttt{positive48.py}}.
 \end{proof}
 
 
@@ -55028,7 +55044,7 @@ same counts, displayed once.
  \end{array}
 \]
 For $s=3$, put $a=-5$ for $p=5$ or $a=7$ for
-$p=7$. The lists in \texttt{positive48.py} are
+$p=7$. The lists in \WGTfile{verification/dimension/positive48.py}{\texttt{positive48.py}} are
 \[
  \begin{array}{c|c|c|c}
    &r&t&I\\\hline
@@ -55399,7 +55415,7 @@ only the line spanned by \(f\), and the squared weights
 sum to at most four.
 
 For clarity, the complete short calculation is in
-\texttt{odd24.py}. Take signed divisors of \(19\,600\) of
+\WGTfile{verification/dimension/continuation/common/odd24.py}{\texttt{odd24.py}}. Take signed divisors of \(19\,600\) of
 magnitude at least four and residue one modulo three as
 neutral parameters and as \(t\) outside case \(L\).
 In \(L\) set a formal parameter \(t=-2r\) for bookkeeping.
@@ -55910,9 +55926,9 @@ is outside \(P\) by Theorem~\ref{o8:twoodd} and is
 ternary-neutral since \(Y\in T\).
 
 \paragraph{Short enumeration.}
-Use \texttt{mixed24.py} with the unmodified
-\texttt{shapelist.py}, \texttt{rank8.py} and
-\texttt{r16.cpp} of the degree-thirty-six computation,
+Use \WGTfile{verification/dimension/continuation/common/mixed24.py}{\texttt{mixed24.py}} with the unmodified
+\WGTfile{verification/dimension/degree36/shapelist.py}{\texttt{shapelist.py}}, \WGTfile{verification/dimension/degree36/rank8.py}{\texttt{rank8.py}} and
+\WGTfile{verification/dimension/degree36/r16.cpp}{\texttt{r16.cpp}} of the degree-thirty-six computation,
 the latter run with argument \(1\). Of the \(53\,455\)
 lists, \(12\,660\) have \(|r_i|\) among \(5,10,20,25,50,100\)
 on some neutral coordinate. Choose a subset \(R_0\)
@@ -56012,8 +56028,8 @@ multiples of \(8\) with multipliers of magnitude at most
 remaining forms take the signed divisors of \(19\,600\)
 of magnitude at least four congruent to one modulo three,
 requiring a parameter \(-8\) and \(35\mid t\).
-The loops in \texttt{positive24.py}, using
-\texttt{odd24.py}, give exactly the displayed lists and
+The loops in \WGTfile{verification/dimension/continuation/common/positive24.py}{\texttt{positive24.py}}, using
+\WGTfile{verification/dimension/continuation/common/odd24.py}{\texttt{odd24.py}}, give exactly the displayed lists and
 one extra triple \((-8,-392,400)\) with \(t=19\,600\).
 An active position of degree \(58\,800\) would be full at
 two, five and seven. Its Hopf column would be supported in
@@ -56151,7 +56167,7 @@ The minimum dyadic valuation in \(H\) is less than two.
 Suppose it is two. Use the signed lists of
 Section~\ref{o8:regspectral}, allowing every parameter
 \(x>1\) dividing \(11\,025\) in the first four items
-and using \texttt{r16.cpp} with argument \(1\) for
+and using \WGTfile{verification/dimension/degree36/r16.cpp}{\texttt{r16.cpp}} with argument \(1\) for
 the last item. These shapes need only the minimum
 condition on \(H\). On the neutral positions marked
 \(Y,Z\) the absolute signed degrees after division by
@@ -56163,7 +56179,7 @@ the off-diagonal entry back to physical signs and allowing
 either \(2\) or \(-2\) for \(B_{XX}\).
 
 Among the \(54\,500\) lists produced by
-\texttt{shapelist.py} with \texttt{records(False)},
+\WGTfile{verification/dimension/degree36/shapelist.py}{\texttt{shapelist.py}} with \texttt{records(False)},
 the counts of ordered choices are
 \[
  \begin{array}{c|rrrr}
@@ -56171,7 +56187,7 @@ the counts of ordered choices are
  \text{choices}&16&16&2&59
  \end{array}
 \]
-as verified in \texttt{positive24.py}. All have
+as verified in \WGTfile{verification/dimension/continuation/common/positive24.py}{\texttt{positive24.py}}. All have
 \(B_{XX}=2\), and each has degree \(12\) or \(36\).
 Thus \(F\) has shape three or four and
 Lemma~\ref{d24:code} applies. In kinds \(28,30\), some
@@ -56359,10 +56375,10 @@ divisibilities by sixteen determine the signs and give
 coming from the third neutral position in shape three.
 In all possibilities for that pair the two degrees have
 a common factor five or seven. To verify this, in the
-\(R\) lists of \texttt{odd24.py} with \(35\mid t\)
+\(R\) lists of \WGTfile{verification/dimension/continuation/common/odd24.py}{\texttt{odd24.py}} with \(35\mid t\)
 take one parameter \(x\) with \(|x|=8b\) and two others
 \(y,z'\) with \(4\nmid y,\ y+z'\equiv8\bmod16\).
-The test in \texttt{positive24.py} gives
+The test in \WGTfile{verification/dimension/continuation/common/positive24.py}{\texttt{positive24.py}} gives
 \(\gcd(y,z',35)>1\) throughout. Since \(z_i\) is divisible
 by the odd part of \(d_i\), this excludes \(v=-3\).
 For later use the pairs with \(b=7,49\) are
@@ -56434,7 +56450,7 @@ homogeneous forms with \(35\mid t\), take a pair
 of entries with absolute parameters \(2^\beta5^j\)
 and \(2^\beta7^k\), requiring equal magnitudes on
 the rank-one line of \(M\) for the invariant with
-two signs. The loop in \texttt{positive24.py} gives only
+two signs. The loop in \WGTfile{verification/dimension/continuation/common/positive24.py}{\texttt{positive24.py}} gives only
 \(10,-14\) in \(R_3,R_4\). But \(\pm30\pm42\)
 cannot have residue four modulo seven.
 
@@ -56469,7 +56485,7 @@ and a pair of ternary inertia. Its parameters are
 parameter \(t\) divisible by \(35\).
 Indeed \(35\mid t\) follows from the formula for \(h_X\).
 In \(F\) the lists are obtained from
-\texttt{odd24.py} by taking \(-8\) among the parameters
+\WGTfile{verification/dimension/continuation/common/odd24.py}{\texttt{odd24.py}} by taking \(-8\) among the parameters
 and \(35\mid t\). The last pair is absent from both
 principal blocks by Theorem~\ref{d24:nohigh}, and
 \eqref{n48:sum} puts the other two orbits into both.
@@ -56578,7 +56594,7 @@ is invariant under ternary inertia. Thus
 Outside the residue one the entire list of pairs
 is \((x,y)=(a,a)\) for the five displayed numbers \(a\),
 distinct modulo \(35\). This is checked in
-\texttt{triples.py}.
+\WGTfile{verification/dimension/continuation/common/triples.py}{\texttt{triples.py}}.
 
 Suppose now the common residue is one. Then \(35\mid r\)
 and each position of \(U\) has a unique mate in its
@@ -56628,7 +56644,7 @@ Let \(w\) be the common ratio and \(r=|1-w|\).
 Use Lemma~\ref{d24:lists} also for neutral degrees
 \(24\) outside \(U\). Its lists before excluding the
 case \(t=19\,600\) are checked again in
-\texttt{triples.py}.
+\WGTfile{verification/dimension/continuation/common/triples.py}{\texttt{triples.py}}.
 
 If \(w\ne0\), then \(r=5,7,25,49\), respectively.
 Let \(c'\) be the indicator of the three mates of \(A\)
@@ -57197,8 +57213,8 @@ Use the signed dyadic lists in
 Section~\ref{o8:regspectral}, now without the requirement
 of a type position. Take all matrices with neutral
 minimum of magnitude \(3\) in \(u=d/4\).
-This uses \texttt{shapelist.py} with
-\texttt{records(False)} and \texttt{r16.cpp} with
+This uses \WGTfile{verification/dimension/degree36/shapelist.py}{\texttt{shapelist.py}} with
+\texttt{records(False)} and \WGTfile{verification/dimension/degree36/r16.cpp}{\texttt{r16.cpp}} with
 argument \(1\). Keep \((B+2I)u\equiv0\bmod35\) on the
 neutral part with \(B=C/4\), by \eqref{o8:single}
 or the spectral projection identities preceding it.
@@ -57214,7 +57230,7 @@ The numbers of lists at indices \(6,7,17,18,30\) are
 \(1,1,1,8,10\), respectively, with no others. At both
 primes there are \(21\) choices of \(D\) in total,
 all with \((B+2I)u_D\equiv0\bmod q\), proving the claim.
-The loops here and below are in \texttt{scalar24/check.py}.
+The loops here and below are in \WGTfile{verification/dimension/continuation/scalar24/check.py}{\texttt{scalar24/check.py}}.
 
 \paragraph{The neutral congruence and the wild rows.}
 The proof of Lemma~\ref{o8:72compress} now applies with
@@ -57879,8 +57895,8 @@ and weighted symmetry to clear the orbit denominator.
 In all three assignments this would require \(196\mid42\)
 on the orbit of degree \(196\), a contradiction.
 The loops are given in \texttt{continuation/last},
-in \texttt{profiles.py}, \texttt{rows.cpp} and
-\texttt{complete.py}.
+in \WGTfile{verification/dimension/continuation/last/profiles.py}{\texttt{profiles.py}}, \WGTfile{verification/dimension/continuation/last/rows.cpp}{\texttt{rows.cpp}} and
+\WGTfile{verification/dimension/continuation/last/complete.py}{\texttt{complete.py}}.
 \end{proof}
 
 \subsection{The real ordinary table at the fourth multiple}
@@ -58279,7 +58295,7 @@ nonidentity seventh root coincide by rationality of
 the first equation. Eliminating that common value
 gives \eqref{f5:q7sat}.
 
-For completeness \texttt{q7.py} lists these short tests.
+For completeness \WGTfile{verification/dimension/continuation/five/q7.py}{\texttt{q7.py}} lists these short tests.
 On either set \(A,B\) the signed entry for a degree
 \(d\) is uniquely determined as the residue of \(tkd\)
 in \([-3,3]\) by the budget. Take each degree with
@@ -59642,7 +59658,7 @@ the $c_l$ in different rows.
 For $m=1$ use the original partner and largest odd
 degree tests of Proposition~\ref{red:thirtysix} unchanged.
 
-The complete check is in \texttt{thirtysix.py}. Count
+The complete check is in \WGTfile{verification/dimension/continuation/fifteen/thirtysix.py}{\texttt{thirtysix.py}}. Count
 the ordered choices of the degrees and the minus signs
 in the matrix $S$ of that proof, retaining all orders
 within equal fifth valuations. The counts after the first
@@ -59740,7 +59756,7 @@ At the vacuum the corresponding congruence is
       +2\sum_{H\in F}r_H-4\sum_{H\in G}r_H+w\cdot y .
 \]
 
-The short check \texttt{wide.py} takes all ordered
+The short check \WGTfile{verification/dimension/continuation/fifteen/wide.py}{\texttt{wide.py}} takes all ordered
 signed triples \(y_i=\pm3^u5^j\) with \(1\le u\le3\),
 \(1\le j\le8\), at least one \(j\le2\), and partners
 as in Proposition~\ref{f15:first} with exponents at most
@@ -60329,8 +60345,8 @@ $U=\{i\}$ and either $0<|K_{ii}|\gcd(v_i,2)<64$, contradicting
 the required divisibility at $i$, or a completed row already
 fails. Thus no infinite path is discarded without a certificate.
 
-The script \texttt{family6.py} imports the original
-\texttt{dyadic6.py} and reuses the same \texttt{dyadic6.cpp}
+The script \WGTfile{verification/dimension/continuation/three/family6.py}{\texttt{family6.py}} imports the original
+\WGTfile{verification/dimension/dyadic6.py}{\texttt{dyadic6.py}} and reuses the same \WGTfile{verification/dimension/dyadic6.cpp}{\texttt{dyadic6.cpp}}
 enumerator. The counts after the initial choices, at all calls,
 at complete vectors and at the two zero cases are as follows.
 \[
@@ -60426,7 +60442,7 @@ modulo $L$, and test \eqref{eq:q-vac} and \eqref{eq:q-block}.
 The low-degree coin and short-vector tests are unnecessary here.
 
 The counts at initialization and after the two successive pairs of
-sign tests in \texttt{quintic7.py} are
+sign tests in \WGTfile{verification/dimension/continuation/three/quintic7.py}{\texttt{quintic7.py}} are
 \[
  42923,\quad5835,\quad113,\quad17,\quad1 .
 \]
@@ -60587,7 +60603,7 @@ there are both nonpositive.
 \paragraph{Combining the signs.}
 When both signs saturate, $E$ is the same on both sides by
 the higher power count. Also $a_*$ and all $Z_j$ agree
-modulo $T$. The program \texttt{quintic5.py} lists their
+modulo $T$. The program \WGTfile{verification/dimension/continuation/three/quintic5.py}{\texttt{quintic5.py}} lists their
 values for each retained choice and each sign, accepting
 an unsaturated sign without a matching requirement. The counts
 at initialization, after each pass and sign, and after matching
@@ -60663,7 +60679,7 @@ $p^4\equiv1\bmod L$, as required. In the mixed entries of
  \sum m h_j k\equiv s_j k_j(r^{-1}k_0+\sigma)\pmod g .
 \]
 
-The program \texttt{seven257.py} takes all $113$ residues of
+The program \WGTfile{verification/dimension/continuation/three/seven257.py}{\texttt{seven257.py}} takes all $113$ residues of
 the allowed degree parts modulo $T=2800=7L^2$. Indeed
 $2^4(2^{60}-1)$ and $5^2(5^{12}-1)$ are multiples of $T$,
 so $0\le i<64$, $0\le j<14$ suffice.
@@ -60749,7 +60765,7 @@ valuation and the marked degrees. The congruences modulo
 $7,49$ use the prime seven and the complementary column, with
 no need for a prescribed exponent six. Thus the same signed
 degrees, Gram systems and remaining norms suffice. In the
-program \path{seven/fastdeg.cpp}, the upper bound asserted on
+program \WGTfile{verification/dimension/seven/fastdeg.cpp}{\path{seven/fastdeg.cpp}}, the upper bound asserted on
 the partial norm in \texttt{testC} is a check on the output
 of the enumeration with these degree limits. It is never used
 to discard an assignment. The final four norm lines and the
@@ -60814,7 +60830,7 @@ The decisions stabilize at coordinate caps \((27,12,12)\).
 For the congruence in Theorem~\ref{new:sixteen}, on the two
 supports with last prime seven the first admissible exponent
 of the middle prime in a degree is at most four.
-The program \texttt{boxes.py} retains each minimal vector
+The program \WGTfile{verification/dimension/continuation/three/boxes.py}{\texttt{boxes.py}} retains each minimal vector
 not excluded in both table types. An upper bound avoids
 all these vectors if and only if it dominates none of them.
 For maximality, a finite coordinate must be one less than
@@ -60824,7 +60840,7 @@ also after adding one. This gives the displayed lists.
 \end{proof}
 
 \paragraph{Audit at the square bound.}
-Independently, \texttt{boxes.py} records in \texttt{boxes.csv}
+Independently, \WGTfile{verification/dimension/continuation/three/boxes.py}{\texttt{boxes.py}} records in \WGTfile{verification/dimension/continuation/three/boxes.csv}{\texttt{boxes.csv}}
 every three-prime \(M<216000^2\) of minimum exponent five
 or greater, with the two exclusion labels. The largest prime
 is at most nineteen since \((2\cdot3\cdot23)^5>216000^2\).
@@ -61541,7 +61557,7 @@ $10,8,6,4$, yielding just the original exceptional prime five.
 
 The remaining numerical test asks for signed $a,b,c$ with
 $1+a+b+c=0$, omitting $3,s,r$ respectively and each containing
-the other two primes. The script \texttt{dyadic\_caps.py}
+the other two primes. The script \WGTfile{verification/dimension/continuation/many/dyadic_caps.py}{\texttt{dyadic\_caps.py}}
 takes all signed divisors of each bound with these supports.
 In the displayed order of bounds the counts are $4,2,1,0,0,3,0$.
 No $(1+x)/4$ for $x=a,b,c$ is integral with two distinct prime
@@ -61626,7 +61642,7 @@ so applying the same trace bound at $q$ with the prime $t$
 removed gives $q<8(p-3)\le32$.
 
 For completeness we give the finite algorithm used in
-\texttt{odd\_square.py} and \texttt{projection.py}. For each
+\WGTfile{verification/dimension/continuation/many/odd_square.py}{\texttt{odd\_square.py}} and \WGTfile{verification/dimension/continuation/many/projection.py}{\texttt{projection.py}}. For each
 $p$ and divisor $j\mid p-1$ with $p-j\ge3$ use the centered
 residues and costs of Proposition~\ref{red:no4sq}. Write
 $d=c t^a$, $c\mid N$. Take one nonempty layer of terms at
@@ -61682,7 +61698,7 @@ there are automatic, and $B$ has already exceeded every degree.
 All remaining tests depend on $a$ only via its residue modulo
 $p-1$ and the full or nonfull choice.
 
-The verifier \texttt{verify\_odd.py} returns no lists in either
+The verifier \WGTfile{verification/dimension/continuation/many/verify_odd.py}{\texttt{verify\_odd.py}} returns no lists in either
 table for $N=144,216,392$ and the ten possibilities $q<32$.
 For $N=432$ there are $820$ lists before the intersection
 tests, $76$ after the preliminary test and a single list in
@@ -61981,7 +61997,7 @@ These integers satisfy \(z_{m-j}=-z_j\) for \(0<j<m\),
 \(z_j\equiv v_j+3\mathbf1_{j=0}\bmod2\), and the
 matrix has norm at most three.
 
-For completeness, \texttt{family24.py} loops over
+For completeness, \WGTfile{verification/dimension/continuation/families/family24.py}{\texttt{family24.py}} loops over
 \(11\le t\le34,\ t\ne12\) at twist one, and
 \(13\le t\le33\) at the two other twists. It tests
 the restrictions above, using the necessary norm
@@ -62196,7 +62212,7 @@ proved, counting the orbits at a common unsigned degree
 with their actual lengths. As a preliminary test the
 support size must suffice for $\mu(s,9)$ or its even
 part for $\mu(s,18)$. In the program
-\texttt{all\_dyadic.cpp}, one may prepare the support
+\WGTfile{verification/dimension/continuation/many/all_dyadic.cpp}{\texttt{all\_dyadic.cpp}}, one may prepare the support
 triples beforehand by requiring consistency of each of the
 two larger omission sets for at least one prime in the
 list. Both are retested at the actual prime of the pair.
@@ -62230,7 +62246,7 @@ satisfy $2|z|\le r\max_{p\mid z}p^{v_p(z)}$.
 The position is the unique member of $T_r$ and belongs to
 $P_r$ by transport. This contradicts
 Lemma~\ref{new:fixedavoid}. The small checks are in
-\texttt{replacements.py}.
+\WGTfile{verification/dimension/continuation/many/replacements.py}{\texttt{replacements.py}}.
 \end{proof}
 
 \begin{corollary}\label{fam:replace-hereditary}
@@ -62317,7 +62333,7 @@ For $t=17$ we need four equal $U$ and one each of $V,W$,
 with $q=3$ or $5$.
 
 \paragraph{Modular calculation.}
-Here are the complete tests in \texttt{unbounded.py}.
+Here are the complete tests in \WGTfile{verification/dimension/continuation/many/unbounded.py}{\texttt{unbounded.py}}.
 For a period $n$ put
 \[
  i=v_q(t^n-1),\quad j'=v_t(q^n-1),\qquad
@@ -62501,7 +62517,7 @@ Thus Lemma~\ref{fam:contact} with $r^i,r^l\le H$ gives
 $\mu(q,H),\mu(t,H)\le2$, so $q,t\le2H+1$.
 
 Here is the complete modular test in
-\texttt{odd-profile.py}. For each choice of the moving
+\WGTfile{verification/dimension/continuation/many/odd-profile.py}{\texttt{odd-profile.py}}. For each choice of the moving
 position, the signed contribution of an unsigned degree
 $d$ is $h d$ if moving and $2h d$ if fixed, where
 $h=\pm1$ must satisfy $h\equiv-2d\bmod11$ if moving
@@ -62667,7 +62683,7 @@ by $P_5,P_7$ are therefore proper in both profiles.
 
 \paragraph{Modular calculation.}
 The following describes the entire test in
-\texttt{dual57.py}. Use the periods
+\WGTfile{verification/dimension/continuation/many/dual57.py}{\texttt{dual57.py}}. Use the periods
 \[
             36,72,144,720,1440,4320,12960,38880
 \]
@@ -63053,10 +63069,10 @@ triples with two zeros. This is a necessary lower bound
 when positive, since larger $a$ beyond the tested period
 can only increase the last term.
 
-The implementation in \texttt{multiproject.py} uses
-\texttt{odd\_square.py} for the common recursion.
-Running \texttt{verify\_multi.py} on the $155$ chart
-keys in \texttt{manyrules.py} gives $7048$ lists
+The implementation in \WGTfile{verification/dimension/continuation/many/multiproject.py}{\texttt{multiproject.py}} uses
+\WGTfile{verification/dimension/continuation/many/odd_square.py}{\texttt{odd\_square.py}} for the common recursion.
+Running \WGTfile{verification/dimension/continuation/many/verify_multi.py}{\texttt{verify\_multi.py}} on the $155$ chart
+keys in \WGTfile{verification/dimension/continuation/many/manyrules.py}{\texttt{manyrules.py}} gives $7048$ lists
 before the preliminary intersection test, $1805$ after
 it and the $65$ displayed triples across $45$ keys.
 Every odd $N$ has an empty list and so excludes an
@@ -63375,7 +63391,7 @@ to the weight and degree residue at \(s\). Both
 complementary covariance.
 
 \paragraph{A short residue computation.}
-The calculation in \texttt{full.py} takes both primes
+The calculation in \WGTfile{verification/dimension/continuation/families/full.py}{\texttt{full.py}} takes both primes
 from the bounds of Corollary~\ref{d24:family-primes},
 using \(S_s^0\) so that the divisor of \(s-1\) in
 that test may be bounded by twelve and cannot equal
@@ -63856,7 +63872,7 @@ vector, by equality in the unitary bound. Hence
 \(9\mid x^{\mathsf t}Du\) by pairing with \(W_3d\)
 and complementary integrality.
 
-The file \texttt{contact8.py} lists the orbits in increasing
+The file \WGTfile{verification/dimension/continuation/families/contact8.py}{\texttt{contact8.py}} lists the orbits in increasing
 order of \((n_i,v_i,d'_i)\) using the stated bounds.
 It obtains each possible row by the two-entry principal
 bounds and \(((M-6I)^2)_{ii}\le36\), with the stated
@@ -64225,7 +64241,7 @@ Corollary~\ref{core:fivesquare}, and \(\{0,2,3,4\}\)
 at five and seven. At most one zero is allowed. For each
 choice use the actual bound \(m_0\), then
 Lemmas~\ref{new:mixing} and~\ref{new:interprofile}. The
-replay is \texttt{adjoin.py}, using the original routines
+replay is \WGTfile{verification/dimension/continuation/families/adjoin.py}{\texttt{adjoin.py}}, using the original routines
 \texttt{profiles}, \texttt{mixed} and \texttt{intersections}.
 Counts with multiplicity over the exponent choices are
 \[
@@ -64309,7 +64325,7 @@ the other valuations of \(\Delta\).
 Suppose \(B=B_p\mid108\,000=2^53^35^3\).
 Take \(r=2,s=5\) in Lemma~\ref{twelve:cap-bound}.
 Thus \(5\le p<54^2\), where \(p-j\ge3\) gives the lower bound.
-We detail the short calculation in \path{twelve-active-degree.py}.
+We detail the short calculation in \WGTfile{verification/dimension/continuation/twelve/twelve-active-degree.py}{\path{twelve-active-degree.py}}.
 It uses \eqref{red:cost}, \eqref{red:gcd},
 Lemma~\ref{new:mixing} and Lemma~\ref{new:interprofile}.
 
@@ -64433,7 +64449,7 @@ are unchanged. There are \(39\) ordinary and \(22\)
 positive exponent choices. With multiplicity these give
 \(80,24,0\) orbit lists at the respective primes.
 All fail Lemma~\ref{new:mixing}. The verification is
-\texttt{adjoin5.py}.
+\WGTfile{verification/dimension/continuation/families/adjoin5.py}{\texttt{adjoin5.py}}.
 \end{proof}
 
 
@@ -65034,7 +65050,7 @@ Indeed the stabilizer has at most \(L_t\) elements modulo
 We have \(m_3\le26\) and \(m_5 c_5^2\le75^2\)
 by Lemmas~\ref{cube12:ternary} and~\ref{cube12:isolated}.
 The primes \(67\le p\le261\) meeting these two inequalities
-give the following short table, also checked by \path{cube12-pairs.py}.
+give the following short table, also checked by \WGTfile{verification/dimension/continuation/families/cube12-pairs.py}{\path{cube12-pairs.py}}.
 \[
 \begin{array}{c|rr|rr|rr}
 p&m_3&m_5&c_5&m_5c_5^2&c_3&m_3c_3^2\\ \hline
@@ -65631,7 +65647,7 @@ Both coefficients are units at two since the corresponding
 entries of signed $3W$ are cube roots.
 
 The remaining calculation is supplied by
-\path{p11-exceptions.py}. Use the signed alphabet
+\WGTfile{verification/dimension/continuation/sixteen/p11-exceptions.py}{\path{p11-exceptions.py}}. Use the signed alphabet
 $(-2)^a(-5)^b$ with $0\le a\le5$, $0\le b\le3$ and
 $a+b>0$. The rules of Lemma~\ref{p10:block-list} give
 \[
@@ -65732,7 +65748,7 @@ on reduction.
 The remaining positive cost is at most $223$ after
 $I,J$ and the vacuum. Every other proper positive
 five-free position is critical and so falls in
-Lemma~\ref{p11:small-list}. In \path{p11-exceptions.py}
+Lemma~\ref{p11:small-list}. In \WGTfile{verification/dimension/continuation/sixteen/p11-exceptions.py}{\path{p11-exceptions.py}}
 enumerate multisets of at most three rows of that table
 with this cost. Each row can take either overall sign.
 Use a mask on each row for the neutral five-free orbits
@@ -65811,7 +65827,7 @@ if its degree is five-free.
 \begin{proof}
 Use the identical tests of Lemma~\ref{p11:small-list}
 with the new bound on $y^2+2z^2+2t^2$.
-The extended calculation in \path{p11-exceptions.py}
+The extended calculation in \WGTfile{verification/dimension/continuation/sixteen/p11-exceptions.py}{\path{p11-exceptions.py}}
 gives $54$ records including both overall signs.
 The ratio assertion follows from the formulas there.
 \end{proof}
@@ -66284,7 +66300,7 @@ heights. The argument proving evenness of all
 ternary-active degrees therefore applies as well.
 
 Finally use precisely the list calculation
-\path{positive-active.py}. The squared budget on either
+\WGTfile{verification/dimension/positive-active.py}{\path{positive-active.py}}. The squared budget on either
 sign for the vacuum is at most $1024$. On the positive
 side the vacuum itself uses at least one, and on the
 negative side a three-free position uses at least four
@@ -66889,7 +66905,7 @@ a prime dividing $M$. Then $M\nmid (216\,000p)^2$.
 \begin{proof}
 Suppose otherwise. By square-fullness $v_p(\Delta)=2$.
 We give the exact steps of
-\path{sixteen-cap.py}. Put $N=216\,000=2^63^35^3$.
+\WGTfile{verification/dimension/continuation/sixteen/sixteen-cap.py}{\path{sixteen-cap.py}}. Put $N=216\,000=2^63^35^3$.
 Every degree of $P_p$ divides $N$, so $p<54$ by
 Lemma~\ref{twelve:cap-bound} with $r=2,s=5$.
 As $B=B_p$ divides $N$, Theorem~\ref{twelve:cap}
@@ -67659,7 +67675,7 @@ Lemma~\ref{red:ramified}. It remains to require
  27\mid5+2R\pm mY+L',\qquad
  6912\mid 5+2R\pm mY+L-432s
 \]
-with a common sign. The check in \path{ct16.py} gives
+with a common sign. The check in \WGTfile{verification/dimension/continuation/sixteen/ct16.py}{\path{ct16.py}} gives
 \(81,181\) even configurations with \(|u|=Y\) for
 \(\min(t,3)=2,3\), respectively. There are \(352,738\)
 extensions through the first divisibility test and none
@@ -67934,7 +67950,7 @@ Write \(p,d'\) for the two bottom rows. Subtract
 \(\|p\|^2\) from \(2048+32a\). Every remaining position
 in \(I\) has even degree and vacuum entry divisible by
 five, so the result is \(100n\), \(0\le n\le16\).
-The script \path{sole144.py} first lists these arrays
+The script \WGTfile{verification/dimension/continuation/sixteen/sole144.py}{\path{sole144.py}} first lists these arrays
 ordered by the pairs \((t_i,p_i)\), using the entries
 \(32,128c_H+288\) of the Gram matrix and \(9\mid c_H\).
 It gives \(142,336\) choices for \(a=-15,35\), all with
@@ -68084,7 +68100,7 @@ Their total loss is \(75^2n-D'\), bounding the search for
 At zero remaining loss every row has \(f=h\), \(k=0\)
 and \(|q|=75\), equivalent to \(h^2\) unit rows of the
 same sign. None of the ten extensions admits a completion.
-All the calculations are in \path{sole144.py}.
+All the calculations are in \WGTfile{verification/dimension/continuation/sixteen/sole144.py}{\path{sole144.py}}.
 \end{proof}
 
 \begin{theorem}\label{f16:below144}
@@ -68183,7 +68199,7 @@ by equivariance and the equal sizes of corresponding dyadic
 orbits.
 
 \paragraph{The short enumeration.}
-The script \path{many144.py} checks the test at \(1000\)
+The script \WGTfile{verification/dimension/continuation/sixteen/many144.py}{\path{many144.py}} checks the test at \(1000\)
 and lists the partner multisets and the remaining arrays,
 ordering simultaneous pairs \((t_i,p_i)\).
 The three tests give respectively \(1,1497,4\) arrays.
@@ -68292,7 +68308,7 @@ deleting one copy of \(c\) when \(m=4\) are exactly
 \[
                  (-20,4,16),\quad(-32,-8,40),\quad(-80,16,64).
 \]
-The two tests are recorded in \texttt{twenty.py}. In
+The two tests are recorded in \WGTfile{verification/dimension/continuation/sixteen/twenty.py}{\texttt{twenty.py}}. In
 each list \(4r\mid c\) and \(5\mid c\). The two invariants
 are the signed neutral differences.
 When \(L\in P\), transport at \(H\) against \(d_P\)
@@ -68593,7 +68609,7 @@ The same zero for \(t_i\) holds on reduction at five
 without requiring a witness, and at every degree here of
 dyadic valuation six by defect zero.
 
-Here are the short enumeration rules in \path{single72.py}.
+Here are the short enumeration rules in \WGTfile{verification/dimension/continuation/sixteen/single72.py}{\path{single72.py}}.
 Take \(u,v',w,c\) in
 \[
  \{\pm 2^i5^j:0\le i\le6,\ 0\le j\le3,\ i+j>0\}
@@ -68918,7 +68934,7 @@ to \(Y,Z_*\), respectively. Both are strict since
 The interval \([-64,96]\) suffices for multiples of sixteen
 since \(m\le3\).
 
-The test in \path{compressed72.py} has a unique result
+The test in \WGTfile{verification/dimension/continuation/sixteen/compressed72.py}{\path{compressed72.py}} has a unique result
 in the first spectrum and none in the second.
 The result is
 \[
@@ -69000,7 +69016,7 @@ the five-neutral enumeration. That argument applies to
 the specified marked column since all three possible
 degrees have homogeneous ternary blocks, and the
 position has nonzero vacuum entry on reduction at five.
-In \path{single36.py} allow the parameter \(4\) on a
+In \WGTfile{verification/dimension/continuation/sixteen/single36.py}{\path{single36.py}} allow the parameter \(4\) on a
 marked orbit and require at least one such orbit.
 Keep the other mask tests, giving 45 records. No parameter
 divisible by five occurs on the marked positions.
@@ -69230,7 +69246,7 @@ preserving the indicator and its norm.
 In the remaining blocks \(144\) is impossible by the
 height-four bound, and the values of \(v_i\) follow from
 the neutral vacuum bound. We describe the finite check
-in \path{nonunit36.py}. Use the same alphabet as in
+in \WGTfile{verification/dimension/continuation/sixteen/nonunit36.py}{\path{nonunit36.py}}. Use the same alphabet as in
 Lemma~\ref{f16:seventytwo}. Write \(a\) for the list of
 signed neutral degrees divided by nine, \(n_i\) for their
 orbit lengths and \(B\) for the neutral matrix of signed
@@ -69914,7 +69930,7 @@ For $i\in N$ of degree $36$ or $72$,
 \begin{proof}
 First suppose $N$ contains a degree $36$.
 The signed computation for both degrees is recorded
-in \texttt{ratio-masks.py}. Here are the details of the test.
+in \WGTfile{verification/dimension/continuation/sixteen/ratio-masks.py}{\texttt{ratio-masks.py}}. Here are the details of the test.
 Use the neutral matrix $B$ of signed $3W$ on orbit
 indicators in Proposition~\ref{next:projected}, with
 $a=4$ or $-8$ at $i$, $x$ the vector of signed neutral
@@ -70172,7 +70188,7 @@ Lemma~\ref{f16:odd-contact}.
 For shape $9$ the alphabet check gives the same list
 $(a,a,c')$, where $c'/a=-5,25,-125$. Here and in
 the preceding $45$ check one may use
-\path{odd-nine.py}.
+\WGTfile{verification/dimension/continuation/sixteen/odd-nine.py}{\path{odd-nine.py}}.
 In particular all the ratios of degrees to $d_F$
 are odd integers. The marked-pair argument of
 Proposition~\ref{p10:singleton} uses exactly these
@@ -70343,7 +70359,7 @@ and the congruence at three from the ternary block. In
 particular the orbit of \(F\) is even.
 The ternary calculation of that theorem applies with the
 dyadic exponent now through six. For clarity the two
-expanded lists are in \path{low.py}. In rank nine with
+expanded lists are in \WGTfile{verification/dimension/continuation/sixteen/low.py}{\path{low.py}}. In rank nine with
 five neutral positions the remaining triple is still
 \((16,4,4)\), excluded there using the matched active
 degrees \(72\).
@@ -70402,7 +70418,7 @@ The neutral orbits of degree $36$ all have ratio one
 at five, so all belong to $U$ by $WEd\equiv d_U$,
 since every label of this ternary block is dyadically
 neutral. For the finite check one may use
-\texttt{masked(4,1)} in \texttt{ratio-masks.py},
+\texttt{masked(4,1)} in \WGTfile{verification/dimension/continuation/sixteen/ratio-masks.py}{\texttt{ratio-masks.py}},
 retaining exactly the outputs with \texttt{mask[i]} true.
 It uses $\rho_0\sigma_0\equiv1$ by Lemma~\ref{f16:ratios}
 and the odd active label, independently of whether a
@@ -71056,7 +71072,7 @@ For \(p=s+tm\), the two lifts require
 \]
 
 \paragraph{Enumeration.}
-Use \path{rho-three.py} with \path{rho-three.cpp}
+Use \WGTfile{verification/dimension/continuation/sixteen/rho-three.py}{\path{rho-three.py}} with \WGTfile{verification/dimension/continuation/sixteen/rho-three.cpp}{\path{rho-three.cpp}}
 beside it. The first phase uses the same vacuum and row
 budgets as Section~\ref{core:types}, from \(\|B\|\le18\).
 In particular
@@ -71181,7 +71197,7 @@ is dyadically neutral and \(U\) has ternary twist one.
 
 At residues \(1,2,3,4\) respectively, the numbers of
 retained lists are \(12,1,3,0\), as checked by
-\path{ratio36-check.py}. Thus four does not occur.
+\WGTfile{verification/dimension/continuation/sixteen/ratio36-check.py}{\path{ratio36-check.py}}. Thus four does not occur.
 Finally Theorem~\ref{f16:one-no-wild} excludes one.
 \end{proof}
 
@@ -71220,7 +71236,7 @@ at least one active parameter \(c\) as in the argument preceding
 Lemma~\ref{f16:critical}, and the two transport identities
 of Corollary~\ref{f16:odd-uniform}.
 
-More explicitly, on the lists in \path{ratio-masks.py}
+More explicitly, on the lists in \WGTfile{verification/dimension/continuation/sixteen/ratio-masks.py}{\path{ratio-masks.py}}
 with \(a=4,\rho_0=2\), impose membership of the
 marked position in \(U\). On every neutral orbit of
 signed parameter \(b\) prime to five require
@@ -71231,7 +71247,7 @@ signed parameter \(b\) prime to five require
 These follow from \(WEd\equiv 2d_U\) and its
 \(W\)-image, since the block is dyadically neutral.
 Only the single-orbit list remains. These two small
-checks are reproduced in \path{minus-lists.py}.
+checks are reproduced in \WGTfile{verification/dimension/continuation/sixteen/minus-lists.py}{\path{minus-lists.py}}.
 
 Let \(f\) be the indicator of the whole neutral part in
 this ternary block. In all cases \(Tf=-9f\), and
@@ -72070,7 +72086,7 @@ with \(w=1\) and the norm bound six for the circulant.
 It rules out \(13\le n\le20\). Each iteration replaces
 the symmetric circulant by its square and tests the first
 diagonal entry.
-The calculation is in \path{neutral-tail.py}.
+The calculation is in \WGTfile{verification/dimension/continuation/symbolic/neutral-tail.py}{\path{neutral-tail.py}}.
 This proves the theorem.
 \end{proof}
 
@@ -72224,7 +72240,7 @@ Indeed every coupling between two low orbits is
 nonzero by \eqref{core:column}.
 
 \paragraph{Final integer check.}
-The script \path{prime176new.py} enumerates these lists
+The script \WGTfile{verification/dimension/continuation/symbolic/prime176new.py}{\path{prime176new.py}} enumerates these lists
 and tests
 \[
           a+\sum ndk+5wh'\cdot35280\equiv0\pmod p .
@@ -72420,7 +72436,7 @@ the respective row and column. The sum $\sum_i q_i y_i$
 must give the computed residue of $v$ on any row in $I$,
 and must equal $b$ on the orbit of $Y$.
 
-The integer enumeration \path{prime216.py} forms multisets
+The integer enumeration \WGTfile{verification/dimension/continuation/symbolic/prime216.py}{\path{prime216.py}} forms multisets
 of joint orbits with total cost at most $z^2-2$, leaving
 one unit each for the shifted vacuum and $Y$. It tests
 the two columns, then the possible $k,h,b,r$. It next
@@ -72485,8 +72501,8 @@ indicators. This gives \eqref{f16:morecount}.
 
 Run the tests of Theorem~\ref{f16:extra216} with
 \eqref{f16:morecount} on the chosen low positions including
-the vacuum. The script \path{reduce216.py} uses the functions
-in \path{prime216.py}. In the order of the tests there, the
+the vacuum. The script \WGTfile{verification/dimension/continuation/symbolic/reduce216.py}{\path{reduce216.py}} uses the functions
+in \WGTfile{verification/dimension/continuation/symbolic/prime216.py}{\path{prime216.py}}. In the order of the tests there, the
 counts are
 \[
 \begin{array}{c|rr}
@@ -72696,7 +72712,7 @@ Consequently
              mu^2+nv^2\le84(324-(\lambda-9)^2),
              \qquad ru+sv=0 .
 \]
-The short loop \texttt{inner1201} in \path{reduce216.py}
+The short loop \texttt{inner1201} in \WGTfile{verification/dimension/continuation/symbolic/reduce216.py}{\path{reduce216.py}}
 gives twelve choices through the bound on $u,v$, none
 satisfying the last equality.
 
@@ -72782,7 +72798,7 @@ The remaining $24$ entries have sum
 $(-15\delta-E)/3-a$ and residue $\delta$. Their sum
 of squares is minimized when they differ by at most
 three. These are also the last checks in
-\path{reduce216.py}.
+\WGTfile{verification/dimension/continuation/symbolic/reduce216.py}{\path{reduce216.py}}.
 
 Only $E=-9$ is possible. Take a character of order $75$.
 It lies in the kernel of $T$, so its $K_3$-image is
@@ -72894,8 +72910,8 @@ Lemma~\ref{f16:three1001}, we need only handle full
 support and $1009<p\le1120$. The reduction to two
 witnesses in Theorem~\ref{f16:extra1120} still applies,
 since $768<p-1$ and $25(p-1)/64>323$.
-The script \path{lower216.py} imports \path{reduce216.py}
-and \path{prime216.py}, with the same tests as there.
+The script \WGTfile{verification/dimension/continuation/symbolic/lower216.py}{\path{lower216.py}} imports \WGTfile{verification/dimension/continuation/symbolic/reduce216.py}{\path{reduce216.py}}
+and \WGTfile{verification/dimension/continuation/symbolic/prime216.py}{\path{prime216.py}}, with the same tests as there.
 It gives
 \[
 \begin{array}{c|rr}
@@ -72980,8 +72996,8 @@ in the shifted vacuum column. This excludes three primes.
 \paragraph{The two pairings.}
 On four primes use the same notation and reduction as in
 Theorem~\ref{f16:extra1009}. We still have $768<p-1$ and
-$25(p-1)/64>323$. The counts in \path{endpoint216.py},
-which imports \path{lower216.py} and its dependencies,
+$25(p-1)/64>323$. The counts in \WGTfile{verification/dimension/continuation/symbolic/endpoint216.py}{\path{endpoint216.py}},
+which imports \WGTfile{verification/dimension/continuation/symbolic/lower216.py}{\path{lower216.py}} and its dependencies,
 are as follows.
 \[
 \begin{array}{c|rr}
@@ -74222,7 +74238,7 @@ The low pair is allowed only for $q=5$ by
 Lemma~\ref{cube31:third}. The only additional contributions
 are individual positions $d=375\cdot2^u$ for $2\le u\le q-2$.
 
-For reproducibility \texttt{thirtyone.py} runs the remaining
+For reproducibility \WGTfile{verification/dimension/continuation/symbolic/thirtyone.py}{\texttt{thirtyone.py}} runs the remaining
 integer test. It loops over $-9\le A\le27$ with the indicated
 residues, applying \eqref{cube31:eight} when $q=4$.
 For individual positions it uses all $|w|\le18$ and
@@ -74495,7 +74511,7 @@ The same holds on the positive table with \(a\le11\).
 \end{theorem}
 \begin{proof}
 The following elementary divisibility and residue checks are
-reproduced in \path{cube16.py}. Use
+reproduced in \WGTfile{verification/dimension/continuation/symbolic/cube16.py}{\path{cube16.py}}. Use
 Lemmas~\ref{cube12:split}, \ref{cube12:coeff}
 and~\ref{cube12:ternary}, whose proofs are independent of the
 upper bound on \(a\). Every nonunit degree contains at least
@@ -74827,7 +74843,7 @@ budget is at most
 using $b=b_+$ or $b_+-p$ and $\epsilon b>0$.
 At degree $d\mid L$ each position costs at least
 $H(d,c_{L/d})$ since $\ell_i\equiv d/L\bmod p$.
-The small loop in \texttt{full16.py} gives the following
+The small loop in \WGTfile{verification/dimension/continuation/symbolic/full16.py}{\texttt{full16.py}} gives the following
 successive tests over $37\le p\le547$:
 \[
 \begin{array}{l|l}
@@ -75222,7 +75238,7 @@ Thus $\ell_i=[8d_i]_{17}$ and
 $289-b^2-s\ge132$.
 
 Here is the full orbit test, implemented in
-\texttt{final17.py}. For a degree $d=2^a3^b5^c$ dividing
+\WGTfile{verification/dimension/continuation/symbolic/final17.py}{\texttt{final17.py}}. For a degree $d=2^a3^b5^c$ dividing
 $L$ and strictly between $1$ and $L$, require at least
 two prime factors. If either $b$ or $c$ is zero, require
 $a\ge4$, by the crossings at gcd at most eight in
@@ -75542,7 +75558,7 @@ subfield of \(\mathbb Q(\zeta_p)\), hence signs, by
 covariance. In this case \(t_i=s\) throughout.
 
 \paragraph{Replay.}
-The generator \texttt{descent.py} enumerates the positive
+The generator \WGTfile{verification/dimension/continuation/fourth/descent.py}{\texttt{descent.py}} enumerates the positive
 pairs \((n_i,t_i)\) with the above restrictions. For each list
 put \(b_0=(p-1)/2,\ b_1=(p+1)/2\). To enumerate \(F\) fill
 its upper triangle by rows, deriving the lower triangle
@@ -75559,7 +75575,7 @@ by Cauchy--Schwarz. Among future indices with the same
 \(n_j,t_j\) and identical previous column entries, the
 new entries can be sorted by permuting those indices.
 
-The checker \texttt{descent.cpp} implements the recursion
+The checker \WGTfile{verification/dimension/continuation/fourth/descent.cpp}{\texttt{descent.cpp}} implements the recursion
 using \eqref{u4:residues}, with ties in valuation broken
 by increasing index, \(r\) last. After assigning a variable
 of valuation \(h\), every lower-index unassigned variable
@@ -75811,7 +75827,7 @@ same argument, since \(t_0 d_i\equiv t_i\bmod p\) and
 \(\lambda\sum_i n_i u_i^2=p\). Use the same odd parts
 and valuation-zero restriction for the degrees as before.
 
-The replay \texttt{active.py} and \texttt{active.cpp}
+The replay \WGTfile{verification/dimension/continuation/fourth/active.py}{\texttt{active.py}} and \WGTfile{verification/dimension/continuation/fourth/active.cpp}{\texttt{active.cpp}}
 uses the three equations for \(F\) just displayed.
 In the centered row tests for \(X=F-b_0 I\) this changes
 the target to \(-b_0t_i\) and the diagonal cost to
@@ -75911,7 +75927,7 @@ The equation is
 and \(Bz_L\) gives all the degrees under test, with \(r\) in the
 last row if present.
 
-The exact replay \texttt{five.py} reads the two matrix files
+The exact replay \WGTfile{verification/dimension/continuation/fourth/five.py}{\texttt{five.py}} reads the two matrix files
 generated for the preceding theorems. For each support it starts
 at \(-1\le x_i\le1\). Whenever the determinant has the same
 strict sign at all corners, bound each entry of \(Bz_L\) and also
@@ -76071,16 +76087,16 @@ If there is no neutral high orbit, an active high therefore
 gives \(s=\lambda=3\) in Theorem~\ref{u4:low}.
 All the proper neutral degrees have magnitude at least six.
 Apply the active determinant test of Theorem~\ref{u4:five}.
-The \(24\) matrices from \texttt{active.py} give \(240\)
+The \(24\) matrices from \WGTfile{verification/dimension/continuation/fourth/active.py}{\texttt{active.py}} give \(240\)
 supports. Each has strict common determinant sign at all corners
 and some proper degree bounded in absolute value below six.
 If there is a neutral high orbit of size \(s>1\), the proof in
 Theorem~\ref{u4:five} again gives \(|r|\ge6\), since \(k\le2\).
-Use \texttt{descent.py} and the first determinant test, for
+Use \WGTfile{verification/dimension/continuation/fourth/descent.py}{\texttt{descent.py}} and the first determinant test, for
 \(c\). The \(10\) matrices give \(52\) supports, all with strict
 common determinant sign and no integer in the interval for \(c\).
-These counts are reproduced by \texttt{seven.py} with the
-same two input files and the exact corner routine of \texttt{five.py}.
+These counts are reproduced by \WGTfile{verification/dimension/continuation/fourth/seven.py}{\texttt{seven.py}} with the
+same two input files and the exact corner routine of \WGTfile{verification/dimension/continuation/fourth/five.py}{\texttt{five.py}}.
 
 We are left with a neutral high singleton, with mean \(u'\)
 and \(k'=u'_0\) in the notation of Lemma~\ref{u4:saturation}.
@@ -76111,7 +76127,7 @@ notation \(K=49W\) for the local matrix on the entire principal
 block. On that block \(Kz=d,\ Kd=7^4z\), since \(z\) is
 invariant under seventh inertia. Here \(z\) vanishes off the
 neutral indices. The matrices used below are those of
-\texttt{descent.py}. As in Theorem~\ref{u4:five}, the restrictions
+\WGTfile{verification/dimension/continuation/fourth/descent.py}{\texttt{descent.py}}. As in Theorem~\ref{u4:five}, the restrictions
 in this enumeration before the degree recursion do not need
 a bound on the other primes.
 
@@ -76218,7 +76234,7 @@ of seventh inertia orbits by covariance.
 Suppose the neutral high singleton is accompanied by seven
 neutral low singletons, with $u_i=1$ in signed coordinates.
 Number the matrices at seven from zero in the output of
-\texttt{descent.py}. Write the low indices as $0,\ldots,6$,
+\WGTfile{verification/dimension/continuation/fourth/descent.py}{\texttt{descent.py}}. Write the low indices as $0,\ldots,6$,
 and denote the high index by $*$. In a mask allow $z_0$
 and the entries $z_1,\ldots,z_6,z_*$ corresponding to its
 set bits, in that order from the least significant bit.
@@ -76375,7 +76391,7 @@ Substitution in the equations for $m,n,r$ gives
  x_2+x_4-x_6&=B=\mu-7m+21n/2,\\
  \sum_{i\in J}x_i&=5\mu+49-7(m+n)-1/r .
 \end{align*}
-The script \texttt{matrix181.py} uses these three equations.
+The script \WGTfile{verification/dimension/continuation/fourth/matrix181.py}{\texttt{matrix181.py}} uses these three equations.
 The triangle inequalities with $|x_i|\le |P_i|/97$ and
 $|1/r|\le1$ leave $476$ triples $(c,m,n)$.
 
@@ -76492,8 +76508,8 @@ In either integral table of a minimal obstruction,
 
 \begin{proof}
 It remains to contradict the singleton assumption. The exact
-verification is \texttt{singleton.py} with the prime calculation
-in \texttt{singleton\_mod.py}. Both use integer or rational
+verification is \WGTfile{verification/dimension/continuation/fourth/singleton.py}{\texttt{singleton.py}} with the prime calculation
+in \WGTfile{verification/dimension/continuation/fourth/singleton_mod.py}{\texttt{singleton\_mod.py}}. Both use integer or rational
 arithmetic throughout.
 
 \paragraph{First tests.}
@@ -76771,7 +76787,7 @@ polynomial of $y$ modulo two. Hence for any integer $q$
 since $(E_g-2q)(E_g-2q-2)$ can be negative only at the
 intermediate odd integer.
 
-The exact test in \path{fivecycle.py} tries $31\le n\le67$
+The exact test in \WGTfile{verification/dimension/continuation/symbolic/fivecycle.py}{\path{fivecycle.py}} tries $31\le n\le67$
 and uses $-2\le q\le5$ in this preliminary estimate.
 There are $63$ choices of $(n,a,d,h)$. Enumerate the
 integer rows $y$ by first taking the coordinates fixed
@@ -76941,7 +76957,7 @@ Consequently
  D=(D_i)_i .
 \]
 
-In \path{both.py}, enumerate the joint orbit lists in
+In \WGTfile{verification/dimension/continuation/symbolic/both.py}{\path{both.py}}, enumerate the joint orbit lists in
 nondecreasing order of $(m_i,D_i,k_i)$. For each $a$,
 generate each row separately within its squared norm
 using the two congruences, then require symmetry and
@@ -76970,7 +76986,7 @@ prime $p>379$.
 \begin{proof}
 It suffices to consider $379<p\le463$. We use the notation
 and reductions of that theorem, and the exact test in
-\path{prime379.py}, which imports \path{both.py}.
+\WGTfile{verification/dimension/continuation/symbolic/prime379.py}{\path{prime379.py}}, which imports \WGTfile{verification/dimension/continuation/symbolic/both.py}{\path{both.py}}.
 
 \paragraph{Disjoint activity.}
 Without three use Lemma~\ref{f16:fivecycle} instead of the
@@ -77440,7 +77456,7 @@ diagonal block $B$ is symmetric circulant since the
 two local actions commute. Its first row consists of integers
 congruent to one modulo three, of sum $R_{ii}$, and of
 squared norm less than $36$ since the vacuum entry is
-nonzero. In \path{cyclic.py} assign entries $1,-2,4,-5$
+nonzero. In \WGTfile{verification/dimension/continuation/symbolic/cyclic.py}{\path{cyclic.py}} assign entries $1,-2,4,-5$
 on each pair of opposite indices, counting a singleton
 just once, and require $6I_{\rm op}\pm B\succeq0$.
 Use the least squared cost at this sum or discard
@@ -77485,8 +77501,8 @@ The optional odd row uses $d\equiv0\bmod r$.
 
 
 \paragraph{Enumeration.}
-In \path{swap.py} take all $560$ ordered pairs under
-consideration. Generate the first set as in \path{both.py},
+In \WGTfile{verification/dimension/continuation/symbolic/swap.py}{\path{swap.py}} take all $560$ ordered pairs under
+consideration. Generate the first set as in \WGTfile{verification/dimension/continuation/symbolic/both.py}{\path{both.py}},
 then all additional rows in their norm ranges. Enumerate
 multisets of these rows with $J$ nonempty. Reduce the
 linear system on the $d'_j$ over $\mathbb F_r$ and try
@@ -77537,7 +77553,7 @@ $y_j\equiv a_*d_id_j\bmod r$ for $j\ne i$ we need
  k_i+n_i u_i d_i+\sum_{j\ne i}n_jy_jd_j\equiv0\pmod p .
 \]
 The first inequality also bounds the list length using
-$|y_j|\ge1$. These tests in \path{swap.py} remove
+$|y_j|\ge1$. These tests in \WGTfile{verification/dimension/continuation/symbolic/swap.py}{\path{swap.py}} remove
 $(89,5),(97,5),(181,7)$. The $83$ remaining ordered
 pairs are exactly those displayed.
 \end{proof}
@@ -78154,7 +78170,7 @@ Thus the list of proper odd orbit sizes is a partition of
 \(8,16\) or \(24\) into multiples of eight. Each of their
 vacuum entries is one.
 
-Here are details of the small enumeration in \texttt{neutral8.py}.
+Here are details of the small enumeration in \WGTfile{verification/dimension/continuation/symbolic/neutral8.py}{\texttt{neutral8.py}}.
 Choose \(k=-1,1,5,7\), the odd list, and a multiset of
 even-degree orbit types \((n_i,v_i)\) within the budget above.
 Use the trace condition. Complete the upper triangle of \(H\)
@@ -78432,7 +78448,7 @@ in the order of subsets of the listed edges are
 \end{array}
 \]
 
-For reproducibility, \texttt{strongcap.py} makes two reductions
+For reproducibility, \WGTfile{verification/dimension/continuation/symbolic/strongcap.py}{\texttt{strongcap.py}} makes two reductions
 in this finite calculation. First, \(n\) divides the degree
 of a cyclotomic field supported on two and the odd primes
 \(r\) with \(r^2\nmid d\). Thus \(n\) divides the product
@@ -78895,7 +78911,7 @@ allowed residue classes and $t^k\bmod D_0$. Such a run may
 be deleted. Thus this search terminates without a bound
 on any $v_i$.
 
-The self-contained verifier \texttt{rayfour.cpp} gives the
+The self-contained verifier \WGTfile{verification/dimension/continuation/symbolic/rayfour.cpp}{\texttt{rayfour.cpp}} gives the
 following counts summed over matrix sizes $5,7,8,16$.
 \[
 \begin{array}{rrr|rrr}
@@ -79068,8 +79084,8 @@ numbers of distinct records are $36,5,114$ in the ordinary
 case and $36,7,114$ in the positive case. No three records
 have a common point of the intervals and agree on the
 three pairwise multisets.
-All calculations are in \texttt{raypairs.py}, using
-the recursion of \texttt{multiproject.py}.
+All calculations are in \WGTfile{verification/dimension/continuation/symbolic/raypairs.py}{\texttt{raypairs.py}}, using
+the recursion of \WGTfile{verification/dimension/continuation/many/multiproject.py}{\texttt{multiproject.py}}.
 \end{proof}
 
 \subsection{Additional pairs for the square test}
@@ -79107,7 +79123,7 @@ p&N& (t,u,v)\\\hline
 \]
 \end{corollary}
 \begin{proof}
-Use the same recursion and stopping rule. The script \texttt{raychart.py}
+Use the same recursion and stopping rule. The script \WGTfile{verification/dimension/continuation/symbolic/raychart.py}{\texttt{raychart.py}}
 calls the verifier on these $50$ additional pairs, giving $3491$
 lists before the preliminary intersection test and $744$ afterwards.
 There are $14$ surviving triples across $11$ pairs.
@@ -79115,12 +79131,12 @@ There are $14$ surviving triples across $11$ pairs.
 
 \subsection{Further extensions}
 The new calculations below use the files in
-\path{verification/dimension/continuation/extended/}
-and \path{symbolic/} together with the two original Gram
+\WGTdir{verification/dimension/continuation/extended}{\path{verification/dimension/continuation/extended/}}
+and \WGTdir{verification/dimension/continuation/symbolic}{\path{symbolic/}} together with the two original Gram
 generators where indicated. They can be replayed with
-\verb|python3 -B replay.py --part extended| from the
+\WGTfile{verification/dimension/continuation/replay.py}{\texttt{python3 -B replay.py --part extended}} from the
 continuation directory. The updated divisor audit also
-uses \path{families/extensions.py}.
+uses \WGTfile{verification/dimension/continuation/families/extensions.py}{\path{families/extensions.py}}.
 \subsection{Completing the ternary matrices at 37 and 41}
 \label{fam:swap37-section}
 
@@ -79136,7 +79152,7 @@ Galois orbit indicators in $P_3$, and $R=\epsilon(C-3I_{\rm op})$
 with the same sign as there. Change signs on all proper orbits
 to make $k_i=R_{i0}$ positive, recording signed degrees throughout.
 
-In \path{swap37.py}, using \path{swap.py}, keep the first matrices
+In \WGTfile{verification/dimension/continuation/symbolic/swap37.py}{\path{swap37.py}}, using \WGTfile{verification/dimension/continuation/symbolic/swap.py}{\path{swap.py}}, keep the first matrices
 admitting additional rows under those tests. For the four ordered
 pairs $(37,5),(37,7),(41,7),(41,5)$, the respective counts
 before and after those rows are
@@ -79298,7 +79314,7 @@ Use the final four rows of the table in Theorem~\ref{fam:swap37}.
 Keep its notation, writing $m=|I|$, $K=K_3$ and $T=P_3$.
 A subscript on a vector indexed by an orbit gives the common
 coordinate, with the chosen sign. We give the remaining
-finite checks in \path{swap41.py}.
+finite checks in \WGTfile{verification/dimension/continuation/symbolic/swap41.py}{\path{swap41.py}}.
 
 \paragraph{Sizes twenty and ten.}
 For $m=20,10$ respectively take
@@ -79816,9 +79832,9 @@ the prime seven and the dyadic valuation. In particular the
 proper degrees prime to seven on \(P=P_2\) are \(36,108\),
 the neutral ones among these are marked, and every proper
 odd degree on \(P\) is divisible by three and seven. We use
-the same \(132\) outputs of \path{seven/gram8.cpp} with input
-from \path{seven/positive8.py}. We give a new test of these
-outputs in \texttt{sevenray.cpp}, with no upper bound on
+the same \(132\) outputs of \WGTfile{verification/dimension/seven/gram8.cpp}{\path{seven/gram8.cpp}} with input
+from \WGTfile{verification/dimension/seven/positive8.py}{\path{seven/positive8.py}}. We give a new test of these
+outputs in \WGTfile{verification/dimension/continuation/extended/sevenray.cpp}{\texttt{sevenray.cpp}}, with no upper bound on
 the seventh heights.
 
 \paragraph{The residual orbits.}
@@ -80057,7 +80073,7 @@ Lemma~\ref{core:neut4}. Transport against \(U\) now gives
 \[
              625\mid 145 f+430 g+1295 h .
 \]
-No such sums exist, as checked in \texttt{raynine.py}.
+No such sums exist, as checked in \WGTfile{verification/dimension/continuation/extended/raynine.py}{\texttt{raynine.py}}.
 
 \paragraph{Three odd positions.}
 Use the orthogonal rows and completion of zeros of the
@@ -80113,7 +80129,7 @@ in increasing order are \(u_1\le u_2\le u_3\), then
 \(5^{u_1}\mid B_Y\) for \emph{all} \(Y\in J\).
 In the displayed sign lists the largest common power of
 five dividing these three \(B_Y\)'s is \(5\) or \(25\),
-as verified over all choices in \texttt{raynine.py}.
+as verified over all choices in \WGTfile{verification/dimension/continuation/extended/raynine.py}{\texttt{raynine.py}}.
 
 We have \(|B_Y|\le5180\) and \(|T_{YZ}|\le12\) off the
 diagonal. An odd degree with fifth valuation \(j\) is at
@@ -80164,7 +80180,7 @@ Indeed the proof of \eqref{red:neutralinverse} requires
 only saturation at the vacuum and the local dyadic action.
 Thus the constants \(145,290\) in those two degree tests
 become \(1+4X_1,2(1+4X_1)\), respectively, with no other
-change. The program \texttt{raynine.py} implements these
+change. The program \WGTfile{verification/dimension/continuation/extended/raynine.py}{\texttt{raynine.py}} implements these
 tests. The only assignments remaining, up to swapping
 the last two odd coordinates, are
 \[
@@ -80392,7 +80408,7 @@ degree test use \(75,375,1875\) on every \(Y\)-orbit, omitting
 the size test specific to degree \(15\). This covers every
 signed residue since the sign of \(d/3\) modulo three is
 prescribed and \((-5)^3\equiv1\pmod9\).
-The checker \path{ternaryray.py} reaches the same \(112\)
+The checker \WGTfile{verification/dimension/continuation/extended/ternaryray.py}{\path{ternaryray.py}} reaches the same \(112\)
 matrix completions and leaves two matrices, described below.
 As there, two preliminary profiles are treated directly.
 
@@ -80477,7 +80493,7 @@ applies verbatim. As in Lemma~\ref{twelve:initial} it uses
 only the bounds just stated, that the three-free nonunits
 in \(P\cap Q\) have even degree and positive sign, and
 transport at three and five. Its enumeration
-\path{positive9.py} does not use an upper limit on the
+\WGTfile{verification/dimension/positive9.py}{\path{positive9.py}} does not use an upper limit on the
 fifth exponent. Moreover \(5\nmid K_{0H}\) since on either
 sign the squared mass at the vacuum is at most \(256\) by
 Lemma~\ref{next:half} and \(K_{0H}/4\) is odd.
@@ -80642,13 +80658,13 @@ On \(P\), with \(p\) the signed vacuum residue in
 Use the two-group orbits, the vacuum and marked square
 \(H\), and the Gram enumeration of
 Section~\ref{sec:positive8-proof} through
-\texttt{positive8.py} and \texttt{gram8.cpp}.
+\WGTfile{verification/dimension/degree18/positive8.py}{\texttt{positive8.py}} and \WGTfile{verification/dimension/degree18/gram8.cpp}{\texttt{gram8.cpp}}.
 These stages do not use the degree lists with a fifth cutoff.
 They use the two-group orbit and column bounds, transport,
 the compression \eqref{eq:p8-comp} and the extremal tests.
 In particular the latter use gcd two with a degree
 \(2\cdot5^j\) for any \(j\ge1\). The full list of
-\(17\,673\) systems is the input to \texttt{p8five.py}.
+\(17\,673\) systems is the input to \WGTfile{verification/dimension/continuation/extended/p8five.py}{\texttt{p8five.py}}.
 
 Write \(R_0\) for the matrix of the residual rows on the
 vacuum and marked columns. A row is
@@ -80707,10 +80723,10 @@ A minimal obstruction cannot have positive quotient of dimension
 
 \begin{proof}
 By Lemma~\ref{ray5:exist} there is at least one mark.
-We use Proposition~\ref{ray8:five} and apply \path{fifth.cpp}
+We use Proposition~\ref{ray8:five} and apply \WGTfile{verification/dimension/continuation/extended/fifth.cpp}{\path{fifth.cpp}}
 to all \(17\,673\) records in the original output of
-\path{degree18/gram8.cpp}, numbered from one before any
-further tests. The transcript is \path{fifth.log}. The program
+\WGTfile{verification/dimension/degree18/gram8.cpp}{\path{degree18/gram8.cpp}}, numbered from one before any
+further tests. The transcript is \WGTfile{verification/dimension/continuation/extended/fifth.log}{\path{fifth.log}}. The program
 uses two additional tests on records \(2875,2971,2972\) to
 shorten the enumeration. All assertions are enabled.
 There is no bound in this test on the fifth valuations
@@ -81087,7 +81103,7 @@ S&\text{maximal bounds certified by the augmented tests}\\ \hline
 Here $\Delta$ in the positive case has one fewer factor of
 two than $M$. The positive improvement at $v_2(\Delta)=9$
 therefore need not improve a bound requiring both tables.
-The file \path{extensions.py} updates the finite test of
+The file \WGTfile{verification/dimension/continuation/families/extensions.py}{\path{extensions.py}} updates the finite test of
 Proposition~\ref{family:boxes} using these additional
 ranges. All new thresholds lie inside its finite grid,
 and beyond each last threshold the tests are unchanged.
@@ -81122,7 +81138,7 @@ so Proposition~\ref{fam:project} gives a contradiction.
 \label{audit:ledger}
 
 This subsection describes the completed tables in
-\path{families/}. They were computed with the original
+\WGTdir{verification/dimension/continuation/families}{\path{families/}}. They were computed with the original
 rules in Proposition~\ref{family:boxes} and
 Theorem~\ref{fam:swap}. We give the subsequent improvements
 separately in Section~\ref{audit:addendum}.
@@ -81139,7 +81155,7 @@ for arbitrary weakly integral fusion categories of dimension
 dividing $a$, by passing to the center.
 
 We first specify the finite domain of the calculation in
-\path{families/ledger.py}. Write
+\WGTfile{verification/dimension/continuation/families/ledger.py}{\path{families/ledger.py}}. Write
 \[
  {\cal D}=\{A<216\,000^2:A\text{ square-full}\}.
 \]
@@ -81148,7 +81164,7 @@ with $b\le215\,999$ and $L$ a square-free divisor of $b$,
 as follows by taking the integral halves of the valuations.
 Enumerating these pairs with the indicated bound gives
 $464\,062$ rows. Both tables are addressed at each row.
-The two old columns in \path{ledger.tsv.gz} record the
+The two old columns in \WGTfile{verification/dimension/continuation/families/ledger.tsv.gz}{\path{ledger.tsv.gz}} record the
 earlier tests. The following two columns give sufficient
 proofs under the present reductions. Theorem~\ref{dim:main}
 gives $\mathcal W(A)$ throughout this domain.
@@ -81160,7 +81176,7 @@ exponents at $U$ and exponents from zero through $v_p(A)$
 at all other primes $p\mid A$.
 
 \begin{proposition}\label{audit:rays}
-For each $A$ in \path{rays.tsv.gz} and each listed set $U$,
+For each $A$ in \WGTfile{verification/dimension/continuation/families/rays.tsv.gz}{\path{rays.tsv.gz}} and each listed set $U$,
 $\mathcal W$ holds throughout $A[U]$. The following table
 counts rows by the number $k$ of prime divisors and the
 largest number $j$ of prime exponents freed simultaneously
@@ -81181,7 +81197,7 @@ In particular $464\,048$ of the $464\,061$ nonunit
 rows admit some nonempty $U$.
 \end{proposition}
 \begin{proof}
-Here are the rules in \path{rays.py}. A prime with no
+Here are the rules in \WGTfile{verification/dimension/continuation/families/rays.py}{\path{rays.py}}. A prime with no
 exponent limit is assigned upper bound $\infty$.
 Test every possible support of a minimal obstruction.
 Supports with at most two primes are impossible, as are
@@ -81275,7 +81291,7 @@ The next result applies to these rows as well.
 
 \paragraph{Adjoining or replacing a prime.}
 For $A\in{\cal D}$ write $E(A)$ for the list
-in \path{exceptions.tsv.gz}. An empty list is allowed.
+in \WGTfile{verification/dimension/continuation/families/exceptions.tsv.gz}{\path{exceptions.tsv.gz}}. An empty list is allowed.
 
 \begin{theorem}\label{audit:fresh}
 If $p$ is an odd prime, $p\nmid A$ and $p\notin E(A)$,
@@ -81304,7 +81320,7 @@ automatic. Use the smaller thresholds $379$ or $960$
 whenever applicable by Theorems~\ref{f16:prime379}
 and \ref{f16:extra960}.
 
-In \path{fresh.py}, the functions \texttt{three} and
+In \WGTfile{verification/dimension/continuation/families/fresh.py}{\path{fresh.py}}, the functions \texttt{three} and
 \texttt{direct} also bound the possible prime by applying
 the tests just given that do not require its exponent.
 For example, in the odd triple with fixed primes $u<v$,
@@ -81320,10 +81336,10 @@ listed integer. Take the union over table types.
 
 Let $b(D)$ be the largest remaining prime after the
 bounds and the necessary divisor tests, or zero if
-there is none. The first index \path{fresh.tsv.gz} gives
+there is none. The first index \WGTfile{verification/dimension/continuation/families/fresh.tsv.gz}{\path{fresh.tsv.gz}} gives
 $\max_{D\mid A}b(D)$ over square-full divisors. It
 is zero on $432\,764$ rows and never exceeds $26\,083$.
-For the second index, \path{exceptions.py} tests every
+For the second index, \WGTfile{verification/dimension/continuation/families/exceptions.py}{\path{exceptions.py}} tests every
 eligible odd prime through $b(D)$ again using
 Proposition~\ref{audit:rays}'s tests at that support,
 with an unrestricted exponent for $p$. Write $R(D)$
@@ -81590,17 +81606,17 @@ Lemma~\ref{next:active-moment-lemma}.
 
 \paragraph{Implementation.}
 The files for these calculations are in the directory
-\path{ordinary216/}. The first test uses
-\verb|python3 -B verify.py --branch active|.
+\WGTdir{verification/dimension/continuation/ordinary216}{\path{ordinary216/}}. The first test uses
+\WGTfile{verification/dimension/continuation/ordinary216/verify.py}{\texttt{python3 -B verify.py --branch active}}.
 All tests use Python~3.10 or later
 and a C++20 compiler supporting signed 128-bit integers.
 Enable assertions. The argument of the present calculation
 is independent of any saved matrices. The full run regenerates
-the profiles, constructs the matrices in \path{orbit.cpp}
+the profiles, constructs the matrices in \WGTfile{verification/dimension/continuation/ordinary216/P/orbit.cpp}{\path{orbit.cpp}}
 and compares the sorted list, including repeats, with the
 supplied list. The option \verb|--reduced| omits regeneration
 and begins at that comparison list.
-For a parallel version, \path{parallel.py} changes only
+For a parallel version, \WGTfile{verification/dimension/continuation/ordinary216/parallel.py}{\path{parallel.py}} changes only
 the division of work on $X$. In the recursion for the
 successive distinct triples $(a,k,u)$ with positive
 multiplicities, number all nonempty prefixes of lengths at
@@ -81619,7 +81635,7 @@ positive semidefiniteness on completed columns, allowing
 a test to be omitted for a large intermediate minor.
 The Gram filters on four initial columns and completed
 columns use the $\mathcal F$ test. On full matrices apply
-both Gram filters. Then the file \path{moments.py}
+both Gram filters. Then the file \WGTfile{verification/dimension/continuation/ordinary216/P/moments.py}{\path{moments.py}}
 tests the endpoint vectors with actual degrees, the
 simultaneous invariants of Lemma~\ref{f16:no23}, and
 the size-three and multiple-of-nine column conditions
@@ -81654,7 +81670,7 @@ Both sets are neutral and nonempty by the assumption
 and Lemma~\ref{f16:pre}. The calculation of
 Section~\ref{f16:search} applies, with the congruences
 of \eqref{core:both}. The counts for this branch,
-using \path{P/}, are as follows.
+using \WGTdir{verification/dimension/continuation/ordinary216/P}{\path{P/}}, are as follows.
 \[
 \begin{array}{l|r}
 \text{Stage}&\text{Number retained}\\\hline
@@ -81798,9 +81814,9 @@ test. This procedure uses no conjectural relationship
 between unmarked rows of the two multisets.
 
 The calculation with $Y$ empty is recorded by
-\verb|python3 -B verify.py --branch empty|.
+\WGTfile{verification/dimension/continuation/ordinary216/verify.py}{\texttt{python3 -B verify.py --branch empty}}.
 The separate partial enumeration with $Y$ nonempty uses
-\path{parallel.py} and the corrected code in \path{N/}.
+\WGTfile{verification/dimension/continuation/ordinary216/parallel.py}{\path{parallel.py}} and the corrected code in \WGTdir{verification/dimension/continuation/ordinary216/N}{\path{N/}}.
 In the empty case $v=0$, so all $k$ are even by
 \eqref{core:res1}. There are $145$ profiles and
 $1\,076$ matrices. After the first and second Gram tests
@@ -81860,6 +81876,14 @@ refer to the completed versions. The separate conclusions
 of Section~\ref{audit:addendum} use those versions and
 the additional proofs. We do not claim maximality over
 all possible exclusion arguments.
+
+
+The GitHub evidence includes the
+\WGTfile{verification/dimension/continuation/ordinary216/evidence/active.log}{completed active tests}
+and \WGTfile{verification/dimension/continuation/ordinary216/evidence/empty.log}{completed reflected tests for \(Y=\varnothing\)}.
+The \WGTdir{verification/dimension/continuation/ordinary216/evidence/parts}{five saved parts}
+and \WGTdir{verification/dimension/continuation/ordinary216/evidence/pilot}{pilot transcripts}
+record the partial calculation for \(Y\ne\varnothing\).
 
 \begin{thebibliography}{99}
 \bibitem{ENOa}

@@ -9,6 +9,12 @@
 \definecolor{trim}{RGB}{65,77,86}
 \usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,hypertexnames=false,bookmarksnumbered=true]{hyperref}
 \usepackage{bookmark}
+
+% Permanent links to the published computational evidence.
+\newcommand{\WGTblob}{https://github.com/sebastienpalcoux/WGT-fusion-categories/blob/a4a10e3aa67b572c6fb5124ea3745ca80731f8db/papers/rank-bounds/rank78}
+\newcommand{\WGTtree}{https://github.com/sebastienpalcoux/WGT-fusion-categories/tree/a4a10e3aa67b572c6fb5124ea3745ca80731f8db/papers/rank-bounds/rank78}
+\newcommand{\WGTfile}[2]{\href{\WGTblob/#1}{#2}}
+\newcommand{\WGTdir}[2]{\href{\WGTtree/#1}{#2}}
 \setlength{\emergencystretch}{2.4em}
 \setlist{topsep=4pt,itemsep=3pt}
 \raggedbottom
@@ -101,6 +107,21 @@ By Theorem~\ref{sq:seven} there are at most seven such contributions
 on five or fewer primes, and none at three primes. The proof uses
 the entries and fields of the associated rows, information lost in
 the numerical equation.
+
+\paragraph{Computational records.}
+For the completed calculation through rank~$77$, the
+\WGTfile{verification/audit/profiles.tsv}{preliminary profiles},
+\WGTfile{verification/audit/recursive.tsv}{assignments},
+\WGTfile{verification/audit/jobs.txt}{job inputs},
+\WGTfile{verification/rank/census.py}{census driver},
+\WGTfile{verification/rank/replay.txt}{transcript} and
+\WGTfile{verification/audit/cert78final.sha256}{source manifest}
+are on GitHub. The \WGTfile{README.md}{reproduction guide}
+describes both arithmetic builds. The
+\WGTdir{verification/frontier/rank}{rank-$78$ scripts and outputs}
+include the nonsquare calculations. The
+\WGTfile{verification/SHA256SUMS.txt}{verification manifest}
+covers the evidence snapshot linked throughout the paper.
 
 \paragraph{Scope of the even square calculation.}
 Take $q=1$, with $2\mid M$. Write $k$ for the number of
@@ -3080,7 +3101,7 @@ $(t,u)=(3,5)$ and $m=26,27,28,29$ with $h=9,8,7,4$ respectively.
 Here and in the next proof we retain a substitution if its upper
 bound is at least two. All finite substitutions can be
 verified by \texttt{census} and \texttt{refine2} in
-\texttt{nonsquare.py}.
+\WGTfile{verification/rank/nonsquare.py}{\texttt{nonsquare.py}}.
 
 In the simultaneous case replace $C_t+C_u+h/49$ by
 \eqref{n76:mix} with $h'=h+12$. Each result is less than two.
@@ -3491,7 +3512,7 @@ For fourteen sevens the remaining values are
 
 \paragraph{The final interval calculation.}
 Here are the full rules for the finite calculation
-\texttt{final2} in \texttt{nonsquare.py}. Write $H=2^A$ and
+\texttt{final2} in \WGTfile{verification/rank/nonsquare.py}{\texttt{nonsquare.py}}. Write $H=2^A$ and
 $M_3=3^B$. Take $I=2,3,4$ or $I\ge5$. In the last case use
 the lower endpoint of the exponent for all upper bounds on
 weight, and zero as a lower bound on the mass at five.
@@ -3720,7 +3741,7 @@ measured without the factor \(1/2\), so that the target is two.
 In the counts \(U_0,\ldots,U_4\) use \(78\) in place of \(77\).
 The bound on simultaneous activity at three odd primes is unchanged,
 since \(96>78\). The exact substitutions are in
-\texttt{two79.py} and \texttt{u4.py}, using
+\WGTfile{verification/frontier/rank/two79.py}{\texttt{two79.py}} and \WGTfile{verification/frontier/rank/u4.py}{\texttt{u4.py}}, using
 \texttt{nonsquare.census(78)}.
 If five odd primes occur the first $68$ active positions and ten other
 positions have weight at most
@@ -4828,7 +4849,7 @@ There can be at most fifteen fours. Sixteen would require
 a mixed triple taking both remaining places for eights of
 even degree, leaving no room for the two odd degrees.
 Use $15/16+2/256+1/36$ for the last term. All upper bounds
-are now below three, as checked in \texttt{nonsquare.py}.
+are now below three, as checked in \WGTfile{verification/rank/nonsquare.py}{\texttt{nonsquare.py}}.
 
 
 \paragraph{Both $M_t>t$ and $M_u>u$.}
@@ -5102,7 +5123,7 @@ Theorem~\ref{n76:three} applies, leaving only $m=18,21$.
 
 
 \paragraph{An exact test of the remaining weights.}
-In \texttt{nonsquare.py} truncate the exponents as follows.
+In \WGTfile{verification/rank/nonsquare.py}{\texttt{nonsquare.py}} truncate the exponents as follows.
 \[
  A=\min(v_2(M),7),\qquad B=\min(v_3(M),6),\qquad
  I=\min(a_5,5),\qquad J=\min(a_7,4).
@@ -5215,7 +5236,7 @@ For $q=3$ the rank is at least $79$.
 Take rank $78$ and follow Proposition~\ref{rank:three}.
 We specify the changes, retaining its notation and local
 arguments. The rational calculations below use
-\path{qthree79.py}. The extra place increases each count
+\WGTfile{verification/frontier/rank/qthree79.py}{\path{qthree79.py}}. The extra place increases each count
 of places available after reservations by one.
 
 With three odd primes other than three, the first
@@ -7143,7 +7164,7 @@ $\{3,7\}$ or $\{5,7\}$, the three successive lists have sizes
            (9,4,8),\qquad (4,0,0),\qquad(0,0,0),
 \]
 where each triple is in this order of supports. This proves the
-exclusion. The file \texttt{odd.py} checks this calculation
+exclusion. The file \WGTfile{verification/rank/odd.py}{\texttt{odd.py}} checks this calculation
 and the finite substitutions below.
 
 
@@ -7500,7 +7521,7 @@ In these calculations a residue modulo an odd prime is centered
 in $[-(p-1)/2,(p-1)/2]$. Recall that the coefficients $k_X$
 on $H_p$ are the centered residues of $-j_p d_X$.
 We give the finite checks explicitly. Each is implemented in
-\texttt{residues.py}.
+\WGTfile{verification/rank/residues.py}{\texttt{residues.py}}.
 
 \begin{lemma}\label{sq:five-seven}
 If the prime support of $M$ is $\{2,3,5,7\}$ then $5$ and $7$
@@ -8118,7 +8139,7 @@ of $T$, we have
 \end{equation}
 In particular no phase on $E$ has multiplicity one.
 
-We give the short finite verification in \texttt{metric.py}.
+We give the short finite verification in \WGTfile{verification/rank/metric.py}{\texttt{metric.py}}.
 If an integral vector $v$ on $E$ satisfies $v\cdot z=0$, then
 \[
       15\left|\sum v_X\right|\ \le\
@@ -8772,7 +8793,7 @@ either of the following cases,
 \]
 \end{lemma}
 \begin{proof}
-We give the finite tests in \texttt{pairs.py}.
+We give the finite tests in \WGTfile{verification/rank/pairs.py}{\texttt{pairs.py}}.
 Let $k_p(d)$ be the centered residue of $-j_pd$ modulo $p$.
 We allow signed degrees as arguments. Each product
 $k_p(d)d$ or $k_p(d)k_\ell(d)$ is unchanged by negation.
@@ -8865,7 +8886,7 @@ in all three cases and $2^{18}\equiv1\bmod27$.
 Both reductions preserve the residue modulo
 $\gcd(2^r-1,3^r-1)$, which is prime to six.
 These ranges are implemented by
-\texttt{exponent\_pairs} in \texttt{pairs.py}.
+\texttt{exponent\_pairs} in \WGTfile{verification/rank/pairs.py}{\texttt{pairs.py}}.
 
 In Lemma~\ref{sq:rare} use \eqref{sq:exponent-grid} for
 $r=60$, restricting to $a\ge1$ for even degrees.
@@ -8995,7 +9016,7 @@ modulo $L$ take $e_i$ equal to $a_i$ plus that shift.
 Require membership in the even list, common primes with
 all three odd entries, and the norm budgets of
 \eqref{sq:joint} on the six entries. This gives no solution.
-Both tests are \texttt{signed\_triples} of \texttt{more.py}.
+Both tests are \texttt{signed\_triples} of \WGTfile{verification/rank/more.py}{\texttt{more.py}}.
 \end{proof}
 
 \begin{lemma}\label{sq:quartets}
@@ -9027,7 +9048,7 @@ gcd at least four, collective gcd one, the signed sum at
 seven modulo $L$, the scalar product with the thirteen-vector
 and the norm budget at thirteen on the union. There are no
 solutions. The tests are \texttt{packet\_union} of
-\texttt{more.py}. The only remaining case at seven is six
+\WGTfile{verification/rank/more.py}{\texttt{more.py}}. The only remaining case at seven is six
 signs, for which the common part uses exactly one squared
 unit by the above quartet test and the scalar product with
 the five-vector.
@@ -9045,7 +9066,7 @@ $j_5=j_7=j_{11}=j_{13}=1$. Then $m\ne6$.
 Suppose $m=6$. Use the notation of Lemma~\ref{sq:extra-packets}
 with $C=5005$ and $L=16\cdot27\gcd(2^{60}-1,3^{60}-1)$.
 In particular \eqref{sq:legit} applies to all degrees below.
-The two new tests are in \texttt{fourpack.py}. As in
+The two new tests are in \WGTfile{verification/rank/fourpack.py}{\texttt{fourpack.py}}. As in
 Lemma~\ref{sq:six-more}, $t=4$ or $8$.
 
 \paragraph{Four odd labels.}
@@ -9233,7 +9254,7 @@ twice its gcd with $x+54$ greater than $q$, by comparison
 with that fixed $q$-position. For $j=2$ impose $|w|\le2$,
 and if $|w|=1$ occurs require it twice at equal degree
 residues. Testing these pairs by their signed sum gives
-none. The computation is \texttt{doubled.py}.
+none. The computation is \WGTfile{verification/rank/doubled.py}{\texttt{doubled.py}}.
 \end{proof}
 
 \begin{lemma}\label{sq:quartets-eleven}
@@ -9272,7 +9293,7 @@ show that every possible contribution modulo $W$ occurs
 among $k_5(x)2^u3^vc$ obtained this way. Require a sum of
 four contributions congruent to one modulo $W$, by matching
 two pair sums. This is \texttt{lift\_quartets} in
-\texttt{more.py}.
+\WGTfile{verification/rank/more.py}{\texttt{more.py}}.
 
 For $P=60$ this leaves eleven quartets modulo $L_{60}$,
 each with one odd degree and one member of $H_7$,
@@ -9285,7 +9306,7 @@ tests at seven, signed sum, scalar product with the
 eleven-vector and norm bound on the union as in
 Lemma~\ref{sq:quartets}. There are no solutions. This is
 the last test in \texttt{packet\_union} of
-\texttt{more.py}.
+\WGTfile{verification/rank/more.py}{\texttt{more.py}}.
 \end{proof}
 
 
@@ -9433,7 +9454,7 @@ three choices of $i<j$ the sole solution modulo $L$ is
          (e_i,e_j,a_l,a_i,a_j)=(-260,-560,819,195,-105).
 \]
 The finite tests here and for the quartets are in
-\texttt{tight13.py}.
+\WGTfile{verification/rank/tight13.py}{\texttt{tight13.py}}.
 
 Use the mean with even hit $e_7$. Its signed sum of
 degree contributions on $P_3$ is divisible by $M_3$.
@@ -9757,7 +9778,7 @@ Record all representatives for each residue, including signs.
 For $t=4$ match $(a_3,e_3)$ and $(a_5,e_5)$ by equality
 of $e_i-a_i$, then require $a_7=-1-e_3-e_5$ and
 $e_7=-1-a_3-e_5$ on their respective lists. The results
-of \texttt{sevenrare.py}, centered modulo $L$, are
+of \WGTfile{verification/rank/sevenrare.py}{\texttt{sevenrare.py}}, centered modulo $L$, are
 \[
 \begin{array}{rr|rr|rr}
    a_3&e_3&a_5&e_5&a_7&e_7\\\hline
@@ -9782,7 +9803,7 @@ terms, referring here to the actual signs before reduction.
 It is excluded by Proposition~\ref{sq:indicator}.
 
 At $t=8$ test $a_7=-1-a_3-a_5$. In the same notation,
-\texttt{seventight.py} gives
+\WGTfile{verification/rank/seventight.py}{\texttt{seventight.py}} gives
 \[
 \begin{array}{rrr}
  a_3&a_5&a_7\\\hline
@@ -9822,7 +9843,7 @@ by the pairwise gcd bounds. From the packet equation
 For $a_7=6075,-13798485,-10935$ modulo $L$, take both choices
 $t'=1,2$ and the same exponent ranges as above. There is
 no solution modulo $L$, by the last test of
-\texttt{seventight.py}.
+\WGTfile{verification/rank/seventight.py}{\texttt{seventight.py}}.
 \end{proof}
 
 
@@ -10216,7 +10237,7 @@ truncation at three cannot affect this comparison since
 $27$ exceeds all the packet primes in the table.
 For both shifts $u$ solving $2u\equiv-1-x-y-z\bmod L_n$
 require $x+u,y+u,z+u$ all on the even list. This leaves
-no solution. Both computations are in \texttt{single.py}.
+no solution. Both computations are in \WGTfile{verification/rank/single.py}{\texttt{single.py}}.
 \end{proof}
 
 
@@ -10455,7 +10476,7 @@ $10,4,7$ triples of residues. Every representative satisfies
       \qquad \max(i,j)\ge7\ \text{if } t_x=1 .
 \]
 In addition, no representative has $c=v$ odd.
-This is \texttt{double7.py}.
+This is \WGTfile{verification/rank/double7.py}{\texttt{double7.py}}.
 
 Suppose five is isolated with fewer than eight active
 positions. By Lemma~\ref{sq:sparse-gcd}, the full five-part
@@ -10603,7 +10624,7 @@ and $n+2$ at three, by \eqref{sq:exponent-grid}, with both signs
 and the displayed congruences. For each $x,y$ check whether
 $1-x-y$ occurs on the list for $z$ modulo $L_n$.
 There are no solutions in any of the five choices for
-either prime. This is \texttt{joint} in \texttt{double7.py}.
+either prime. This is \texttt{joint} in \WGTfile{verification/rank/double7.py}{\texttt{double7.py}}.
 \end{proof}
 
 \begin{proposition}\label{sq:extra-two}
@@ -10690,7 +10711,7 @@ and $j_5=j_7=1$, $j_{11}=2$. Then $m\le2$, and
 \]
 \end{theorem}
 \begin{proof}
-We give all finite tests in \texttt{eleven.py}.
+We give all finite tests in \WGTfile{verification/rank/eleven.py}{\texttt{eleven.py}}.
 By \eqref{sq:crt}, $17\alpha+\beta\equiv21\bmod60$.
 To check this, vary both exponents modulo $60$ and take
 both signs. Use the modulus
@@ -10963,7 +10984,7 @@ incomparable. For any two, the odd position in their
 equation meets both supports and no prime can divide
 all three degrees in that equation.
 
-We detail the finite test in \texttt{twoodd.py}.
+We detail the finite test in \WGTfile{verification/rank/twoodd.py}{\texttt{twoodd.py}}.
 First form six supports from the two- and three-element
 subsets of $\{3,5,7,11\}$, ordering the last three supports
 to remove permutations. Use the conditions just proved,
@@ -11195,7 +11216,7 @@ $q=13,17,19$ and $7,11,q\in J$, then $m\ne8$.
 \end{corollary}
 \begin{proof}
 We apply Theorem~\ref{sq:rectangles} by a residue calculation
-in \texttt{eights.py}. Put $W=3\cdot5\cdot7\cdot11q$.
+in \WGTfile{verification/rank/eights.py}{\texttt{eights.py}}. Put $W=3\cdot5\cdot7\cdot11q$.
 For each prime $p\mid W$ take all centered triples $x$
 modulo $p$ and let $y$ be the centered quadruple with
 $2y\equiv\mathbf1-Tx\bmod p$. At $7,11,q$ require
@@ -11949,8 +11970,8 @@ For two patterns differing at two positions, check the pair
 conditions on their even hits. Count those in $H_5$ with
 multiplicity against $v$, and add both hits outside $H_5$,
 when present, to the packet norm tests. No pair survives.
-The tests for this proof are in \texttt{higher.py}, using
-the routines of \texttt{more.py}.
+The tests for this proof are in \WGTfile{verification/rank/higher.py}{\texttt{higher.py}}, using
+the routines of \WGTfile{verification/rank/more.py}{\texttt{more.py}}.
 \end{proof}
 
 \section{An arbitrary index at thirteen}
@@ -12016,7 +12037,7 @@ one, at least one term omits seven and at least one omits
 five. Take $x$ from the first list and $y$ from the second.
 Look up $316-x-y$ on the union of the lists. Requiring the
 three pairwise gcd bounds and $\gcd(x,y,z,105)=1$ leaves
-no possibility. The test in \texttt{packet13.py} includes
+no possibility. The test in \WGTfile{verification/rank/packet13.py}{\texttt{packet13.py}} includes
 $L_{36}$ in each pairwise gcd, which cannot affect the
 threshold seven since the only unbounded prime powers
 are truncated at sixteen and twenty-seven.
@@ -12039,7 +12060,7 @@ signs in $H_7$, with precisely one common position.
 Write $P=\{5,7,11,13\}$, $C=\prod_{p\in P}p=5005$,
 $L=L_{60}$, $H=16\cdot27C$, and let $k_p(x)$ be the
 centered residue of $-x\bmod p$. We give all finite tests
-in \texttt{fourjoint.py}. Taking both signs and
+in \WGTfile{verification/rank/fourjoint.py}{\texttt{fourjoint.py}}. Taking both signs and
 $\alpha,\beta$ from $2$ to $61$ in \eqref{sq:j} gives
 precisely the following pairs modulo sixty.
 \[
@@ -12338,7 +12359,7 @@ with $\min(M_p,M_q)>uv$.
 \end{proposition}
 
 \begin{proof}
-We give two small support checks implemented in \texttt{cube.py}.
+We give two small support checks implemented in \WGTfile{verification/rank/cube.py}{\texttt{cube.py}}.
 For (1), use the seven nonzero vectors of the cube.
 Every pair of their degrees shares an odd prime since both
 belong to $P_2$. For each odd prime take the set of vertices
@@ -12404,7 +12425,7 @@ at odd primes and Galois fixed in $P_2$, so
 ordered choice of four members, in decreasing order of
 prime power. If a pair is covered only by a chosen member,
 no earlier member may omit both labels of this pair. As
-checked in \texttt{cube.py}, no choice survives.
+checked in \WGTfile{verification/rank/cube.py}{\texttt{cube.py}}, no choice survives.
 
 The four even hits are small. At least two odd positions
 are omitted by some rectangle, as at least two matchings
@@ -12745,7 +12766,7 @@ Exponents of three through $38$ and exponents of seven
 through $36$ suffice by periodicity after the first three
 and one powers respectively. The left side gives $1332$
 distinct residues, the right side $1368$, with none in
-common. This test is included in \texttt{higher.py}.
+common. This test is included in \WGTfile{verification/rank/higher.py}{\texttt{higher.py}}.
 \end{proof}
 
 
@@ -12913,7 +12934,7 @@ $y$ against each of $u,v$. Each entry omitting thirteen
 must have gcd at least seven with $z$, by \eqref{sq:gcd}.
 These thresholds are below the truncation levels.
 No pair passes. The tests in this proof are implemented
-in \texttt{pair13.py}.
+in \WGTfile{verification/rank/pair13.py}{\texttt{pair13.py}}.
 \end{proof}
 
 
@@ -12991,7 +13012,7 @@ Each odd term has the sign displayed for all its
 representatives. This case of a single negative odd term
 was excluded by the indicator argument of
 Theorem~\ref{sq:two-odd}. The finite checks in both cases
-are recorded in \texttt{pair11.py}.
+are recorded in \WGTfile{verification/rank/pair11.py}{\texttt{pair11.py}}.
 \end{proof}
 
 
@@ -13012,7 +13033,7 @@ cases. Those arguments for the shape of the configurations
 use the five-packet and the support size, independently
 of the remaining odd primes.
 
-We give details of the finite tests in \texttt{four17.py}.
+We give details of the finite tests in \WGTfile{verification/rank/four17.py}{\texttt{four17.py}}.
 Use the individual restrictions of
 Theorem~\ref{sq:four-joint}, including $k_p^2\le p-3$,
 and its common divisor test \eqref{sq:four-product}.
@@ -13171,7 +13192,7 @@ to one modulo $2^\alpha$, and by inspection only the full
 sum works. The four distinct degrees give four Galois-fixed
 positions. Lemma~\ref{sq:joint-gcd} at two and five would
 therefore give $2\gcd(6656,924)>10$, whereas that gcd
-is four. The tests in this proof are in \texttt{fourdoubled.py}.
+is four. The tests in this proof are in \WGTfile{verification/rank/fourdoubled.py}{\texttt{fourdoubled.py}}.
 \end{proof}
 
 
@@ -13268,7 +13289,7 @@ For each pair $a,e$, match $c,f$ by equality of the shifts,
 then require $-1-e-f$ on the list for $x$. There are seven
 rows modulo $L$. The same packet completion test as above
 again eliminates every row. Both computations are in
-\texttt{doublerow.py}. The upper bounds on all exponents of
+\WGTfile{verification/rank/doublerow.py}{\texttt{doublerow.py}}. The upper bounds on all exponents of
 two, three and five are respectively $39,38,36$ as before.
 
 \paragraph{The moving odd place.}
@@ -13874,7 +13895,7 @@ Corollary~\ref{sq:single-packet}. That proposition forces
        \qquad \operatorname{sign}(Y)=-\operatorname{sign}(Z).
 \]
 
-We give the modular test in \texttt{fourpairs.py}. Define
+We give the modular test in \WGTfile{verification/rank/fourpairs.py}{\texttt{fourpairs.py}}. Define
 \[
  L_n=2^a3^b5^c\gcd(2^n-1,3^n-1,5^n-1),\qquad
 \begin{array}{c|ccc}
@@ -14392,7 +14413,7 @@ In particular an odd degree omitting five must contain
 three. Otherwise it equals $PQ$, which is $\pm2\bmod5$,
 contrary to the coefficient condition on $H_5$.
 
-All finite tests below are in \texttt{joint.py}. Put
+All finite tests below are in \WGTfile{verification/rank/joint.py}{\texttt{joint.py}}. Put
 \[
  L=16\cdot9\cdot7\cdot11
            \gcd(2^{60}-1,3^{60}-1,7^{60}-1,11^{60}-1)
@@ -14864,7 +14885,7 @@ if both omit thirteen. There are $16\,072$ choices of
 quartet and triple satisfying the pair, norm and parity
 conditions. Of these, $14$ admit one or more patterns,
 and none admit the required pair. The finite tests are
-in \texttt{five1113.py}.
+in \WGTfile{verification/rank/five1113.py}{\texttt{five1113.py}}.
 \end{proof}
 
 
@@ -14971,7 +14992,7 @@ exactly one odd degree. When $q=11$, at most one equal
 pair of compulsory companions occurs in $H_7$.
 \end{proposition}
 \begin{proof}
-We describe the finite tests in \texttt{mixed5.py}. By
+We describe the finite tests in \WGTfile{verification/rank/mixed5.py}{\texttt{mixed5.py}}. By
 Corollary~\ref{core:fivesquare} the principal index at
 five is one. The four members of $H_5^\circ$ have coefficients
 $\pm1$, signed sum of degrees one, and degrees dividing
@@ -15245,13 +15266,13 @@ in exponent representatives $(a,b,c)$ for $2^a3^b c$, is
 \[
                     (0,0,91),(2,0,91),(4,1,13),(7,0,7).
 \]
-The last filter is in \texttt{mixed5.py} and the triple
-test is in \texttt{edge513.py}.
+The last filter is in \WGTfile{verification/rank/mixed5.py}{\texttt{mixed5.py}} and the triple
+test is in \WGTfile{verification/rank/edge513.py}{\texttt{edge513.py}}.
 
 Write $\alpha=v_2(M)$, $\beta=v_3(M)$. The two genuine packet
 congruences \eqref{sq:j} at seven and thirteen give
 $\alpha\equiv0$ or $6\bmod12$, by testing both exponents
-modulo twelve and both signs in \texttt{edge513.py}.
+modulo twelve and both signs in \WGTfile{verification/rank/edge513.py}{\texttt{edge513.py}}.
 Therefore $v_2(B)=\alpha-1$ is $11$ or $5$ modulo twelve.
 The four dyadic valuations in the quartet are distinct modulo
 twelve and different from $v_2(B)$, so strictly below it
@@ -15313,7 +15334,7 @@ omissions and
 \]
 by Lemma~\ref{sq:rare}.
 
-The following finite check is \texttt{single7paired.py}.
+The following finite check is \WGTfile{verification/rank/single7paired.py}{\texttt{single7paired.py}}.
 Use the modulus
 \[
     L_n=\prod_{r=2,3,5,7}r^{h_r}
@@ -15362,7 +15383,7 @@ Make the same contrary assumption and write
 $P=M_{11}=11^{2a-1}$, $Q=M_{13}=13^{2b-1}$. The reduction
 to $t=4$ or $8$ applies unchanged, as does the fact that no
 odd nonunit degree omits two of the primes $3,11,13$.
-We give the finite tests of \texttt{joint1113.py}.
+We give the finite tests of \WGTfile{verification/rank/joint1113.py}{\texttt{joint1113.py}}.
 
 \paragraph{Power lists.}
 Use
@@ -15775,7 +15796,7 @@ support and arbitrary positive exponents through
 $183,182,180,180$ at two, three, seven, thirteen
 respectively. Require the three even hits by testing
 the two possible common shifts for each lifted odd triple.
-Neither row lifts. All checks are in \texttt{joint713.py}.
+Neither row lifts. All checks are in \WGTfile{verification/rank/joint713.py}{\texttt{joint713.py}}.
 \end{proof}
 
 
@@ -15821,7 +15842,7 @@ even entries. There is no moving pair to consider.
 Require a common prime on $X,Y$ and test the two equations
 $1+Z+E+F=0$, $X-Y=E-F$ modulo $L_{60}$, allowing
 either order on the changed terms. No pair of patterns
-remains, by \texttt{sparse7four.py}.
+remains, by \WGTfile{verification/rank/sparse7four.py}{\texttt{sparse7four.py}}.
 \end{proof}
 
 
@@ -15934,7 +15955,7 @@ The residues of $Y,Z$ modulo seven are $6,3$ in some order,
 and $Y\equiv1\bmod13$. Test this equation modulo $L$ with
 $2\le i\le63$, $1\le w\le61$, $1\le j\le63$. None of
 the $33$ matches extends. The computation is
-\texttt{single13small.py}.
+\WGTfile{verification/rank/single13small.py}{\texttt{single13small.py}}.
 \end{proof}
 
 
@@ -16050,7 +16071,7 @@ their thresholds. The second equation of
 But $E_3$ has five-part $25$, impossible since no
 denominator can have five-part five by
 Lemma~\ref{sq:sparse}. This finishes the arithmetic test
-in \texttt{fourisolated.py}.
+in \WGTfile{verification/rank/fourisolated.py}{\texttt{fourisolated.py}}.
 
 \paragraph{Consequences for the four-rows.}
 The case $t=4$ cannot occur. If all odd signs agree across
@@ -16305,7 +16326,7 @@ Use $\pm2^i3^b c h$ modulo $L_{60}$ with $i\ge1$, $c\mid143$,
 $h=1,5,125$ and \eqref{sq:exponent-grid}. Indeed a seven-proper
 position is inactive at five. Both residue lists have size
 $13526$ and there is no match. All tests are in
-\texttt{largeshift.py}.
+\WGTfile{verification/rank/largeshift.py}{\texttt{largeshift.py}}.
 \end{proof}
 
 
@@ -16438,7 +16459,7 @@ The exponents of two here use period $180$ since both
 even entries omit three. Test $1+Z+E+F=0$ modulo
 $L_{180}=189891760908049200$ using $i=j=0$
 and $u=0,1,2$. There is no lift. The finite checks
-are in \texttt{sparse11four.py}.
+are in \WGTfile{verification/rank/sparse11four.py}{\texttt{sparse11four.py}}.
 \end{proof}
 
 
@@ -16465,7 +16486,7 @@ weight is at least $12/49$, requiring at least $48$ positions
 of denominator at least fourteen, impossible after reserving
 the vacuum, the fours, the packets and the six hits.
 We give a direct exclusion at index one using
-\texttt{mixed711.py}.
+\WGTfile{verification/rank/mixed711.py}{\texttt{mixed711.py}}.
 
 Use $L=L_{60}$ and $H=16\cdot27\cdot385$ as in the proof of
 Proposition~\ref{sq:mixed5-quartets}. For an integer $x$,
@@ -16952,7 +16973,7 @@ divisibility by the omitted prime, independent of its index.
 In particular for $m\ge3$ the positions of degrees represented
 by $105,560$ would still be Galois fixed and in
 $P_2,P_3,H_{13}$, with gcd $35$.
-The finite tests are in \texttt{all13.py}.
+The finite tests are in \WGTfile{verification/rank/all13.py}{\texttt{all13.py}}.
 
 \paragraph{From residues to exact degrees.}
 The four degrees have the form
@@ -17073,7 +17094,7 @@ since any moving orbit consists of even degrees.
 Choose the least residue omitting five as $a_1$, order the
 other two residues and test both common shifts
 $-(1+\sum_i a_i)/2$ modulo $L$ for the even terms $e_i$.
-As in \texttt{pairs.py}, the search can first filter possible
+As in \WGTfile{verification/rank/pairs.py}{\texttt{pairs.py}}, the search can first filter possible
 third entries $w$ by requiring each of
 $x-y-1,y-x-1,x+y+1$ to be a sum of $w$ and twice a signed
 even entry modulo any divisor of $L$, where $x,y$ are the
@@ -17125,7 +17146,7 @@ at each occurrence.
 \end{array}
 \]
 The lists and their sign and representation checks are
-in \texttt{sparse7six.py}.
+in \WGTfile{verification/rank/sparse7six.py}{\texttt{sparse7six.py}}.
 
 Apply the principal trace at three as in
 Theorem~\ref{sq:tight-thirteen} to each triple. Thus the
@@ -17787,7 +17808,7 @@ $UP-s$. For $L<Q<P$ and $Q<L<P$, use
 \]
 Thus for the last term use $P=L H$, where $H$ ranges over
 the positive even powers of five dividing $UQ-s$.
-This enumeration in \texttt{pairedcrt.py} gives $2328$
+This enumeration in \WGTfile{verification/rank/pairedcrt.py}{\texttt{pairedcrt.py}} gives $2328$
 and $2167$ candidates at eleven and thirteen respectively.
 None satisfies both congruences.
 \end{proof}
@@ -17910,7 +17931,7 @@ $X$ and $Y$, imposing $X+Y\equiv0\bmod L$ whenever
 either has absolute residue five modulo eleven. For each
 $Z$ without this absolute residue and each allowed $E$,
 look up $F=-1-Z-E$ and the required difference. There
-are no solutions. The tests are in \texttt{sparse7pair11.py}.
+are no solutions. The tests are in \WGTfile{verification/rank/sparse7pair11.py}{\texttt{sparse7pair11.py}}.
 \end{proof}
 
 
@@ -18080,7 +18101,7 @@ At $t=8$ there are $7142$ signed odd residues. Require the
 two negative signs in each triple as before. The only triple
 is $(76895,-76545,-351)$ up to order. The finite tests,
 including verification of all its representations and
-the lifts below, are in \texttt{sparse13six.py}. Its
+the lifts below, are in \WGTfile{verification/rank/sparse13six.py}{\texttt{sparse13six.py}}. Its
 signed equation is
 \[
                 1+35\cdot13^r-35\cdot3^s-3^u13^v=0
@@ -18325,8 +18346,8 @@ $|k_{11}|=1$ requires exactly two with the same representation.
 At thirteen also require a three-free term divisible by
 thirteen.
 
-Here are the counts from \texttt{repeat711.py} and
-\texttt{repeat713.py}, with the full list counted after
+Here are the counts from \WGTfile{verification/rank/repeat711.py}{\texttt{repeat711.py}} and
+\WGTfile{verification/rank/repeat713.py}{\texttt{repeat713.py}}, with the full list counted after
 the comparison to $h$.
 \[
 \begin{array}{c|r|r|rrr|r}
@@ -18492,7 +18513,7 @@ leaving $i<4$ and $u<2$ unchanged. These ranges are
 exhaustive by periodicity of the three powers modulo $K$
 from exponents four, three and one, respectively.
 Retest the equation modulo $K$.
-The two surviving rows in \texttt{single13one.py} have
+The two surviving rows in \WGTfile{verification/rank/single13one.py}{\texttt{single13one.py}} have
 $a\equiv2\bmod180$ and
 \[
 \begin{array}{rr|rr}
@@ -18596,7 +18617,7 @@ is neutral there. Indeed all eleven-active denominators
 are powers of eleven.
 
 Here is the entire congruence check in
-\texttt{seventri.py}. Write $d=2^a3^b5^c11^e$, $c=0,1$,
+\WGTfile{verification/rank/seventri.py}{\texttt{seventri.py}}. Write $d=2^a3^b5^c11^e$, $c=0,1$,
 and use successively
 \[
    (N,B)=(60,2),(180,3),(4860,6), \qquad
@@ -18719,7 +18740,7 @@ from \eqref{sq:crt} and \eqref{sq:j},
       UP\equiv s\bmod Q,\qquad UQ\equiv s\bmod P,\qquad
                   (U/5)PQ\equiv s\bmod5 .
 \]
-The check is in \texttt{paired713crt.py}.
+The check is in \WGTfile{verification/rank/paired713crt.py}{\texttt{paired713crt.py}}.
 \end{proof}
 
 
@@ -18862,7 +18883,7 @@ exceed $25/2$ by Lemma~\ref{sq:sparse-gcd}.
 All gcd tests include $L$ in the gcd. This is valid
 since $16,27>25/2$, and in the last test five is not
 common to both terms. No pair of patterns survives.
-All the arithmetic tests here are in \texttt{sparse5four.py}.
+All the arithmetic tests here are in \WGTfile{verification/rank/sparse5four.py}{\texttt{sparse5four.py}}.
 
 \paragraph{Dyadic exponents.}
 The congruences \eqref{sq:j} and \eqref{sq:crt}, the
@@ -19038,7 +19059,7 @@ There are six unordered matches, all with distinct
 exponent representations. Thus all members are fixed,
 because the reductions of identical degrees coincide.
 By Proposition~\ref{sq:packet-signs} the signs sum to
-zero. Four matches remain in \texttt{one713.py}.
+zero. Four matches remain in \WGTfile{verification/rank/one713.py}{\texttt{one713.py}}.
 
 In each, one term is $-260$ exactly. Write the remaining
 three terms with positive exponents $i,j,h$. Their
@@ -19179,7 +19200,7 @@ since a moving degree and a fixed degree have different
 absolute coefficients. Neither $h'$ nor $v$ can be a
 companion by the preceding seven- and five-packet tests.
 
-The check in \texttt{repeat711b.py} uses the same
+The check in \WGTfile{verification/rank/repeat711b.py}{\texttt{repeat711b.py}} uses the same
 exponent grid modulo $L_{60}$, with absolute coefficient
 one for $m'$ and two for $x,y$. In the first case
 require $a\ge4$ and $a\equiv\alpha-1\bmod60$ for
@@ -19253,7 +19274,7 @@ Repeat the same enumeration with first denominator
 at most $4U$ and second denominator at most $3U+1$
 times the first in the variable case. If $P$ is
 last in that case, use $P/L\mid2UQ-s$. The
-$2425$ candidates in \texttt{pairedcrt73.py} all
+$2425$ candidates in \WGTfile{verification/rank/pairedcrt73.py}{\texttt{pairedcrt73.py}} all
 fail the two congruences.
 \end{proof}
 
@@ -19377,7 +19398,7 @@ simultaneously
        UQ\equiv s\bmod P,\qquad
            (U/p)PQ\equiv s\bmod p\quad(p=5,q)
 \]
-by \texttt{paired6crt.py}. This proves the assertion.
+by \WGTfile{verification/rank/paired6crt.py}{\texttt{paired6crt.py}}. This proves the assertion.
 \end{proof}
 
 
@@ -19403,7 +19424,7 @@ either order and with $U=2^\alpha3^\beta$ for
 $2\le\alpha\le30$ and $2\le\beta\le20$. When the
 digit sum two is allowed at five there are $2928$
 candidates, and allowing it at seven gives $1391$.
-None meets both congruences, by \texttt{paired57.py}.
+None meets both congruences, by \WGTfile{verification/rank/paired57.py}{\texttt{paired57.py}}.
 \end{proof}
 
 \begin{corollary}\label{sq:three-sparse}
@@ -19417,7 +19438,7 @@ phase. In the congruence table of
 Theorem~\ref{sq:sparse11four}, the missing line
 $(p,j_7)=(13,2)$ gives $\alpha\equiv7\bmod12$ in
 both columns, by the same substitutions in
-\texttt{paired57.py}. Hence in all cases $\alpha\ge3$
+\WGTfile{verification/rank/paired57.py}{\texttt{paired57.py}}. Hence in all cases $\alpha\ge3$
 and $n=M/4$ is even. This suffices for \eqref{sq:hits}.
 The degree lists, large-exponent comparisons and tests
 of the small exponents do not depend on the number of
@@ -19561,7 +19582,7 @@ and $z=\pm2^j3^w$. Use the moduli
  L=2^A3^B5^C\gcd(2^n-1,3^n-1,5^n-1).
 \]
 Here are the parameters and counts of signed exponent
-tuples by moving place, checked in \texttt{double7strong.py}.
+tuples by moving place, checked in \WGTfile{verification/rank/double7strong.py}{\texttt{double7strong.py}}.
 \[
 \begin{array}{r|ccc|rrr}
  n&A&B&C&x&y&z\\\hline
@@ -19632,7 +19653,7 @@ $[0,P-1]$. The distance from $[ad,b'd]$ to $P\ZZ$
 is $\max(0,\min(P-t_d,t_d-(b'-a)d))$. In every case
 the sum of its squares exceeds $6Pb'/5-a^2$, a
 contradiction. This is the last test of
-\texttt{double7strong.py}.
+\WGTfile{verification/rank/double7strong.py}{\texttt{double7strong.py}}.
 
 Finally suppose the rank is at most $75$.
 Use $m\le2$ by Theorem~\ref{sq:double-seven-four}.
@@ -19819,7 +19840,7 @@ None satisfies also
       UQ\equiv s\bmod P,\qquad
       j_pUPQ/p\equiv s\bmod p\quad(p=5,7)
 \]
-as verified in \texttt{paired6more.py}.
+as verified in \WGTfile{verification/rank/paired6more.py}{\texttt{paired6more.py}}.
 \end{proof}
 
 \begin{proposition}\label{sq:triplemixed73}
@@ -19854,7 +19875,7 @@ Take $\alpha=v_2(M)$, $\beta=v_3(M)$ modulo sixty
 and both signs in \eqref{sq:j} at seven, eleven and
 thirteen, with $M=5005\cdot2^\alpha3^\beta$.
 Both exponents are odd by direct substitution, as
-also checked in \texttt{paired6more.py}. Therefore
+also checked in \WGTfile{verification/rank/paired6more.py}{\texttt{paired6more.py}}. Therefore
 $M/5\equiv\pm1\bmod5$. But $B=M/10$ and
 Theorem~\ref{core:profile} with $j=1$ requires
 $B\equiv\pm1\bmod5$, a contradiction.
@@ -19871,7 +19892,7 @@ Then $m\le2$.
 \end{theorem}
 \begin{proof}
 Assume $m\ge3$. Put $P=\{5,7,11,17\}$, $C=6545$ and
-$L=L_{240}$. We detail the tests in \texttt{four17m4.py}.
+$L=L_{240}$. We detail the tests in \WGTfile{verification/rank/four17m4.py}{\texttt{four17m4.py}}.
 Use the centered residues $k_p(d)$ of $-j_p d\bmod p$,
 also on signed arguments.
 On all tested positions use \eqref{sq:legit} and
@@ -20612,7 +20633,7 @@ We may assume that two is the sole neighbor of five.
 Suppose $M_5=5$. By Proposition~\ref{sq:mixed5-quartets}
 we have $j=1$. Its eleven lifted quartets at $q=11$
 all have their unique odd member divisible by eleven,
-as checked in \texttt{mixed5.py}. Furthermore every odd
+as checked in \WGTfile{verification/rank/mixed5.py}{\texttt{mixed5.py}}. Furthermore every odd
 member of $H_{11}$ has degree divisible by seven.
 Indeed compare with a member there omitting three.
 Without seven the gcd is at most five, contradicting
@@ -21303,7 +21324,7 @@ residues, including $168$ prime to three. For
 each of the latter and each member of the entire
 list look up the required third signed residue.
 No match occurs. The verification is appended
-to \texttt{largeshift.py}.
+to \WGTfile{verification/rank/largeshift.py}{\texttt{largeshift.py}}.
 \end{proof}
 
 
@@ -21358,7 +21379,7 @@ Proposition~\ref{sq:mixed711}, since there are
 again fewer than forty-eight available positions.
 
 We describe the analogous verification for the first
-power in \texttt{mixed713six.py}. Use the lists of
+power in \WGTfile{verification/rank/mixed713six.py}{\texttt{mixed713six.py}}. Use the lists of
 Proposition~\ref{sq:mixed711} with thirteen in place
 of eleven, $L=L_{60}$ and $H=16\cdot27\cdot455$.
 Use absolute centered residue bound three at thirteen
@@ -21449,7 +21470,7 @@ the lists of lengths $25$ odd and $1502$ even at
 seven. Impose congruence modulo thirty-six on the
 two-exponents when both are at least four, and
 use the thirteen-norm bound twelve. No extension
-occurs, as checked in \texttt{mixpair13.py}.
+occurs, as checked in \WGTfile{verification/rank/mixpair13.py}{\texttt{mixpair13.py}}.
 With a pair use also the two savings $c_{12}$
 as in Proposition~\ref{sq:four5711}. With none
 we do not need those savings. In the former case
@@ -21739,7 +21760,7 @@ determined modulo $q$ since the lifting periods are
 multiples of $q-1$. The inequality on the exponents
 uses only representatives below the last threshold,
 which give exact exponents. This is the computation
-in \texttt{fourmix74.py}.
+in \WGTfile{verification/rank/fourmix74.py}{\texttt{fourmix74.py}}.
 
 For $p=5$ the first lift leaves eight tuples,
 none passing the trace at seven. For $p=7$ the second
@@ -22045,7 +22066,7 @@ Charge all but three remaining slots at $c_9$, with
 padding of weight zero if necessary. Omitting choices
 exceeding the slot count and checking $0\le s\le39$,
 $s\ge2x$ gives a contradiction in every case by
-\texttt{smallten74.py}. For $p=5$ the total cost
+\WGTfile{verification/rank/smallten74.py}{\texttt{smallten74.py}}. For $p=5$ the total cost
 exceeds $0.0383$. For $p=7$ the least margin exceeds
 $0.0128$ at $x=0$ and $0.0002$ at $x=1$.
 \end{proof}
@@ -22156,7 +22177,7 @@ quartets at five modulo $L_{60}$ are
  256256&729729&2985984&3459456
 \end{array}
 \]
-in the stated order in \texttt{fourrepeat74.py}. For a
+in the stated order in \WGTfile{verification/rank/fourrepeat74.py}{\texttt{fourrepeat74.py}}. For a
 representative $2^a3^b c$ and a residue pair $(u,v)$
 for $(\alpha,\beta)$ modulo sixty, the denominator is
 at least
@@ -22273,7 +22294,7 @@ evenness of the thirteen-coefficients of the new terms.
 Retain the norm and scalar product tests with the
 changed values above. The same two triples at five
 remain and neither has any completion at seven.
-The checks are in \texttt{four132.py}.
+The checks are in \WGTfile{verification/rank/four132.py}{\texttt{four132.py}}.
 \end{proof}
 
 
@@ -22579,7 +22600,7 @@ It suffices to take $2\le a\le35$ and, where relevant,
 $i\le4$. Indeed all $a\ge6$ are covered modulo thirty
 by $6,\ldots,35$ in the packet tests. The first modulus
 has stabilized there, and $p^{2i}$ vanishes in it from
-$i=4$ onwards. No choice survives in \texttt{runcrt74.py}.
+$i=4$ onwards. No choice survives in \WGTfile{verification/rank/runcrt74.py}{\texttt{runcrt74.py}}.
 \end{proof}
 
 
@@ -22774,7 +22795,7 @@ Thus $K\le23$, and Lemma~\ref{sq:short-run} applies.
 A second nonzero digit would force at least
 $7+18=25$ positions, impossible. Hence the only
 digit is three, giving twenty-one equal denominators.
-The test \texttt{runcrt74.py} of
+The test \WGTfile{verification/rank/runcrt74.py}{\texttt{runcrt74.py}} of
 Proposition~\ref{sq:runcrt74}, now with
 $p=7$, $D=55$, $C=3$, $U=17$ and $V=11$,
 gives $\alpha\ge17$ or $\beta\ge11$. The same
@@ -23044,7 +23065,7 @@ degrees, contrary to its three distinct degrees.
 Excluding the common position, the two triples have
 squared costs $(1,5)$ and $(5,1)$ at seven and eleven.
 Three choices must exceed at least one budget, namely
-six or ten. The computations are in \texttt{q2374.py}.
+six or ten. The computations are in \WGTfile{verification/rank/q2374.py}{\texttt{q2374.py}}.
 \end{proof}
 
 \begin{lemma}\label{sq:run1174}
@@ -23070,7 +23091,7 @@ the asserted consequences. Use the exponent test of
 Proposition~\ref{sq:runcrt74} with $p=11$, $D=35$,
 $C=2$, $U=61$ and $V=51$. The same period thirty
 suffices at five and seven. There are no survivors,
-as verified in \texttt{q2374.py}.
+as verified in \WGTfile{verification/rank/q2374.py}{\texttt{q2374.py}}.
 \end{proof}
 
 
@@ -23141,7 +23162,7 @@ automatic at $j=2$.
 At $j=2$, varying the exponents modulo sixty with
 both signs in \eqref{sq:j} gives $\alpha\equiv6\bmod12$.
 Put $C=1001$, $P=\{7,11,13\}$, $L=L_{60}$.
-We detail the finite tests in \texttt{q71174.py}.
+We detail the finite tests in \WGTfile{verification/rank/q71174.py}{\texttt{q71174.py}}.
 Repeat the test of two patterns from
 Theorem~\ref{sq:four17m4}, with just these three packet
 primes. In detail take $d=2^a3^bc$, $c\mid C$,
@@ -23382,7 +23403,7 @@ There is no listed residue
                     s(1-k_7(A)A-k_7(B)B)
 \]
 having seven-coefficient $s$. These two finite tests
-are in \texttt{q711m2.py}. Thus $H_7$ has six signs.
+are in \WGTfile{verification/rank/q711m2.py}{\texttt{q711m2.py}}. Thus $H_7$ has six signs.
 An odd number of them have odd degree. The positions
 omitting three and $q$ are distinct even degrees, so
 at most three have odd degree.
@@ -23502,7 +23523,7 @@ no common prime in the whole packet.
 For $Q_1$ the lists for $f,g$ and $z$ have length
 $100$ each and there is no match. For $Q_2$ the lengths
 are $1079,1078$, and seven matches occur up to exchange
-of $f,g$. The tests in \texttt{one71174.py} also check
+of $f,g$. The tests in \WGTfile{verification/rank/one71174.py}{\texttt{one71174.py}} also check
 the following details. Order $f,g$ so that the only
 position of the three omitting seven is $g$, with
 $k_{11}(g)=2$. Recall $\alpha\equiv1\bmod60$ and
@@ -23706,7 +23727,7 @@ three terms. Therefore
 \]
 Also $\sigma_B B\equiv1\bmod r$.
 
-For the test \texttt{kern7general.py} let
+For the test \WGTfile{verification/rank/kern7general.py}{\texttt{kern7general.py}} let
 $N=\operatorname{lcm}(60,r-1,q-1)$ and take $h=2$
 for $r=3,5$ and $h=1$ otherwise. Put
 $L=16r^h\gcd(2^N-1,r^N-1)$. In the indicated cases
@@ -23730,7 +23751,7 @@ $(j_5,j_{11},j_{13})=(1,2,1)$ then $m=0$ or $2$.
 \begin{proof}
 Assume $m>0$. Use $P=\{5,11,13\}$, $C=715$, $R=3^\beta C$
 and $L=L_{60}$. The finite tests appear in
-\texttt{triple1113.py}. The congruences \eqref{sq:j}
+\WGTfile{verification/rank/triple1113.py}{\texttt{triple1113.py}}. The congruences \eqref{sq:j}
 with exponents modulo sixty and both signs give fifteen
 choices, all with $\alpha\equiv0\bmod4$. Thus $n\ge4R$.
 
@@ -24024,7 +24045,7 @@ the periods divide sixty from exponents $4,2,2$, respectively.
 Use upper exponents $63,61,61$ and both signs. The numbers
 of different residues for $X,Y,Z$ are $(124,124,20)$ and
 $(124,120,21)$ for $t=2,3$ respectively. No triple sums to
-one, as verified in \texttt{mixed5711last.py}.
+one, as verified in \WGTfile{verification/rank/mixed5711last.py}{\texttt{mixed5711last.py}}.
 \end{proof}
 
 \begin{lemma}\label{sq:threecharges}
@@ -24327,7 +24348,7 @@ at $b=2$ and at $b=N+2$. The inequality
 $2d>p\max_{\ell\mid d}d_\ell$ for $p\in P$ can then be
 tested on the representatives of $d=2^a3^bc$, $c\mid35q$,
 since $2\cdot16,2\cdot27>q$.
-All tests below are in \texttt{packet23.py}.
+All tests below are in \WGTfile{verification/rank/packet23.py}{\texttt{packet23.py}}.
 
 \paragraph{Index two.}
 Use the three effective terms at seven with multiplicities
@@ -24532,7 +24553,7 @@ repeat the two-order test there. For a smaller power $X$
 up to $2U+1$ enumerate the other power $Y$ from its cube
 in steps of two in the exponent while $Y\mid UX-1$.
 This gives $185$ tests of the remaining two congruences,
-none successful. See \texttt{single713.py}.
+none successful. See \WGTfile{verification/rank/single713.py}{\texttt{single713.py}}.
 \end{proof}
 
 
@@ -24763,7 +24784,7 @@ Indeed a degree containing all four available primes
 would leave the other two degrees coprime by the signed
 sum, impossible by \eqref{sq:gcd}.
 
-For completeness the check in \texttt{principal7mix.py}
+For completeness the check in \WGTfile{verification/rank/principal7mix.py}{\texttt{principal7mix.py}}
 is as follows. Use $n=60$ or $36$ for $q=11$ or $13$,
 respectively, and the exponent grid
 \eqref{sq:exponent-grid} modulo $L=L_n$, with
@@ -24974,7 +24995,7 @@ Finally use the test of Proposition~\ref{sq:runcrt74}
 with $p=5$, $D=91$, $C=2$ or $1+5^{2i}$,
 $U=V=80$. The same period thirty in $a$ applies since
 $5^{60}\equiv1\bmod91$. There are no solutions
-by \texttt{run513.py}.
+by \WGTfile{verification/rank/run513.py}{\texttt{run513.py}}.
 \end{proof}
 
 
@@ -25030,7 +25051,7 @@ $2\gcd(d,e,L)>119$ unless the gcd contains sixteen
 or twenty-seven, by the combined comparison
 \eqref{sq:four-product}. Match the two pairs $(x,y)$,
 $(z,w)$ by the first equation. The counts in
-\texttt{repeat717.py} are
+\WGTfile{verification/rank/repeat717.py}{\texttt{repeat717.py}} are
 \[
 \begin{array}{r|rrr|r}
  h&|U|&x&y&\text{survivors}\\\hline
@@ -25138,7 +25159,7 @@ for $c=1$.
 In each case $s=1$ and $\alpha,\beta$ are even.
 At $(p,q)=(5,13)$ and $c=2$ there are twelve
 solutions, all with $\alpha$ even, for either $j_T$.
-The checks are in \texttt{pairsfast.py}.
+The checks are in \WGTfile{verification/rank/pairsfast.py}{\texttt{pairsfast.py}}.
 
 \paragraph{Excluding a second unit at five.}
 Let $(p,q)=(5,13)$, $A=2$. The congruence check of
@@ -25217,7 +25238,7 @@ factors and, at packet primes $p$ of index one, use also
 $k_p(d)^2\le p-3$ from the three or more proper positions.
 Take the same exact odd list at $t=8$ and the same
 residue lists at $t=4$ with $r=48$. The respective
-counts in \texttt{mixed717.py} are
+counts in \WGTfile{verification/rank/mixed717.py}{\texttt{mixed717.py}} are
 \[
 \begin{array}{c|r|rr|rr}
  &t=8&t=4&t=4&\multicolumn{2}{c}{t=4\ \text{odd, omitting}}\\
@@ -25324,7 +25345,7 @@ than three. This last threshold is detected since
 $16\cdot27\cdot5\cdot13\mid L$. The fifteen pairs
 $(a,b)$ give at most $205$, $6577$, $6577$ residues
 of $x,y,z$ respectively, with no solution, as verified
-in \texttt{small513.py}.
+in \WGTfile{verification/rank/small513.py}{\texttt{small513.py}}.
 \end{proof}
 
 
@@ -25377,7 +25398,7 @@ It suffices to use $4\le a\le36$, $j\le5$.
 Use $i=4$, $j=5$ if both terms vanish modulo $7^7$.
 When $a\ge7$ shift by a period of thirty into
 $7,\ldots,36$, so these choices are still available.
-The finite test is included in \texttt{runcrt75.py}.
+The finite test is included in \WGTfile{verification/rank/runcrt75.py}{\texttt{runcrt75.py}}.
 
 In Lemma~\ref{sq:run1174} the additional slot is
 covered by two members of $H_5$ outside all compulsory
@@ -25420,8 +25441,8 @@ $\sigma$ on the odd positions, as in
 Theorem~\ref{sq:rectangles}, and both signs separately
 at each even position. The odd tests leave $84$
 profiles and the even tests leave none. The computation
-is \texttt{eight1317.py}, using \texttt{rows} of
-\texttt{eights.py}.
+is \WGTfile{verification/rank/eight1317.py}{\texttt{eight1317.py}}, using \texttt{rows} of
+\WGTfile{verification/rank/eights.py}{\texttt{eights.py}}.
 \end{proof}
 
 \begin{theorem}\label{sq:eights75}
@@ -26024,7 +26045,7 @@ $U=715\cdot2^\alpha3^\beta$. For $2\le\alpha,\beta<110$
 and $s=\pm1$, enumerate every odd power $P$ of seven
 starting at the cube dividing $U-s$. None gives
 $UP/p\equiv s\bmod p$ simultaneously at $5,11,13$,
-as verified by \texttt{single75.py}. This proves the
+as verified by \WGTfile{verification/rank/single75.py}{\texttt{single75.py}}. This proves the
 first assertion.
 
 At $m=6$ Corollary~\ref{sq:free-single} gives at least
@@ -26083,7 +26104,7 @@ coefficient of each term is the centered residue of
 the negative unsigned degree modulo seven, unchanged
 by lifting. The three list sizes after these lifts
 are $2,1,1$. The computation in
-\texttt{seven3universal.py} leaves only
+\WGTfile{verification/rank/seven3universal.py}{\texttt{seven3universal.py}} leaves only
 \[
  (k_X,a,b)=(-1,4499,5),\quad (k_Y,i,c)=(1,3,3),
        \quad (k_Z,j,d)=(2,6,4499)
@@ -26210,7 +26231,7 @@ a contradiction.
 Finally take $2\le\alpha\le8$ and $11\le\beta\le120$.
 Use the test of Proposition~\ref{sq:runcrt74} with
 $p=5$, $D=7$, $j_7=1$ and strings $(2),(1,1)$.
-There are no solutions by \texttt{two75.py}. This
+There are no solutions by \WGTfile{verification/rank/two75.py}{\texttt{two75.py}}. This
 gives the remaining assertion.
 \end{proof}
 
@@ -26240,7 +26261,7 @@ all be odd. The common position $h$ of $H_7,V$ is even
 by the parity of the degree equation at seven.
 
 This is impossible by the following completion test
-in \texttt{four75.py}. Retain quartets one, two, three
+in \WGTfile{verification/rank/four75.py}{\texttt{four75.py}}. Retain quartets one, two, three
 and five in the list of Theorem~\ref{sq:fourrepeat74},
 since these have even $h$. Use the same list of
 $2918$ choices for a further term, but retain only odd
@@ -26269,7 +26290,7 @@ magnitude at most one, and that at most one degree
 among the four be divisible by $35$. Indeed outside
 the complete packets such divisibility is equivalent
 to being outside $D$. The four matches in
-\texttt{four75.py} have either
+\WGTfile{verification/rank/four75.py}{\texttt{four75.py}} have either
 \[
                 T=(1001,1365,1485)
              \quad\text{or}\quad T=(7371,715,8505).
@@ -26437,7 +26458,7 @@ Proposition~\ref{sq:packet-signs} and
 Corollary~\ref{sq:single-packet}.
 
 \paragraph{Finite periods.}
-Here are the arithmetic details of \texttt{quartets357.py}.
+Here are the arithmetic details of \WGTfile{verification/rank/quartets357.py}{\texttt{quartets357.py}}.
 For
 \[
              n=36,\ 180,\ 360,\ 720,\ 2160,\ 15120
@@ -26655,7 +26676,7 @@ in the definition of thresholds and moduli. Here
 $7\mid L_n$ throughout, so the three signs are determined
 by the exponents and multiplicities. At each lift match
 two signed terms to one minus the third modulo $L_n$.
-The counts in \texttt{seven2exact.py} are
+The counts in \WGTfile{verification/rank/seven2exact.py}{\texttt{seven2exact.py}} are
 \[
 \begin{array}{c|rrrrrrrr}
  n&36&180&360&720&2160&4320&8640&17280\\\hline
@@ -26738,7 +26759,7 @@ include $A_7=-225$ and $E_7=300$, both in $P_2$.
 The other four are even, since the first is the
 only seven-free odd nonunit.
 
-We give the small exact test in \texttt{except75.py}.
+We give the small exact test in \WGTfile{verification/rank/except75.py}{\texttt{except75.py}}.
 Seek four further signed terms of sum $-74$, each
 $-1$ modulo seven. Use the form
 $\pm 2^i3^a5^b$, $i\ge1$, $0\le a\le5$, $0\le b\le3$,
@@ -26791,7 +26812,7 @@ and uncharged companions. Repeat the arithmetic check,
 omitting the special increment in the line $v=6$ with
 overlap. At $x=0$ only $16$ sixes remain possible and
 at $x=1$ only $12,14,16,18$. This is
-\texttt{smallten75.py}.
+\WGTfile{verification/rank/smallten75.py}{\texttt{smallten75.py}}.
 \end{proof}
 
 
@@ -26836,7 +26857,7 @@ residue $-2$ and the other $-1$ modulo seven.
 Using the modulus $L$ in Proposition~\ref{sq:seven-profile},
 take all $\alpha,b,c$ in the ranges $3$ through $39$,
 $2$ through $38$ and $1$ through $36$, respectively.
-The test in \texttt{sevenm6.py} finds no $x+y$ congruent
+The test in \WGTfile{verification/rank/sevenm6.py}{\texttt{sevenm6.py}} finds no $x+y$ congruent
 to one minus a sum of three elements, with repetitions,
 of $\{6075,-13798485,-10935\}$, the possible $a_7$
 modulo $L$. This proves the claim.
@@ -27147,7 +27168,7 @@ the common divisor tests. Use $S=\{5,7,11\}$,
 $L=16\cdot27\gcd(2^{60}-1,3^{60}-1)$.
 Form residues of signed degrees $\pm2^a3^b c$,
 $c\mid8855$, using the exponent representatives in
-\texttt{pairs.py}. Require at least two prime
+\WGTfile{verification/rank/pairs.py}{\texttt{pairs.py}}. Require at least two prime
 factors, and for an even degree omission of an
 odd prime. At $p\in S$ use \eqref{sq:legit} with
 the stronger coefficient bound $k_p^2\le p-3$.
@@ -27168,7 +27189,7 @@ this is an upper bound on the actual gcd. Then
 require $g>\prod_{p\in S,\ p\nmid xy}p$ by
 Lemma~\ref{sq:joint-gcd}, using also two.
 
-The test \texttt{q2375.py} produces $688$ odd
+The test \WGTfile{verification/rank/q2375.py}{\texttt{q2375.py}} produces $688$ odd
 and $49238$ even residues. Choose the first odd
 hit $a=a_1$ omitting five, possible by the parity
 of the signed packet sum. Then $e=e_2,f=e_3$
@@ -27240,7 +27261,7 @@ five and eleven, and the bound $392h$ on squared
 centered residues of $h d$ modulo $343$. No triple
 passes the pairwise gcd tests at two, five and eleven
 and the total squared bound $392h-h^2$. These
-calculations are in \texttt{seven71175.py}.
+calculations are in \WGTfile{verification/rank/seven71175.py}{\texttt{seven71175.py}}.
 
 Finally suppose $j=1$ with rank at most $74$. As in
 Corollary~\ref{sq:gram74cases} the number $K$ of pure
@@ -27256,7 +27277,7 @@ so a distinct last digit would need at least
 $7+18=25$ positions. The only digit is therefore
 three, with $21$ equal pure denominators $B$ and
 $M_7=B^2/7$. The exponent test in
-\texttt{runcrt74.py} used in
+\WGTfile{verification/rank/runcrt74.py}{\texttt{runcrt74.py}} used in
 Corollary~\ref{sq:gram74cases} gives $\alpha\ge17$
 or $\beta\ge11$. Hence the six or seven hits with
 the high-activity charge save at least $0.11091$
@@ -27368,7 +27389,7 @@ to $-2105$ is present. Only
 \[
                  (195,195,195,-260,-2430)
 \]
-occurs, as verified by \texttt{h7odd75.py}. Since
+occurs, as verified by \WGTfile{verification/rank/h7odd75.py}{\texttt{h7odd75.py}}. Since
 $195$ has three-valuation one and $260$ has two-valuation
 two, these four terms are exact, hence so is the fifth.
 
@@ -27465,7 +27486,7 @@ the minimum nonunit degree of
 Theorem~\ref{sq:single-active}, and prime powers
 are excluded.
 
-The computation \texttt{single175711.py} stores each signed
+The computation \WGTfile{verification/rank/single175711.py}{\texttt{single175711.py}} stores each signed
 term modulo $L$ together with $|k|$. It gives $16828$
 distinct entries. The list sizes before removing repetitions
 for $i=0<v$, $v=0<i$, $i=v=0$, $h=0$ are
@@ -27527,7 +27548,7 @@ modulo $16\cdot27\cdot17\gcd(2^{144}-1,3^{144}-1,17^{144}-1)$.
 All three powers repeat with period dividing $144$ from
 exponents $4,3,1$ respectively. There are $5184$ residues
 for $2^i3^v$, and no match for any $f,h$, also checked by
-\texttt{single175711.py}.
+\WGTfile{verification/rank/single175711.py}{\texttt{single175711.py}}.
 \end{proof}
 
 
@@ -27672,7 +27693,7 @@ at all but three free slots in the arithmetic test of
 Theorem~\ref{sq:mixedfour75} by $c_9$ on every free slot.
 Discard the line $v=6$ with overlap since it uses a
 denominator of $120$. The calculation in
-\texttt{oddfour75.py} leaves seven types, all with $x=1$.
+\WGTfile{verification/rank/oddfour75.py}{\texttt{oddfour75.py}} leaves seven types, all with $x=1$.
 At $s=14$ only $v=1$ remains. Its two neutral tens
 and at least two further positions in each of their
 disjoint dyadic blocks are outside $P_2$, hence have
@@ -27742,7 +27763,7 @@ exponents from two through $61$. There are $720$
 choices for the residue and sign of $X$ after the
 condition modulo eleven. For each $a$ match $1-Y-4Z$
 to these choices with the required sign. Neither choice
-of $u$ gives a solution, by \texttt{h11c75.py}.
+of $u$ gives a solution, by \WGTfile{verification/rank/h11c75.py}{\texttt{h11c75.py}}.
 \end{proof}
 
 \begin{theorem}\label{sq:mixed51175}
@@ -27860,7 +27881,7 @@ order and look up
 \]
 Test also $E_r-E_s\equiv A_r-A_s\bmod L_N$.
 The numbers of distinct exponent and sign records are
-as follows, as verified by \texttt{dual75.py}.
+as follows, as verified by \WGTfile{verification/rank/dual75.py}{\texttt{dual75.py}}.
 \[
 \begin{array}{cc|rrrr}
 q&N&\text{triple}&(3,5)&(3,q)&(5,q)\\\hline
@@ -28021,7 +28042,7 @@ degree are
  (5049,4455,6885),\qquad (+,-,+),\qquad 3740 .
 \]
 In particular there are no two patterns.
-All finite tests are in \texttt{five1117.py}.
+All finite tests are in \WGTfile{verification/rank/five1117.py}{\texttt{five1117.py}}.
 \end{proof}
 
 
@@ -28260,7 +28281,7 @@ seven have distinct degrees and cannot both be
 moving at eleven. After dividing the seven-row
 by $j$ use scalar product $-2$ with the eleven-row.
 There is no solution for either $j$, as verified
-in \texttt{mixdouble75.py}.
+in \WGTfile{verification/rank/mixdouble75.py}{\texttt{mixdouble75.py}}.
 
 Hence $j=1$ with six signs at seven. As in
 Proposition~\ref{sq:four5711} charge sixteen
@@ -29134,7 +29155,7 @@ of exponent and signed divisor records are
 17&240&0
 \end{array}
 \]
-The verification is in \texttt{singleshort75.py}.
+The verification is in \WGTfile{verification/rank/singleshort75.py}{\texttt{singleshort75.py}}.
 \end{proof}
 
 
@@ -29186,7 +29207,7 @@ least three by Lemma~\ref{sq:sparse}.
 At each succeeding period keep exact exponents and lift
 the others in steps of the previous period up to the new
 upper limits. Reapply the tests. The successive counts in
-\texttt{double71175.py} are
+\WGTfile{verification/rank/double71175.py}{\texttt{double71175.py}} are
 \[
 \begin{array}{c|rrrr}
 N&60&180&540&5940\\\hline
@@ -29275,7 +29296,7 @@ scalar product and pairwise gcds with $L$ greater than
 three. The latter test suffices since $16\cdot81\cdot5\cdot17\mid L$.
 In order of increasing $a$ the three list sizes are
 $(164,12255,12257)$ and $(164,14949,14950)$.
-There is no match, as verified in \texttt{small517.py}.
+There is no match, as verified in \WGTfile{verification/rank/small517.py}{\texttt{small517.py}}.
 \end{proof}
 
 \section{Two simultaneous sparse runs with six fours}
@@ -29321,7 +29342,7 @@ If this digit is also the last, then $5c\le13$ forces $c=2$.
 Otherwise there are at least eight further pure powers of
 five with denominator at least $125$. This is impossible
 since $5c_{25}+8c_{125}+11c_{121}>0.36006$.
-The comparisons are in \texttt{m6runs.py}.
+The comparisons are in \WGTfile{verification/rank/m6runs.py}{\texttt{m6runs.py}}.
 \end{proof}
 
 \paragraph{Use in the prefix test.}
@@ -29403,7 +29424,7 @@ period to the next by keeping exponents below the old $h_p$
 and increasing the others by nonnegative multiples of the
 old period. These ranges suffice since $h_3\ge2$ throughout.
 The numbers of records, including the coefficients and
-choices of $U,V$, in \texttt{triple713.py} are
+choices of $U,V$, in \WGTfile{verification/rank/triple713.py}{\texttt{triple713.py}} are
 \[
  \begin{array}{c|rrr}
  N&12&60&180\\\hline
@@ -29494,10 +29515,10 @@ dimension, has rank at least $75$.
 
 We give the proof in the form of an exhaustive arithmetic
 certificate. The accompanying directory
-\path{verification/through76/through75/through74/rank} contains the driver \texttt{census.py},
-its Python modules and the source \texttt{search.cpp}.
+\WGTdir{verification/through76/through75/through74/rank}{\path{verification/through76/through75/through74/rank}} contains the driver \WGTfile{verification/through76/through75/through74/rank/census.py}{\texttt{census.py}},
+its Python modules and the source \WGTfile{verification/through76/through75/through74/rank/search.cpp}{\texttt{search.cpp}}.
 The single command
-\texttt{python3 census.py} checks the residue lemmas, generates
+\WGTfile{verification/through76/through75/through74/rank/census.py}{\texttt{python3 census.py}} checks the residue lemmas, generates
 the cases and runs the integer recursion. It requires Python
 3.10 or later and a C++17 compiler with signed 128-bit integers,
 invoked as \texttt{g++}, and the GMP development libraries
@@ -30374,7 +30395,7 @@ this obligation.
 
 The preliminary enumeration has $1914$ profiles, numbering from
 zero, with $6,433,993,478,4$ profiles on $3,4,5,6,7$ primes.
-Before the denominator recursion, \texttt{new\_profiles.py}
+Before the denominator recursion, \WGTfile{verification/through76/through75/through74/rank/new_profiles.py}{\texttt{new\_profiles.py}}
 checks the full hypotheses of a further exclusion on each of
 the following groups. Indices only identify the applications.
 The underlying arithmetic tests are also repeated by the driver.
@@ -30519,7 +30540,7 @@ least six of denominator at least $55$. Also use
 three even degrees from $H_5$ in addition to the
 odd nonunits of denominator at least $64$.
 The routine \texttt{verify1113} uses the actual lifted
-list from \texttt{five1113.py}. In each bound credit
+list from \WGTfile{verification/through76/through75/through74/rank/five1113.py}{\texttt{five1113.py}}. In each bound credit
 all prefix entries of the sets used, allowing even
 a common member to be credited twice in a union
 estimate. Combine the resulting lists by maxima.
@@ -31026,8 +31047,8 @@ unchanged. The first covers every preliminary profile numbered
 $460$ through $475$ and $532$ through $549$, all of which also
 go through the denominator recursion. The second covers
 profiles $600$ and $612$. Their arithmetic checks are in
-\path{verification/through76/through75/through74/audit/m4/packet711.py} and
-\path{verification/through76/through75/through74/audit/m6/mixed711check.py}, respectively.
+\WGTfile{verification/through76/through75/through74/audit/m4/packet711.py}{\path{verification/through76/through75/through74/audit/m4/packet711.py}} and
+\WGTfile{verification/through76/through75/through74/audit/m6/mixed711check.py}{\path{verification/through76/through75/through74/audit/m6/mixed711check.py}}, respectively.
 
 \subsection{A doubled seven-packet, a packet at eleven and a sparse five}
 
@@ -31059,7 +31080,7 @@ Use the same exponent enumeration and lifts as in
 Proposition~\ref{sq:double71175}, with $D=\{2,3,5\}$ in the
 period test, imposing only the congruences above and the
 gcd inequalities when the minima of exponents are exact.
-The successive counts in \texttt{packet711.py} are
+The successive counts in \WGTfile{verification/through76/through75/through74/audit/m4/packet711.py}{\texttt{packet711.py}} are
 \[
  \begin{array}{c|rrrr}
  N&60&180&540&1080\\\hline
@@ -31313,7 +31334,7 @@ $j_5=j_7=j_q=1$. The rank is at least $76$.
 By Theorem~\ref{sq:higher}, $m\le2$, $\alpha\ge6$,
 $H_7$ has six signs and $H_5\cup H_7$ has size nine.
 We sharpen the denominator estimates on these positions.
-The computations below are in \texttt{highq76.py}.
+The computations below are in \WGTfile{verification/through76/through75/rank/highq76.py}{\texttt{highq76.py}}.
 
 \paragraph{The quartet at five.}
 Set $n=48,36$ for $q=17,19$ respectively. Use the
@@ -31442,7 +31463,7 @@ The resulting contradictions are
 \section{Further exclusions at small multiplicities}
 
 Use $w=1/64$ and $c_b=w-1/b^2$. The comparisons below
-are repeated in \texttt{smallm76.py}.
+are repeated in \WGTfile{verification/through76/through75/rank/smallm76.py}{\texttt{smallm76.py}}.
 
 \begin{proposition}\label{sq:smallm76}
 The following rank bounds hold.
@@ -31774,7 +31795,7 @@ minima
 \]
 At least one denominator exceeds the last cutoff.
 The union and odd-degree estimates continue to apply.
-The routine \texttt{middle76.py} checks these minima.
+The routine \WGTfile{verification/through76/through75/rank/middle76.py}{\texttt{middle76.py}} checks these minima.
 At $\beta\ge11$ keep the stronger bounds of the
 original calculation.
 
@@ -32027,7 +32048,7 @@ Theorem~\ref{sq:mixtransfer75} one now has $x\le1$
 when counting pairs in $H_7$ alone. The remaining
 allowance there is less than $0.02650$, so the rest
 of that argument applies. The computation and bounds
-are in \texttt{mix71376.py}.
+are in \WGTfile{verification/through76/through75/rank/mix71376.py}{\texttt{mix71376.py}}.
 \end{proof}
 
 % mix51176.tex
@@ -32236,7 +32257,7 @@ is possible, so every even active denominator is at least
 forty. For $q=7$ without fourteens, similarly improve
 $12(c_{14}+c_{98})$ to $24c_{98}$. Both improved costs
 are impossible in the same tables.
-The script \texttt{mixedfour76.py} verifies the bounds and
+The script \WGTfile{verification/through76/through75/rank/mixedfour76.py}{\texttt{mixedfour76.py}} verifies the bounds and
 the resulting counts.
 \end{proof}
 
@@ -32282,7 +32303,7 @@ Use the periods and lifts of Proposition~\ref{sq:double71175}
 with $D=\{2,3,5\}$. At each period impose the equation divided
 by $j$, and the gcd tests when the minima of exponents are exact.
 Ordering the supports of $Y,Z$ by their bit masks, the counts in
-\texttt{packetmix76.py} are
+\WGTfile{verification/through76/through75/rank/packetmix76.py}{\texttt{packetmix76.py}} are
 \[
 \begin{array}{c|rrrrrrr}
 N&36&180&540&1080&5400&27000&135000\\\hline
@@ -32414,7 +32435,7 @@ test $2\le\alpha,\beta\le21$ with
 $5^{\gamma-1}\le2^{\alpha-1}3^\beta\cdot77+1$ using
 the congruences in that moment lemma and \eqref{sq:j}.
 The only two tuples are those stated. These inequalities
-and congruences are checked in \texttt{mixtrans76.py}.
+and congruences are checked in \WGTfile{verification/through76/through75/rank/mixtrans76.py}{\texttt{mixtrans76.py}}.
 \end{proof}
 
 \paragraph{The additional mixed charges.}
@@ -32484,7 +32505,7 @@ threshold at three by one on each lift as in
 Proposition~\ref{sq:double71175}.
 
 At each stage three tuples remain, as checked by
-\texttt{unit71113.py}. One term is always $-351$, exact
+\WGTfile{verification/through76/through75/rank/unit71113.py}{\texttt{unit71113.py}}. One term is always $-351$, exact
 at the final grid. In two tuples both other degrees
 have two-exponent at least $536$, impossible modulo
 $64$. In the last tuple the signed terms are
@@ -32553,7 +32574,7 @@ hypotheses on this fiber are unchanged. All the new charges
 there are on even denominators and cannot overlap the four
 extra odd positions. Use the same table with four additional
 slots of cost $c_{25}$ each. Both tests exceed the allowance
-in every case, as checked in \texttt{mixedtight.py}.
+in every case, as checked in \WGTfile{verification/through76/through75/rank/mixedtight.py}{\texttt{mixedtight.py}}.
 
 Now apply Lemma~\ref{sq:mixmoment75} and \eqref{sq:j}.
 For $2\le\beta$ up to each claimed minimum test both signs
@@ -32727,7 +32748,7 @@ Proposition~\ref{sq:double71175}. At period $36$ the
 eleven-threshold given by the modulus would be zero.
 Use one instead in the exponent enumeration only, to
 distinguish omission from presence. The counts in
-\texttt{mixsparse476.py} are
+\WGTfile{verification/through76/through75/rank/mixsparse476.py}{\texttt{mixsparse476.py}} are
 \[
 \begin{array}{c|rrrr}
 N&36&180&540&5940\\\hline
@@ -32997,7 +33018,7 @@ multiply $L_{n/3}$ by $3f_i$, where the successive $f_i$ are
 \[
   9721,58321,87481,131221,196831,472393,1,170061121 .
 \]
-The script \texttt{pairgrid76.py} checks divisibility of
+The script \WGTfile{verification/through76/through75/rank/pairgrid76.py}{\texttt{pairgrid76.py}} checks divisibility of
 successive moduli, $3^{n+a}\equiv3^a$ and
 $5^{n+b}\equiv5^b\pmod{L_n}$. Use exponents $0\le x<n+a$,
 $0\le y<n+b$, lifting as in Lemma~\ref{sq:four-pairs}
@@ -33092,7 +33113,7 @@ trivial three-phase. The ternary nonsixes have three-part
 at most nine. Each position lying in the unassigned
 slots was charged at most $c_9$.
 
-The routine \texttt{cost} in \texttt{pairgrid76.py}
+The routine \texttt{cost} in \WGTfile{verification/through76/through75/rank/pairgrid76.py}{\texttt{pairgrid76.py}}
 checks all remaining lines and counts as in
 Theorem~\ref{sq:smallten74}. The least excess is
 greater than $0.00044$.
@@ -33153,7 +33174,7 @@ summing to one modulo $729$ is the full quartet.
 This gives the same contradiction at three and five.
 Finally $\beta=5$ is impossible by \eqref{sq:j} at
 seven and eleven for either remaining $\alpha$.
-These checks are in \texttt{first732.py}.
+These checks are in \WGTfile{verification/through76/through75/rank/first732.py}{\texttt{first732.py}}.
 
 \paragraph{Two extra positions.}
 Among the coefficients of the eleven-row an odd number
@@ -33271,7 +33292,7 @@ split the open exponent ranges at $\alpha\ge120$ or
 $\beta\ge120$. Indeed the single-digit calculation of
 Lemma~\ref{sq:sparse-table76} for $p=17$ with
 $2\le\alpha,\beta<120$ and packet primes $5,7,11$
-has no solution by \texttt{bundle6check.py}.
+has no solution by \WGTfile{verification/through76/through75/rank/bundle6check.py}{\texttt{bundle6check.py}}.
 
 \subsection{An extra position with four fours}
 
@@ -33386,7 +33407,7 @@ proof uses the same bounds on two and three and only
 $2\cdot3^2<5^2,13^2$ to impose the lower bound on
 the three-parts of the odd degrees omitting five and
 thirteen. The procedure \texttt{records} in
-\texttt{dual75.py} with primes $(2,3,5,13)$ and
+\WGTfile{verification/through76/through75/rank/dual75.py}{\texttt{dual75.py}} with primes $(2,3,5,13)$ and
 $N=36$ already gives no triple or two patterns.
 Thus $A=2$. If the first run has length ten, charge
 the ten positions. Otherwise charge the five and
@@ -33494,7 +33515,7 @@ mixed cost bound following Lemma~\ref{sq:m6runs} with
 $r_p=21$, $D=B$. At $j=2$ the previous first-run
 and additional-position tests remain valid.
 The comparisons and the call to \texttt{records} are
-in \texttt{m6runs76.py}.
+in \WGTfile{verification/through76/through75/rank/m6runs76.py}{\texttt{m6runs76.py}}.
 
 \paragraph{A direct allowance for Theorem~\ref{sq:mixed711moment}.}
 Here is an alternative verification of the numerical reductions at
@@ -33660,7 +33681,7 @@ we have at least
   0.293+c_{10}+\min\big(2c_{15},\;
              c_{12}+2\min(c_{15},2(c_6+c_{30}))\big)>0.31541 ,
 \]
-a contradiction. The comparisons are in \texttt{sevenm676.py}.
+a contradiction. The comparisons are in \WGTfile{verification/through76/through75/rank/sevenm676.py}{\texttt{sevenm676.py}}.
 \end{proof}
 
 \section{A doubled seven with packets at five, eleven and twenty-three}
@@ -33734,7 +33755,7 @@ packet primes, and $|\operatorname{center}(d\bmod p)|^2
 \le p-3$ at $p=11,23$. The only triple is
 $(1035,-231,-805)$. Repeating the last two positions
 three times uses norm $1+3\cdot4>10$ at eleven.
-These computations are in \texttt{q23double76.py}.
+These computations are in \WGTfile{verification/through76/through75/rank/q23double76.py}{\texttt{q23double76.py}}.
 \end{proof}
 
 \section{Exponent bounds from simultaneous sparse congruences}
@@ -33850,7 +33871,7 @@ pure positions at $r$. Thus Lemmas~\ref{sq:short-run}
 and~\ref{sq:sparse} give the last assertion.
 
 Here are the finite details of the exponent test in
-\texttt{sparse76.py}. Use $3\le\alpha<H$, $2\le\beta<36$,
+\WGTfile{verification/through76/through75/rank/sparse76.py}{\texttt{sparse76.py}}. Use $3\le\alpha<H$, $2\le\beta<36$,
 both signs, and put $U=2^\alpha3^\beta\prod_{r\in J}r$.
 For a sparse prime with the other powers known, write
 $v=sM/P_p$ and $C=\sum_i c_{p,i}p^{2(a_p-i)}$.
@@ -34164,7 +34185,7 @@ Thus keep $2uv>13^b$ when $v<Q$ and $(r=0$ or $s=0)$,
 and for $r<4$, $s<3$ keep the individual degree and
 centered-residue tests at thirteen. The grid with $n=36$
 gives $62,2501,2501$ residues and no admissible triple as
-verified by \texttt{pairsfast76.py}.
+verified by \WGTfile{verification/through76/through75/rank/pairsfast76.py}{\texttt{pairsfast76.py}}.
 
 If the first run at five has length ten, its denominator
 is now at least $125$ since the digit sum is exhausted.
@@ -34232,7 +34253,7 @@ outside the high exponent saving as observed above. Now
  R_2<H+2c_{250}+5c_{25}+4c_{125}+c_{50}+2(c_6+c_{150}),
 \]
 a contradiction. The inequalities here are checked exactly in
-\texttt{pairsfast76.py}.
+\WGTfile{verification/through76/through75/rank/pairsfast76.py}{\texttt{pairsfast76.py}}.
 \end{proof}
 
 \paragraph{Further concurrent reservations.}
@@ -34242,7 +34263,7 @@ test following Lemma~\ref{sq:matched-six76}. It is even.
 For $j_7=1$ once the first denominator $5^a$ is seen it
 also satisfies $\alpha\equiv2a-2\bmod12$ by the twelve
 classes of Theorem~\ref{sq:pairsfast}, checked again by
-\texttt{pairsfast76.py}. If this forces an increase,
+\WGTfile{verification/through76/through75/rank/pairsfast76.py}{\texttt{pairsfast76.py}}. If this forces an increase,
 all full two-parts are still required. As elsewhere, one may
 stop increasing the bound when it exceeds the cutoff.
 
@@ -34350,7 +34371,7 @@ pairs $c\ge1$, $h\ge0$, $c+h\le4$, exact comparison gives
                  \ \ge\ \frac{753622}{244140625}>0 ,
 \]
 a contradiction. The lifts and comparisons are verified
-in \texttt{odd713.py}.
+in \WGTfile{verification/through76/through75/rank/odd713.py}{\texttt{odd713.py}}.
 \end{proof}
 
 \section{Fusion products on the odd labels}
@@ -34444,7 +34465,7 @@ At each $M$ test both signs $u$ and $j=1,2,3,4$ for
 by \eqref{sq:j}, where $j=j_{13}$.
 
 In the order of Theorem~\ref{sq:odd71376} the counts
-in \path{verification/through76/through75/audit/fusion713.py} are
+in \WGTfile{verification/through76/through75/audit/fusion713.py}{\path{verification/through76/through75/audit/fusion713.py}} are
 \[
 \begin{array}{r|rrrr|r}
  M_0&\text{choices}&\text{linear}&\text{quadratic}&
@@ -34509,7 +34530,7 @@ distinct odd primes satisfying these bounds, except
 $(p,q,r)=(5,7,3)$ by Lemma~\ref{sq:five-seven}.
 Require $r\mid1+s pq$ and both subgroup tests in
 Proposition~\ref{sq:twin6}. This gives $32$ choices of
-$(p,q,r,s)$ in \path{verification/through76/through75/audit/twins76.py}.
+$(p,q,r,s)$ in \WGTfile{verification/through76/through75/audit/twins76.py}{\path{verification/through76/through75/audit/twins76.py}}.
 
 \paragraph{Four odd labels.}
 By Lemma~\ref{sq:rare}, put $T=(1+a_r+a_p+a_q)/2$.
@@ -34618,7 +34639,7 @@ residues, the sum modulo $R$, $v\equiv4\bmod36$,
 $s\not\equiv4\bmod12$ and $r\ge2$. Test $u\ge5$ only
 when $u<A$ is exact and defer the inequality $s<v$.
 
-In \path{verification/through76/through75/audit/sevenfusion76.py} the counts
+In \WGTfile{verification/through76/through75/audit/sevenfusion76.py}{\path{verification/through76/through75/audit/sevenfusion76.py}} the counts
 are $9,27,12,4,4,2$. At the last stage the representatives
 $(e,f,g,v,u,r,s)$ are
 \[
@@ -34743,7 +34764,7 @@ two lists for
              a_p=2T-1-a_q-a_r,\qquad e_p=a_p-T .
 \]
 The complete output, centered modulo $R$, from
-\path{verification/through76/through75/audit/packet71176.py} is
+\WGTfile{verification/through76/through75/audit/packet71176.py}{\path{verification/through76/through75/audit/packet71176.py}} is
 \[
 \begin{array}{c|rrrr}
 (p,q,r)&T&a_q&a_r&a_p\\\hline
@@ -35014,7 +35035,7 @@ put $T=(1+\sum_i a_i)/2\bmod L$ and require
 $a_i-T$ to occur in the corresponding even list for
 all $i$. Of $15\,372$ and $26\,356$ triples for the two
 powers respectively, none work. These tests and all
-cost inequalities are in \texttt{packets517.py}.
+cost inequalities are in \WGTfile{verification/through76/through75/rank/packets517.py}{\texttt{packets517.py}}.
 \end{proof}
 
 \section{Six fours and mixed five or seven}
@@ -35130,7 +35151,7 @@ differ as in Lemma~\ref{sq:paired}. All these additional
 positions are outside $P_2$ and the blocks of sixes, with
 trivial odd phases and even denominators. Now
 $c_{10}+c_{40}+c_{80}+3c_{10}>R$. The rational checks
-are in \texttt{mixsparse76.py}.
+are in \WGTfile{verification/through76/through75/rank/mixsparse76.py}{\texttt{mixsparse76.py}}.
 \end{proof}
 
 \begin{corollary}\label{sq:mixother76}
@@ -35230,7 +35251,7 @@ three since a selected thirty is inactive at two
 with trivial three-phase. Hence $3c_{10}+c_{20}>E-c_{12}$
 suffices. For $u\ge4$ use
 $2c_{10}+c_{40}+c_{80}>E$. The comparisons are in
-\texttt{mixother76.py}.
+\WGTfile{verification/through76/through75/rank/mixother76.py}{\texttt{mixother76.py}}.
 \end{proof}
 
 \section{Mixed five at first power}
@@ -35361,7 +35382,7 @@ quartet with odd degree $91$ or $351$ modulo $L$ is
                          91,364,624,896 .
 \]
 This is checked by calling \texttt{quartets} and
-\texttt{seven} in \texttt{mixed5.py}.
+\texttt{seven} in \WGTfile{verification/through76/through75/rank/mixed5.py}{\texttt{mixed5.py}}.
 
 Each signed relation $1+a_i+e_j+e_l=0$ or
 \eqref{sq:pairsum} holds with the degrees replaced by
@@ -35396,7 +35417,7 @@ even degrees $x,y$ of $H_7$ require
  \end{split}
 \]
 The even list formed above with $7\nmid d$ gives no
-such pair. The checks are in \texttt{mixhub76.py}.
+such pair. The checks are in \WGTfile{verification/through76/through75/rank/mixhub76.py}{\texttt{mixhub76.py}}.
 \end{proof}
 
 \section{Mixed five with packets at seven and thirteen}
@@ -35526,7 +35547,7 @@ The additional position avoids $H$ by its denominator and
 has even degree since $M_2\ge16$. Thus the saving here is
 at least $2c_{10}+c_{40}+c_{80}$. In each case the combined
 saving exceeds the allowance. The residue and cost checks
-are in \texttt{mixedshape76.py}.
+are in \WGTfile{verification/through76/through75/rank/mixedshape76.py}{\texttt{mixedshape76.py}}.
 \end{proof}
 
 \section{Reference calculation through rank seventy-five}
@@ -35542,7 +35563,7 @@ handles odd square dimension, so $2\mid M$. We use the
 construction of Section~\ref{sq:census} with this new $R$.
 We specify here the changes and the ranges of the earlier
 tests. The source for this calculation is in
-\path{verification/through76/through75/rank}. Run \texttt{python3 census.py}
+\WGTdir{verification/through76/through75/rank}{\path{verification/through76/through75/rank}}. Run \WGTfile{verification/through76/through75/rank/census.py}{\texttt{python3 census.py}}
 with assertions enabled, in the environment described in
 Section~\ref{sq:census}. The command runs all local residue
 and cost checks used here and both arithmetic versions of
@@ -35569,7 +35590,7 @@ only if it is not a multiple of any previous member and
 the sum remains at most $75$. Finally add the isolated
 odd prime costs and test the full bound. This gives the
 same families for each $S$, as checked in
-\texttt{coverage76.py} in \path{verification/through76/through75/audit}.
+\WGTfile{verification/through76/through75/audit/coverage76.py}{\texttt{coverage76.py}} in \WGTdir{verification/through76/through75/audit}{\path{verification/through76/through75/audit}}.
 
 Use Theorem~\ref{sq:eights75} for $m$. Enumerate packets,
 dense primes and sparse primes as in Section~\ref{sq:census}.
@@ -35583,7 +35604,7 @@ the two six-prime cases there. In
 Theorem~\ref{sq:bigone-general} omit the last pair
 $(13,5)$ from the general exclusion. The complete list
 of executed rejections in \texttt{profiles} is given by
-source line, $m$ and result in \texttt{branches.tsv}.
+source line, $m$ and result in \WGTfile{verification/through76/through75/audit/branches.tsv}{\texttt{branches.tsv}}.
 Counts on a line measure visits, so a discarded branch
 can represent many possible exponent choices.
 
@@ -35611,7 +35632,7 @@ Proposition~\ref{sq:fourruns76} permits the three ranges
 \]
 where $\alpha=v_2(M)$ and $\beta=v_3(M)$.
 
-The independent calculation in \texttt{reductions76.py}
+The independent calculation in \WGTfile{verification/through76/through75/audit/reductions76.py}{\texttt{reductions76.py}}
 compares the results at every call to the two weight
 tests taken together, the local residue test, the finite
 lift tables and the pure count test, in that order.
@@ -35646,7 +35667,7 @@ use of the exact first length.
 The preliminary counts by $k,m$ are in the introduction.
 The next table records the first applicable direct
 exclusion for each of $468$ profiles. The row numbers
-in \texttt{replay.txt} are zero-based in the preliminary
+in \WGTfile{verification/through76/through75/rank/replay.txt}{\texttt{replay.txt}} are zero-based in the preliminary
 list, prior to any further splitting.
 \[
 \begin{array}{rr|rr}
@@ -35740,7 +35761,7 @@ excludes $15$ profiles, of which nine are among those $52$.
 These additional arguments independently account for $72$
 profiles in all, including $53$ run through the recursion.
 They leave the counts unchanged.
-The lists \texttt{profiles.tsv} and \texttt{recursive.tsv}
+The lists \WGTfile{verification/through76/through75/audit/profiles.tsv}{\texttt{profiles.tsv}} and \WGTfile{verification/through76/through75/audit/recursive.tsv}{\texttt{recursive.tsv}}
 give the original tuples in decoded form and the exact
 correspondence to the recursive lists, including strengthened
 bounds and exact flags.
@@ -35812,8 +35833,8 @@ Theorem~\ref{sq:pairsfast76}, including the further
 concurrent reservations following it.
 
 \paragraph{Arithmetic and verification.}
-The program \texttt{switches76.py} reports the hypotheses
-selected in \texttt{readjob} in \texttt{switches.tsv}
+The program \WGTfile{verification/through76/through75/audit/switches76.py}{\texttt{switches76.py}} reports the hypotheses
+selected in \texttt{readjob} in \WGTfile{verification/through76/through75/audit/switches.tsv}{\texttt{switches.tsv}}
 and checks the scope of the exponent and digit refinements.
 In particular no first-power branch requiring twenty
 tens is reached. The recursive weight and slot inequalities use the new $R$.
@@ -35865,7 +35886,7 @@ Suppose \(M=2^\alpha3^\beta7\cdot11\) and seven and
 eleven are packet primes. Write \(j=j_{11}\).
 Then \(\alpha\ge6,\ \beta\ge3\). If both exponents
 are at most \(80\), their ordered pair belongs to the
-corresponding list of \(35\) pairs in \texttt{pairs711.py}.
+corresponding list of \(35\) pairs in \WGTfile{verification/through76/rank/pairs711.py}{\texttt{pairs711.py}}.
 There is no rank assumption.
 \end{proposition}
 \begin{proof}
@@ -35920,7 +35941,7 @@ new upper limit. All lower bounds in the table lie
 below or at the initial thresholds.
 
 At \(n=36\) the modulus is \(10087262640\).
-The program \texttt{seven711.cpp} forms one term of
+The program \WGTfile{verification/through76/rank/seven711.cpp}{\texttt{seven711.cpp}} forms one term of
 each of \(W,Y,Z\), with \(12,13,456\) choices, respectively.
 It stores the triples by signed sum modulo \(L_n\).
 Try three further terms in nondecreasing order with
@@ -35974,10 +35995,10 @@ strictly less than \(2g\) times the orbit length by
 Lemma~\ref{red:arithmetic}. The full orbit stays within
 the corresponding degree on \(H_7\).
 
-The verifier \texttt{check711.py} gives \(123,108\)
+The verifier \WGTfile{verification/through76/rank/check711.py}{\texttt{check711.py}} gives \(123,108\)
 choices of a row, two exponents and two subsets at
 the respective indices \(1,2\). It compares the sets of
-exponent pairs directly with \texttt{pairs711.py}.
+exponent pairs directly with \WGTfile{verification/through76/rank/pairs711.py}{\texttt{pairs711.py}}.
 \end{proof}
 
 \subsection{Powers of a proper position}
@@ -36038,7 +36059,7 @@ indices. They apply to the reduced representatives because
 the period is divisible by ten and equal degrees have equal
 representatives. Call a term exact if \(x<a,\ y<b\) with
 the thresholds at that period. The continuation in
-\texttt{moment711.py} gives
+\WGTfile{verification/through76/rank/moment711.py}{\texttt{moment711.py}} gives
 \[
 \begin{array}{c|c|r|r|r}
  n&(a,b)&\text{rows}&\text{no exact term}&
@@ -36109,7 +36130,7 @@ of these cases.
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-The finite tests below are in \texttt{qmom77.py}.
+The finite tests below are in \WGTfile{verification/through76/rank/qmom77.py}{\texttt{qmom77.py}}.
 Use the proof of Lemma~\ref{sq:proper-powers} at an index-one
 prime \(p\). For a list of factors \(X_i\in H_p\), repetitions
 allowed, the common multiplicity of each position of denominator
@@ -36245,7 +36266,7 @@ at all ranks.
 \end{corollary}
 \begin{proof}
 Take the six lifted quartets at five obtained in
-\texttt{five1113.py}. Apply the lifting calculation of
+\WGTfile{verification/through76/rank/five1113.py}{\texttt{five1113.py}}. Apply the lifting calculation of
 Theorem~\ref{sq:qmom77}, here starting at period \(60\)
 and using \(c\mid143\). At periods \(180,540,1620\) there
 remain \(6,10,6\) lists. Each final list forces
@@ -36255,7 +36276,7 @@ The greatest of the least such exact degrees is \(429\).
 Hence \(M<429^4<2^{35}\) by Lemma~\ref{sq:proper-powers}.
 For \(5\le\alpha<35\), \(3\le\beta<35\), neither common
 sign in \eqref{sq:j} admits a pair with \(M<429^4\).
-See \texttt{midmom77.py}.
+See \WGTfile{verification/through76/rank/midmom77.py}{\texttt{midmom77.py}}.
 \end{proof}
 
 \subsection{Packets and signed triples}
@@ -36326,7 +36347,7 @@ product three with the seven-vector. The remaining
 squared norm at thirteen is one, and every seven-entry
 has magnitude at most one. The required scalar product
 $-1$ is therefore impossible. The two finite tests
-are in \texttt{four77.py}. We conclude that three
+are in \WGTfile{verification/through76/rank/four77.py}{\texttt{four77.py}}. We conclude that three
 positions outside $D$ are available also in this case.
 
 \paragraph{Concurrent charges.}
@@ -36439,7 +36460,7 @@ tested prime. Where all three primes are tested use
 also the pairwise bound, taking the gcd with $L$
 included and skipping a pair when this gcd is divisible
 by sixteen or twenty-seven. The resulting list is empty.
-The exact lists are tested by \texttt{allpacket77.py}.
+The exact lists are tested by \WGTfile{verification/through76/rank/allpacket77.py}{\texttt{allpacket77.py}}.
 \end{proof}
 
 % packets51777.tex
@@ -36463,7 +36484,7 @@ when $j=2$.
 Use Lemma~\ref{sq:rare} and Theorem~\ref{sq:paired-four}.
 We give a modular test for the signed equations, with
 unrestricted exponents of three primes. The script is
-\texttt{packets51777.py}. Put
+\WGTfile{verification/through76/rank/packets51777.py}{\texttt{packets51777.py}}. Put
 \[
  L=16\cdot9\gcd(2^{48}-1,3^{48}-1),\qquad
  N_n=32\cdot27\cdot5\gcd(2^n-1,3^n-1,5^n-1).
@@ -36651,7 +36672,7 @@ The two remaining cases are impossible since
  R_1<H+\Delta+
     \min(c_{512}+10c_{125}+c_{21},U+D+2c_{21}).
 \]
-All numerical comparisons are in \texttt{packets51777.py}.
+All numerical comparisons are in \WGTfile{verification/through76/rank/packets51777.py}{\texttt{packets51777.py}}.
 \end{proof}
 
 % eights77.tex
@@ -36782,7 +36803,7 @@ exceeds the allowance, as does one extra index
 costing at least $f(11)$ since $4j_7<7$.
 Apply Corollary~\ref{sq:rectangles-test} and
 Lemma~\ref{sq:eight1317}. The exact numerical
-comparisons are in \texttt{eights77.py}.
+comparisons are in \WGTfile{verification/through76/rank/eights77.py}{\texttt{eights77.py}}.
 \end{proof}
 
 \section{Companions and ternary blocks}
@@ -37235,7 +37256,7 @@ The same argument gives a lower cost
 \]
 For $x=0,1$ the $301,413$ comparisons exceed $A_x$
 by at least $0.013471,0.000208$ respectively,
-as checked in \texttt{mixedsmall77.py}.
+as checked in \WGTfile{verification/through76/rank/mixedsmall77.py}{\texttt{mixedsmall77.py}}.
 \end{proof}
 
 % twoq77.tex
@@ -37305,7 +37326,7 @@ that theorem at \(q=7,p=17\) uses the index \(j\) at seven
 only in the coefficient and odd omission tests. Both tests
 are given there for \(j=1,2\). Using \(j=1\) and periods
 \(48,240\) gives \(15640,0\) records. The comparisons and
-the lift are in \texttt{twoq77.py}.
+the lift are in \WGTfile{verification/through76/rank/twoq77.py}{\texttt{twoq77.py}}.
 \end{proof}
 
 % single77.tex
@@ -37380,7 +37401,7 @@ precisely of the distinguished pair. The argument at the
 end of Lemma~\ref{sq:pairgrid76} then gives $2g>21$ or
 $2g>35$ for the gcd of the two degrees, whereas $g\le8$.
 
-The exact check in \texttt{mixfour77.py} gives five records
+The exact check in \WGTfile{verification/through76/rank/mixfour77.py}{\texttt{mixfour77.py}} gives five records
 including the choices of principal sets. These have
 $\gamma=3$ and the following signed degrees $D_i=k_i d_i$.
 \[
@@ -37586,7 +37607,7 @@ if negative. If a remaining nonsix overlaps the hit
 omitting five, reduce their number by one but keep at
 least one with cost $c_{750}$, as in the cited proof.
 Charge $c_9$ on all but at most three unassigned slots.
-The calculation in \texttt{mixfour77.py} gives an excess
+The calculation in \WGTfile{verification/through76/rank/mixfour77.py}{\texttt{mixfour77.py}} gives an excess
 greater than $0.013$ throughout. Thus only the four
 blocks remain.
 
@@ -37613,7 +37634,7 @@ There is one residue at every stage, and the least
 nonnegative representative at the last stage exceeds
 $2^{77}$ in all four cases. This contradicts
 Lemma~\ref{sq:height77}. These checks are also included
-in \texttt{mixfour77.py}.
+in \WGTfile{verification/through76/rank/mixfour77.py}{\texttt{mixfour77.py}}.
 \end{proof}
 
 % mix51177.tex
@@ -37954,7 +37975,7 @@ Zeros denote four zeros. The last record at \(p=13\)
 has \(\gamma=3\) but \(z=2\), both exact since the
 threshold at five is four. Thus \(A_p\) has denominator
 with five-part five, contrary to Lemma~\ref{sq:sparse}.
-The calculation is in \texttt{iso77.py}.
+The calculation is in \WGTfile{verification/through76/rank/iso77.py}{\texttt{iso77.py}}.
 
 From the paragraph on the consequences for four-rows in
 Theorem~\ref{sq:four-isolated}, either \(\alpha=2,t=16\),
@@ -38057,7 +38078,7 @@ two congruences is $(m,\alpha,\beta,a)=(3,3,15,2)$
 with string $(3)$ and $\epsilon=-1$. The representative
 $a=2$ is exact, since the periodic reduction for large
 $a$ uses $7,8,9$. The comparisons and congruences are
-verified by \texttt{smallm77.py}.
+verified by \WGTfile{verification/through76/rank/smallm77.py}{\texttt{smallm77.py}}.
 \end{proof}
 
 Use the first-run, single-digit, mixed-norm and concurrent
@@ -38106,7 +38127,7 @@ With either possible digit sum at seven, apply the
 two-prime enumeration of Proposition~\ref{sq:sparse-common76}
 as in Lemma~\ref{sq:sparse-table76} over
 $2\le\alpha,\beta<120$. There are no solutions.
-The check and cost inequalities are in \texttt{both71377.py}.
+The check and cost inequalities are in \WGTfile{verification/through76/rank/both71377.py}{\texttt{both71377.py}}.
 
 Suppose the digit sum at seven is two. As in
 Proposition~\ref{sq:fourruns76} the remaining allowance is
@@ -38208,7 +38229,7 @@ Use $w=1/64$, $c_b=w-b^{-2}$ and the allowance
  R(m,J)=10^{-8}+m/16+\sum_{p\in J}j_p/p
                +(75-m-\sum_{p\in J}p j_p)w-1.
 \]
-Numerical tests are in \texttt{lowcrt77.py}, using
+Numerical tests are in \WGTfile{verification/through76/rank/lowcrt77.py}{\texttt{lowcrt77.py}}, using
 the enumeration in Lemma~\ref{sq:sparse-table76}
 with the stated exponent thresholds. A sum $A_p\ge T$
 costs at least $((p-1)T+1)c_{p^2}$ by
@@ -38333,7 +38354,7 @@ gcd these are the minima of the exponent pairs. Certify
 deficiency at thirteen by an even exponent or an exact
 exponent less than three, since $v_{13}(M)$ is odd and
 at least three. The successive counts from
-\texttt{double71377.py} are
+\WGTfile{verification/through76/rank/double71377.py}{\texttt{double71377.py}} are
 \[
 \begin{array}{c|rrrr}
 \text{without eleven, period}&36&180&&\\
@@ -38488,7 +38509,7 @@ a nonnegative multiple of the previous period while keeping
 the result below $h+n$.
 
 In the order of the fourteen periods, the counts of triples
-in \texttt{tri7q.py} are
+in \WGTfile{verification/through76/rank/tri7q.py}{\texttt{tri7q.py}} are
 \[
 \begin{array}{c|rrrrrrr|rrrrrrr}
  j=1&428&8&8&8&8&8&8&9&11&7&7&7&7&7\\
@@ -38697,7 +38718,7 @@ compute $C(U)=B n(U)$ from Lemma~\ref{sq:packet-products77},
 using $\chi_{O_b}(E_a)=J_a-7w_{ab}$. Require $B_0\mid C(U)$
 and $0\le 7j C(U)\le d_U$.
 
-The counts in \texttt{mixtriple77.py} after the lifts, after
+The counts in \WGTfile{verification/through76/rank/mixtriple77.py}{\texttt{mixtriple77.py}} after the lifts, after
 trace, and of arrays $w$ after the quadratic and cubic tests
 are as follows.
 \[
@@ -38940,7 +38961,7 @@ Proposition~\ref{sq:mixsparse476} applies for $q=11$
 without change. At $q=13$ replace eleven by thirteen
 throughout that test, with the same lower degree bound,
 gcd thresholds $7,91$ and periods $36,180,540,7020$.
-The counts in \texttt{mixsparse77.py} are
+The counts in \WGTfile{verification/through76/rank/mixsparse77.py}{\texttt{mixsparse77.py}} are
 $144,4,2,0$ and $246,4,2,0$ at $j=1$ and $2$ respectively.
 Thus $j=1$ and there are six signs. Since
 $R-C_1<0.18001<22w-4/25$, the first-power argument of
@@ -39251,7 +39272,7 @@ $0\le x\le7$, $\max(3,7-2x)\le U\le16-2x$, since
 $|H|\le16$. For $x>0$ use $2x\le s\le18$, the
 choices of $b$ above and $\lceil s/2\rceil\le h\le37$
 with the stated divisibility condition. The check
-\texttt{mix711high77.py} gives a strictly positive
+\WGTfile{verification/through76/rank/mix711high77.py}{\texttt{mix711high77.py}} gives a strictly positive
 excess over $R$ in every case. The least one is
 $33300868/1920996000000$, for two last alternatives
 at $(x,U,t,p,h)=(2,3,4,0,4)$. This proves the proposition.
@@ -39372,7 +39393,7 @@ four orbit sums, allowing repetition, compute
 $C(U)=Bn(U)$ above. Require $B_0\mid C(U)$ and
 $0\le 5C(U)\le d_U$.
 
-The check in \texttt{mix711first77.py} leaves respectively
+The check in \WGTfile{verification/through76/rank/mix711first77.py}{\texttt{mix711first77.py}} leaves respectively
 four, four and three arrays after the three orders.
 Writing $G$ for the gcd of all $C(U)$, the final
 $(B_0,G/B_0)$ are
@@ -39403,7 +39424,7 @@ and empty triple intersection, and meet in pairs by
 principality at two. Thus they are all distinct. There are
 $22$ unordered choices of the three supports.
 
-Here are the tests in \texttt{odd5q77.py}.
+Here are the tests in \WGTfile{verification/through76/rank/odd5q77.py}{\texttt{odd5q77.py}}.
 Lift the signed sum through periods
 \[
         12,60,120,240,720,2160,10800,54000,162000.
@@ -39536,7 +39557,7 @@ Enumerate $u,v,a,b$ in $[1,N+h_p)$ at their respective
 bases and test the signed equation modulo $L$, retaining
 the choices of exponents and coefficients. Lift as in
 Proposition~\ref{sq:triple71375}. The nine final records
-in \texttt{odd111377.py} all have $u<3$ or $v<3$
+in \WGTfile{verification/through76/rank/odd111377.py}{\texttt{odd111377.py}} all have $u<3$ or $v<3$
 and violate the corresponding inequality just obtained,
 using the representative of $a$ or $b$ as a lower bound.
 \end{proof}
@@ -39753,7 +39774,7 @@ In the fourth line with least seven-power $7^d$ one has
 $\alpha\equiv2-2d\bmod12$.
 \end{lemma}
 \begin{proof}
-Here is the calculation in \texttt{power477.py}.
+Here is the calculation in \WGTfile{verification/through76/rank/power477.py}{\texttt{power477.py}}.
 Set $D=M/(2^\alpha3^\beta)$ and use the same sign
 $s=-\epsilon$ throughout. At each packet prime $q$ require
 \[
@@ -40136,7 +40157,7 @@ part of Corollary~\ref{sq:mixother76} becomes
 The remainder of that proof applies unchanged, including
 the additional saving $c_{12}$ from three and the
 neutral-ten alternatives. All comparisons and residue
-checks are in \texttt{four6r77.py}.
+checks are in \WGTfile{verification/through76/rank/four6r77.py}{\texttt{four6r77.py}}.
 \end{proof}
 
 % mixed6r77.tex
@@ -40175,7 +40196,7 @@ costs at least $c_{20}$ and is inactive at all the
 mixed primes, since its denominator contains an isolated
 prime. None of the hit, moving or residual charges can
 meet any of the mixed-prime active sets.
-All finite comparisons below are in \texttt{mixed6r77.py}.
+All finite comparisons below are in \WGTfile{verification/through76/rank/mixed6r77.py}{\texttt{mixed6r77.py}}.
 
 \begin{proposition}\label{sq:mix7r77}
 Assume $S=\{2,3,5,7,q\}$ with two the only neighbor of
@@ -40559,7 +40580,7 @@ so that the right side becomes
 \]
 The additional claims follow by substitution. The
 comparisons and calls to \texttt{few} are in
-\texttt{six77.py}.
+\WGTfile{verification/through76/rank/six77.py}{\texttt{six77.py}}.
 \end{proof}
 
 \paragraph{Application of the sparse rules.}
@@ -40691,13 +40712,13 @@ square dimension has rank at least $77$.
 
 Take rank at most $R=76$. By Theorem~\ref{odd:result}
 it suffices to treat $2\mid M$. We give the full
-calculation in \path{verification/through76/rank}. With assertions
-enabled, run \texttt{python3 census.py} there, using
+calculation in \WGTdir{verification/through76/rank}{\path{verification/through76/rank}}. With assertions
+enabled, run \WGTfile{verification/through76/rank/census.py}{\texttt{python3 census.py}} there, using
 the environment of Section~\ref{sq:census}. The program
 generates the profiles and performs the local arithmetic
 and denominator tests. No previous search results are
 required. For additional checks of the coverage and
-arithmetic see \path{verification/through76/audit}.
+arithmetic see \WGTdir{verification/through76/audit}{\path{verification/through76/audit}}.
 
 \subsection{Coverage at the new rank}
 Use Sections~\ref{sq:census} and~\ref{sq:census76}
@@ -40716,7 +40737,7 @@ the distribution
 The support limit is unchanged by parity.
 The independent antichain enumeration of
 Section~\ref{sq:census76} is implemented for this rank in
-\texttt{coverage77.py}. This includes higher mixed
+\WGTfile{verification/through76/audit/coverage77.py}{\texttt{coverage77.py}}. This includes higher mixed
 supports. Theorem~\ref{sq:eights77} permits omission of
 all rows with $m=8$. For a count we retain some such
 rows through the local filters on six or more primes,
@@ -40726,13 +40747,13 @@ case $m=6$, $S=\{2,3,5,7\}$, $J=\{7\}$ can only
 affect a family already excluded by
 Theorem~\ref{sq:packet71176}.
 
-The file \texttt{branches.tsv} gives the source lines,
+The file \WGTfile{verification/through76/audit/branches.tsv}{\texttt{branches.tsv}} gives the source lines,
 multiplicities and manuscript labels of the preliminary
 rejections in \texttt{profiles}. These multiplicities
 refer to visits to a line. They precede expansion of
 the remaining parameters. For increases to the required
 activity or exponent within that generator after initial
-expansion, see the corresponding \texttt{updates.tsv}.
+expansion, see the corresponding \WGTfile{verification/through76/audit/updates.tsv}{\texttt{updates.tsv}}.
 Both tables are generated by instrumenting the driver
 and checking the resulting list of preliminary tuples
 against its original digest. In particular
@@ -40750,7 +40771,7 @@ An exact tuple in the ordinary small rectangle fails
 these bounds. The other branch takes digit sum at least
 two. No use of Theorem~\ref{sq:fourgram75} is required.
 
-The independent computations in \texttt{reductions77.py}
+The independent computations in \WGTfile{verification/through76/audit/reductions77.py}{\texttt{reductions77.py}}
 give the following counts. The weight tests are compared
 jointly, then the congruences and the tests of pure counts
 after expansion of the exponent ranges.
@@ -40774,16 +40795,16 @@ p&5&7&11&13&17&19&23\\\hline
 \]
 These give the hypotheses of Lemma~\ref{sq:short-run}
 in all such cases. The supplementary check
-\texttt{crt77.py} bounds every sparse power directly by
+\WGTfile{verification/through76/audit/crt77.py}{\texttt{crt77.py}} bounds every sparse power directly by
 the argument of Proposition~\ref{sq:sparse-common76} and
 compares the lists of small exponent tuples. Further,
-\texttt{ranges77.py} checks the congruences of
+\WGTfile{verification/through76/audit/ranges77.py}{\texttt{ranges77.py}} checks the congruences of
 Lemma~\ref{sq:power477} by enumerating both complete
 periods modulo the product and matching the two lists
 of powers.
 
 \subsection{The remaining profiles}
-The file \texttt{profiles.tsv} lists the $2956$ preliminary
+The file \WGTfile{verification/through76/audit/profiles.tsv}{\texttt{profiles.tsv}} lists the $2956$ preliminary
 profiles with their zero-based identifiers. The following
 table counts the $939$ direct exclusions by the first
 applicable result in the driver. A reference to a
@@ -40847,9 +40868,9 @@ In total $86$ profiles are changed. Respectively
 $5,76,4,1$ of these give $1,2,4,5$ rows, producing
 $2109$ assignments to the recursion. One row occurs
 twice, from profiles $2281$ and $2283$. The program
-runs this row once. The file \texttt{recursive.tsv} gives
+runs this row once. The file \WGTfile{verification/through76/audit/recursive.tsv}{\texttt{recursive.tsv}} gives
 the complete map to the $2108$ distinct jobs, checked
-in \texttt{partition77.py}. The job counts are
+in \WGTfile{verification/through76/audit/partition77.py}{\texttt{partition77.py}}. The job counts are
 \[
 \begin{array}{c|rrrrrr|r}
  k\backslash m&0&1&2&3&4&6&\text{total}\\\hline
@@ -40871,7 +40892,7 @@ Keep the recursion and all general bounds of
 Sections~\ref{sq:census} and~\ref{sq:census76}
 with the new slot count. We explain the further
 restrictions here. Their runtime hypotheses are recorded
-by \texttt{switches77.py} in \texttt{switches.tsv}.
+by \WGTfile{verification/through76/audit/switches77.py}{\texttt{switches77.py}} in \WGTfile{verification/through76/audit/switches.tsv}{\texttt{switches.tsv}}.
 At $m=3$ keep Theorem~\ref{sq:three5} and its
 seven-thirteen refinement, which are independent of rank.
 At four prime factors with four fours, the exact small
@@ -40937,7 +40958,7 @@ must satisfy
 \]
 This test removes some exact weight solutions, even when
 the signed equation and packet norm hold. For instance,
-\texttt{leaves77.py} gives three lists of length $75$
+\WGTfile{verification/through76/audit/leaves77.py}{\texttt{leaves77.py}} gives three lists of length $75$
 for $M=46800$, each with weight $1-M^{-2}$. They have
 the same proper terms at thirteen,
 \[
@@ -40952,7 +40973,7 @@ For a separate direct test take job $498$, where
 $m=6$, $S=\{2,3,5,7,11\}$, $M_3\ge3^{112}$, seven
 has packet index two, five and eleven are sparse and
 the only mixed edge is six. The three examples in
-\texttt{high77.py} have $65$ nonunit denominators
+\WGTfile{verification/through76/audit/high77.py}{\texttt{high77.py}} have $65$ nonunit denominators
 specified, all below $3\cdot10^8$, and ten required
 to exceed this cutoff. Their remaining weight exceeds
 $55/10^{18}$. By the hit counts after
@@ -41001,7 +41022,7 @@ First take $k\ge6$ and then $k\le5$.
 \end{array}
 \]
 As a separate implementation check,
-\texttt{wide77.py} selects the first and last jobs for
+\WGTfile{verification/through76/audit/wide77.py}{\texttt{wide77.py}} selects the first and last jobs for
 each occurring pair $(k,m)$, together with jobs $498$,
 $706$, $715$, $1548$ and $1651$. Starting at $577$,
 it uses a different sequence of cutoffs and GMP at
@@ -41546,7 +41567,7 @@ Try each odd $\gamma$ in the range, requiring the displayed
 bound with exponent $q-2$, the inverse modulo $p^\gamma$
 of $s K x^f y^e$ to lie in $L_{\gamma-2}$, and \eqref{sq:j}
 at each packet prime for some index one or two. The only
-survivor in \texttt{powers78.py} is the exception with
+survivor in \WGTfile{verification/rank/powers78.py}{\texttt{powers78.py}} is the exception with
 $C=15676=1+2\cdot25+5^6$.
 
 For $\gamma\ge50$ work modulo $p^{50}$ and take
@@ -41585,7 +41606,7 @@ The digit sum is at most four by Lemma~\ref{sq:sparse}.
 If $\gamma\ge9$ apply the proof of Lemma~\ref{sq:powers78}
 with $p=5$, $K=1001$ and $n=9$. The smaller packet
 prime is still seven, so that the bound $2500$ applies.
-The two tests in \texttt{power6x78.py} exclude
+The two tests in \WGTfile{verification/rank/power6x78.py}{\texttt{power6x78.py}} exclude
 $\min(\alpha,\beta)<120$.
 
 For $\gamma=3,5,7$ suppose $\alpha<120$. By
@@ -41648,7 +41669,7 @@ by the packet budget with at least three terms, and
 $d^{l-1}>l^{l-3}M$ by Lemma~\ref{sq:proper-strong78}.
 
 There is no relation $1+x+y+z=0$ with $x,y,z$ in the
-odd list, by direct addition in \texttt{means78.py}.
+odd list, by direct addition in \WGTfile{verification/rank/means78.py}{\texttt{means78.py}}.
 As $\alpha\ge6$, every odd degree is at most $n/16$
 for $n=M/4$. Apply the four-row proof in
 Proposition~\ref{sq:triple71375}, which uses this bound
@@ -41843,7 +41864,7 @@ by \eqref{sq:full-common}. For each lift of $a_i$
 test the two pair sums in \eqref{sq:matching} by
 looking up the complementary residues in the lists.
 No profile survives. The exact comparisons and the
-lift are verified in \texttt{eights78.py}.
+lift are verified in \WGTfile{verification/rank/eights78.py}{\texttt{eights78.py}}.
 \end{proof}
 
 \section{Further exclusions for several packets}
@@ -41907,7 +41928,7 @@ Lemma~\ref{sq:proper-powers} require
 \]
 The first equation determines \(z_3\). The successive
 tests leave \(160072,16,0\) choices.
-See \texttt{four78.py}.
+See \WGTfile{verification/rank/four78.py}{\texttt{four78.py}}.
 \end{proof}
 
 % eleven78.tex
@@ -41923,7 +41944,7 @@ lift the signed sum at five as in Theorem~\ref{sq:qmom77}
 through periods \(180,540,1620\). Each lift leaves five
 quartets. At thresholds \(4,5\), take the least exact
 degree in each quartet. The resulting list in
-\texttt{eleven78.py} is \(99,154,231,616,49896\).
+\WGTfile{verification/rank/eleven78.py}{\texttt{eleven78.py}} is \(99,154,231,616,49896\).
 By Lemma~\ref{sq:proper-powers} we have
 \[
    M<49896^4<385\min(2^{60}3^4,2^{10}3^{31}),
@@ -41952,7 +41973,7 @@ Use \(P=(2,3,t)\), degrees \(D_i\), multiplicities
 \(m=(j,1,1)\), coefficients \(k_i\), effective coefficients
 \(h_i=m_i k_i/j\), and the modulus and lift procedure
 of Theorem~\ref{sq:mixtriple77}. The exact tests are
-in \texttt{h7q78.py}. In the first case the exponent of
+in \WGTfile{verification/rank/h7q78.py}{\texttt{h7q78.py}}. In the first case the exponent of
 seventeen in each degree is at most one.
 At each \(q\in Q\) dividing the current modulus require
 \[
@@ -42058,7 +42079,7 @@ $(p,q,j_q)$ in the list
 \end{theorem}
 \begin{proof}
 Use the method of Theorems~\ref{sq:four-joint} and~\ref{sq:qmom77}.
-We describe the checks in \texttt{threeq78.py}.
+We describe the checks in \WGTfile{verification/rank/threeq78.py}{\texttt{threeq78.py}}.
 Write $P=\{5,p,q\}$ and $k_s(x)=\operatorname{center}_s(-j_s x)$.
 On the four positions of $H_5$ we use the following conditions.
 \begin{enumerate}
@@ -42170,7 +42191,7 @@ $m=4$ is impossible at every rank.
 \begin{proof}
 Suppose $m=4$. Put $P=\{7,11,13\}$ and $C=1001$.
 Use Proposition~\ref{sq:unit71113}, including its ten exponent
-classes, checked again in \texttt{sign7q78.py}. In particular
+classes, checked again in \WGTfile{verification/rank/sign7q78.py}{\texttt{sign7q78.py}}. In particular
 $H_7$ has six signs, $M\ge 2^{26}3^7 C$, and
 $\alpha\ge14$ unless $\alpha=2$, $\beta\ge25$. In the latter
 case, a proper degree in $H_7$ omitting three is at most
@@ -42231,7 +42252,7 @@ Lemma~\ref{sq:proper-strong78}.
 % lowcost78.tex
 \subsection{Small multiplicities at rank seventy-seven}
 Use \(w=1/64\), \(c_b=w-1/b^2\), and the arithmetic of
-\texttt{lowcost78.py}.
+\WGTfile{verification/rank/lowcost78.py}{\texttt{lowcost78.py}}.
 
 \begin{proposition}\label{sq:mix51178}
 On \(\{2,3,5,11\}\) with three fours, \(j_{11}=1\)
@@ -42313,7 +42334,7 @@ for \(13,17\). For \(19\) the same proof applies with
 the same bound \(2c\le70<p^2\) and stronger inequalities
 in \eqref{sq:smallbound75}. For each \(j\) the counts
 at periods \(36,180\) are \(1,0\), using
-\texttt{singleshort75.py}.
+\WGTfile{verification/rank/singleshort75.py}{\texttt{singleshort75.py}}.
 \end{proof}
 
 \begin{proposition}\label{sq:lowcrt78}
@@ -42401,7 +42422,7 @@ of one of the bounds. Require
 with \(C=1\), or also \(1+p^i\) for even \(0\le i\le\gamma-3\)
 when \(A=2\). With \(X=\max(2^\alpha,3^\beta)\), none
 survives \((M/(5X))^3>125 X\), as verified in
-\texttt{jointlow78.py}.
+\WGTfile{verification/rank/jointlow78.py}{\texttt{jointlow78.py}}.
 \end{proof}
 
 In these first three rows round the first two exponent
@@ -42494,7 +42515,7 @@ At \(\beta\ge11\) we therefore have exactly the same
 digit restrictions as in Proposition~\ref{sq:smallm77}.
 The CRT computation there applies unchanged. All new
 bounds and this computation are checked in
-\texttt{smallm78.py}.
+\WGTfile{verification/rank/smallm78.py}{\texttt{smallm78.py}}.
 \end{proof}
 
 Use the tests following Proposition~\ref{sq:smallm77},
@@ -42561,11 +42582,11 @@ similarly to one omitting two. Thus
 \]
 Consequently $\alpha\le16$ gives $\beta<430$,
 and $\beta\le8$ gives $\alpha<650$.
-Apply \texttt{few} from \texttt{sparse76.py} in
+Apply \texttt{few} from \WGTfile{verification/rank/sparse76.py}{\texttt{sparse76.py}} in
 these rectangles and keep the two inequalities.
 This gives precisely the displayed list before
 further restrictions. All calculations appear in
-\texttt{height78.py}. For the last assertions use
+\WGTfile{verification/rank/height78.py}{\texttt{height78.py}}. For the last assertions use
 Theorem~\ref{sq:three5} at three fours and
 Proposition~\ref{sq:smallm78} at two fours, where
 neither a digit sum of one nor a first digit of
@@ -42591,8 +42612,8 @@ of the proposition combine into
 Match powers of three to the signed inverse of
 $(7C+5^\gamma)2^\alpha$ and keep the three inequalities
 of Lemma~\ref{sq:proper-strong78} at seven.
-The computation in \texttt{pairheight78.py} under
-\path{verification/audit} gives
+The computation in \WGTfile{verification/audit/pairheight78.py}{\texttt{pairheight78.py}} under
+\WGTdir{verification/audit}{\path{verification/audit}} gives
 \[
 \begin{array}{r|r|r|r}
 \gamma&\text{triples }(\alpha,\beta,C)&\min\alpha&\min\beta\\\hline
@@ -43133,12 +43154,12 @@ positions with dyadic part at least four by the
 maximal part count. They are outside its block, and
 square powering gives at least eight such extras
 in total. This suffices since $8c_{20}>6c_{25}+2c_9$.
-All margins are positive by \texttt{quad78.py}.
+All margins are positive by \WGTfile{verification/rank/quad78.py}{\texttt{quad78.py}}.
 Only the four blocks with no extras remain.
 
 The final congruences and the bound $\beta<10+8\gamma$
 from that proof apply verbatim. The same lifts in
-\texttt{quad78.py} give no solution for odd
+\WGTfile{verification/rank/quad78.py}{\texttt{quad78.py}} give no solution for odd
 $3\le\gamma<50$, and least representatives greater
 than $2^{78}$ for $\gamma\ge50$. But the proof of
 Lemma~\ref{sq:height77} with $77$ slots gives
@@ -43242,7 +43263,7 @@ two denominators $a,b$, since a denominator $22$
 is impossible by the coefficient bound on $H_{11}$.
 In the ranges $9\le a\le15$ and $a\le b\le10a/(a-5)$
 these leave just the same three triples, as checked
-in \texttt{quadprime78.py}. Thus there is a new ten,
+in \WGTfile{verification/rank/quadprime78.py}{\texttt{quadprime78.py}}. Thus there is a new ten,
 twenty or thirty, the last inactive at two. It avoids
 $H_{11}$, $P_2$ and the blocks of sixes. Its five-
 and three-phases are trivial, as they agree with
@@ -43418,7 +43439,7 @@ per six). None is in any other charge, since those
 all have trivial three-phase. Use these positions
 instead of $U$, for at least $4c_{12}>0.02012$.
 This is the final contradiction.
-The bounds are checked in \texttt{quadseven78.py}.
+The bounds are checked in \WGTfile{verification/rank/quadseven78.py}{\texttt{quadseven78.py}}.
 \end{proof}
 
 % mixdouble78.tex
@@ -43686,7 +43707,7 @@ last column of Proposition~\ref{sq:mixed5-quartets},
 using $c\mid91$. This period still divides $360$, so
 use all the subsequent periods and thresholds of
 Theorem~\ref{sq:mix711first77}. The counts in
-\texttt{mix71378.py} after the lifts are
+\WGTfile{verification/rank/mix71378.py}{\texttt{mix71378.py}} after the lifts are
 \[
             6,6,18,14,5,4,4,4,4,4,4,4,4 .
 \]
@@ -43818,7 +43839,7 @@ With $38$ in place of $37$ for the available slots,
 repeat the integer calculation in
 Proposition~\ref{sq:mix711high77}, allowing $s\le19$
 and $h\le38$, with just the preceding modifications.
-The script \texttt{mix71178.py} verifies that the
+The script \WGTfile{verification/rank/mix71178.py}{\texttt{mix71178.py}} verifies that the
 test with $A=0.219,r=0$ still succeeds. Thus
 Lemma~\ref{sq:mixmoment75} applies as before. The following
 are the only alternatives with possible shortfall,
@@ -44007,7 +44028,7 @@ period $n$ the modulus is
 \]
 After forming $L_n$ replace each exponent threshold at
 $3,r$ by its maximum with one. The script
-\texttt{oddbig78.py} checks the lifting congruences and
+\WGTfile{verification/rank/oddbig78.py}{\texttt{oddbig78.py}} checks the lifting congruences and
 nesting at every step. At packet primes of index one
 dividing the modulus, impose the individual squared
 coefficient bound $p-3$ and aggregate bound $p-1$.
@@ -44073,7 +44094,7 @@ Lemma~\ref{sq:odd111377} with their stated hypotheses.
 For Lemma~\ref{sq:oddbig78} use $\alpha\ge120$ or
 $\beta\ge120$, except in rows one, two and four, where
 the corresponding thresholds are $(83,104),(96,120)$
-and $(30,120)$. In each case \texttt{oddbig78.py}
+and $(30,120)$. In each case \WGTfile{verification/rank/oddbig78.py}{\texttt{oddbig78.py}}
 checks $25M>D^4$ even using $\gamma=3$.
 
 When charging the last corollary, use the current lower
@@ -44129,7 +44150,7 @@ If $\beta<V$ then $2^\alpha<L_q(3^{V-1})$ for
 every $q\in J$ by Lemma~\ref{sq:proper-strong78}.
 The symmetric argument applies when $\alpha<U$.
 
-Here are details of \texttt{project78.py}. When an odd valuation
+Here are details of \WGTfile{verification/rank/project78.py}{\texttt{project78.py}}. When an odd valuation
 $\gamma_p=2a-1$ lies below a given odd threshold, enumerate
 $a$ from two up to but excluding the corresponding level.
 For each possible digit sum $C_p$ use the list
@@ -44186,7 +44207,7 @@ As in Lemma~\ref{sq:powers78}, lift the possible exponents
 modulo $\varphi(r^i)$ one level at a time, starting with
 $0\le b<r-1$ at level one and adding each multiple
 $k\varphi(r^i)$, $0\le k<r$, on passing to $i+1$.
-In \texttt{doublebig78.py} every least nonnegative
+In \WGTfile{verification/rank/doublebig78.py}{\texttt{doublebig78.py}} every least nonnegative
 representative exceeds $2^{79}$, contradicting
 Lemma~\ref{sq:egyptexponent78}.
 \end{proof}
@@ -44322,13 +44343,13 @@ Use the calculation of Lemma~\ref{sq:power477}, taking
 only the sparse modulus $p^2$ and trying all final
 digits from one through the given upper bound.
 The numbers of surviving pairs of level representative
-and digit in \texttt{power478.py} are $18,120,30,120,0$.
+and digit in \WGTfile{verification/rank/power478.py}{\texttt{power478.py}} are $18,120,30,120,0$.
 Only \eqref{sq:j} and \eqref{sq:crt} are used, so the
 conclusions also apply with no edge.
 \end{proof}
 
 \paragraph{Exponent and digit splits.}
-Here are the details implemented in \texttt{mfour78.py}.
+Here are the details implemented in \WGTfile{verification/rank/mfour78.py}{\texttt{mfour78.py}}.
 For nonexact profiles with all primes greater than three
 either sparse or packets, and sole edge $\{2,3\}$, use
 the exponent rectangles listed there. They consist of
@@ -44453,7 +44474,7 @@ and sum to $-1$. Use the same lift as in that theorem with
 periods $12,60,180,540,1620$. Thus the modulus at $n$ is
 $3^a5^b\gcd(3^n-1,5^n-1)$, where
 $a=v_3(5^n-1)$ and $b=v_5(3^n-1)$. The counts in
-\texttt{packet1378.py} are $12,4,2,3,1$.
+\WGTfile{verification/rank/packet1378.py}{\texttt{packet1378.py}} are $12,4,2,3,1$.
 The last record $(e,f,g,v,u,r,s)=(-1,-1,1,2,3,3,2)$
 has $u,r<5=a$ exact and $v,s\ge2$. Since
 $1-13\cdot27=-350$, one of $v,s$ must equal two,
@@ -44610,7 +44631,7 @@ bound on rank or any assumption on activity at five.
 \begin{proof}
 Suppose there are six fours. Use Lemma~\ref{sq:full51777}
 and its signed lists. The checks below are in
-\texttt{fusion717.py}.
+\WGTfile{verification/rank/fusion717.py}{\texttt{fusion717.py}}.
 
 \paragraph{From residues to degrees.}
 Put \(P=\{2,3,5\}\),
@@ -44702,7 +44723,7 @@ fours are impossible at every rank.
 Use the signed lists of Lemma~\ref{sq:rare} and
 Theorem~\ref{sq:paired-four}, the notation \(P,D_n,h_p(n)\)
 of Theorem~\ref{sq:fusion717}, and the finite tests in
-\texttt{fusion71923.py}. Take \(n=36\) for \(19\) and
+\WGTfile{verification/rank/fusion71923.py}{\texttt{fusion71923.py}}. Take \(n=36\) for \(19\) and
 \(n=60\) for \(23\). Use signed entries
 \[
  d=\pm 2^a3^b5^c l,\qquad l\mid 7q ,
@@ -44779,7 +44800,7 @@ If \(5,q\in J\), then six fours are impossible. There is no
 restriction on the rank, the packet index at \(q\), or activity at seven.
 \end{theorem}
 \begin{proof}
-The verification is \texttt{fusion57q.py}.
+The verification is \WGTfile{verification/rank/fusion57q.py}{\texttt{fusion57q.py}}.
 
 \paragraph{Signed lists.}
 Use the procedure of Theorem~\ref{sq:fusion71923} with
@@ -44877,8 +44898,8 @@ character test of Theorem~\ref{sq:qmom77}. For each
 \]
 Of the \(544,720\) possible arrays respectively, three
 each have first moment \(D\) with weights \(k_5(d_Z)d_Z\).
-Their second moments, listed in \texttt{quartets78.py}
-under \path{verification/audit}, give
+Their second moments, listed in \WGTfile{verification/audit/quartets78.py}{\texttt{quartets78.py}}
+under \WGTdir{verification/audit}{\path{verification/audit}}, give
 \[
 \begin{array}{r|r|rrr}
 D & D^2&\multicolumn{3}{c}{\text{possible second moments}}\\\hline
@@ -44938,7 +44959,7 @@ Use the notation $R,H,L_5,D,n,g,R_*$ of the section
 containing Proposition~\ref{sq:mix7r77} with $69w$ in
 $R$ replaced by $70w$. Both $R$ and $R_*$ thereby
 increase by $w$. Comparisons and exponent tests for this
-section are in \texttt{six78.py}.
+section are in \WGTfile{verification/rank/six78.py}{\texttt{six78.py}}.
 
 \begin{lemma}\label{sq:four6r78}
 Suppose $S=\{2,3,p,q\}$, $p<q$, and $M_3\ge9$.
@@ -45219,7 +45240,7 @@ primes, with $j=1$ or $2$. Then the rank is at least $78$.
 \begin{proof}
 Assume rank at most $77$, with $R,R_*$ as in the previous
 section. Write $L=0.1668$. All finite checks in this proof
-are in \texttt{mix6r78.py}.
+are in \WGTfile{verification/rank/mix6r78.py}{\texttt{mix6r78.py}}.
 
 \paragraph{The first four rows.}
 The bound on five-activity using $R_*$, less $q c_{q^2}$
@@ -45543,7 +45564,7 @@ Use the same digit comparisons and exact exponent
 tests, with no low solutions, and then the same high
 comparison to get the final bound one. All comparisons
 and the preceding congruence check are in
-\texttt{extsix78.py}.
+\WGTfile{verification/rank/extsix78.py}{\texttt{extsix78.py}}.
 
 \paragraph{Active positions in ternary blocks.}
 For the concurrent estimates at $m=6$, $4\le k\le6$,
@@ -45618,7 +45639,7 @@ indicated congruences.
 \begin{proof}
 Use \eqref{sq:j} and $M/M_p\equiv-\epsilon\bmod p$
 from \eqref{sq:crt}, and similarly at $q$.
-The verifier \texttt{crt6r78.py} tests $\alpha,\beta$
+The verifier \WGTfile{verification/rank/crt6r78.py}{\texttt{crt6r78.py}} tests $\alpha,\beta$
 modulo the least common multiple $L$ of $t-1$ over
 support primes $t\ge5$, and $h$ modulo the order of
 $p^2$ simultaneously at all such $t\ne p$, likewise
@@ -45707,7 +45728,7 @@ period $N$ divisible by $n$, keep exponents below
 $h_r$ exact, and add nonnegative multiples of $n$
 to the rest up to the analogous new limit. Absent
 primes stay absent. All the finite checks are in
-\texttt{sixpairs78.py} with helper \texttt{sixpairs78.cpp}.
+\WGTfile{verification/rank/sixpairs78.py}{\texttt{sixpairs78.py}} with helper \WGTfile{verification/rank/sixpairs78.cpp}{\texttt{sixpairs78.cpp}}.
 
 \paragraph{Eight odd labels.}
 Proposition~\ref{sq:no-odd-four} and
@@ -45837,13 +45858,13 @@ square dimension has rank at least $78$.
 
 Take rank at most $R=77$. By Theorem~\ref{odd:result}
 it suffices to treat $2\mid M$. We give the full
-calculation in \path{verification/rank}. With assertions
-enabled, run \texttt{python3 census.py} there, using
+calculation in \WGTdir{verification/rank}{\path{verification/rank}}. With assertions
+enabled, run \WGTfile{verification/rank/census.py}{\texttt{python3 census.py}} there, using
 the environment of Section~\ref{sq:census}. The program
 generates the profiles and performs the local arithmetic
 and denominator tests. No previous search results are
 required. For additional checks of the coverage and
-arithmetic see \path{verification/audit}.
+arithmetic see \WGTdir{verification/audit}{\path{verification/audit}}.
 
 \subsection{Coverage at the new rank}
 Use Sections~\ref{sq:census}, \ref{sq:census76} and~\ref{sq:census77}
@@ -45862,7 +45883,7 @@ the distribution
 The support limit is unchanged by parity.
 The independent antichain enumeration of
 Section~\ref{sq:census76} is implemented for this rank in
-\texttt{coverage78.py}. This includes higher mixed
+\WGTfile{verification/audit/coverage78.py}{\texttt{coverage78.py}}. This includes higher mixed
 supports. Theorem~\ref{sq:eights78} permits omission of
 all rows with $m=8$. For a count we retain some such
 rows through the local filters on six or more primes,
@@ -45872,13 +45893,13 @@ case $m=6$, $S=\{2,3,5,7\}$, $J=\{7\}$ can only
 affect a family already excluded by
 Theorem~\ref{sq:packet71176}.
 
-The file \texttt{branches.tsv} gives the source lines,
+The file \WGTfile{verification/audit/branches.tsv}{\texttt{branches.tsv}} gives the source lines,
 multiplicities and manuscript labels of the preliminary
 rejections in \texttt{profiles}. These multiplicities
 refer to visits to a line. They precede expansion of
 the remaining parameters. For increases to the required
 activity or exponent within that generator after initial
-expansion, see the corresponding \texttt{updates.tsv}.
+expansion, see the corresponding \WGTfile{verification/audit/updates.tsv}{\texttt{updates.tsv}}.
 Both tables are generated by instrumenting the driver
 and checking the resulting list of preliminary tuples
 against its original digest. In particular
@@ -45897,7 +45918,7 @@ An exact tuple in the ordinary small rectangle fails
 these bounds. The other branch takes digit sum at least
 two. No use of Theorem~\ref{sq:fourgram75} is required.
 
-The independent computations in \texttt{reductions78.py}
+The independent computations in \WGTfile{verification/audit/reductions78.py}{\texttt{reductions78.py}}
 give the following counts. The weight tests are compared
 jointly, then the congruences and the tests of pure counts
 after expansion of the exponent ranges.
@@ -45921,17 +45942,17 @@ p&5&7&11&13&17&19&23\\\hline
 \]
 These give the hypotheses of Lemma~\ref{sq:short-run}
 in all such cases. The supplementary check
-\texttt{crt78.py} bounds every sparse power directly by
+\WGTfile{verification/audit/crt78.py}{\texttt{crt78.py}} bounds every sparse power directly by
 the argument of Proposition~\ref{sq:sparse-common76} and
 compares the lists of small exponent tuples. Further,
-\texttt{ranges78.py} checks the congruences of
+\WGTfile{verification/audit/ranges78.py}{\texttt{ranges78.py}} checks the congruences of
 Lemmas~\ref{sq:power477} and~\ref{sq:power478} by enumerating both complete
 periods modulo the product and matching the two lists
 of powers. For Lemma~\ref{sq:crt6r78},
-\texttt{modsix78.py} takes the rounding expressions from
+\WGTfile{verification/audit/modsix78.py}{\texttt{modsix78.py}} takes the rounding expressions from
 the search and checks them for each possible state of the
 first powers against all signed residue pairs. Finally,
-\texttt{units78.py} checks the large-power argument of
+\WGTfile{verification/audit/units78.py}{\texttt{units78.py}} checks the large-power argument of
 Lemma~\ref{sq:powers78} independently by raising each
 congruence to the power $p-1$, discarding the sign.
 At $p=11$ the order of three modulo $121$ requires
@@ -45940,10 +45961,10 @@ The small-exponent check determines the digit coefficient
 by inversion and tests its digit sum.
 
 \subsection{The remaining profiles}
-The list \texttt{profiles.tsv} gives the $3573$ profiles
+The list \WGTfile{verification/audit/profiles.tsv}{\texttt{profiles.tsv}} gives the $3573$ profiles
 with their zero-based identifiers. The following table
 assigns each of the $1382$ direct exclusions to its
-first applicable result in \texttt{late78.py} or the
+first applicable result in \WGTfile{verification/rank/late78.py}{\texttt{late78.py}} or the
 modules called from it. The reference includes the
 preliminary cost or congruence test needed to apply the
 result. For example, in Corollary~\ref{sq:singleshort478}
@@ -46029,9 +46050,9 @@ $39,58,3,13,1,2,2$ give one through seven children.
 Including the unchanged cases gives $2320$ assignments.
 For instance, profiles $1250$ and $1251$ both give
 job $775$. Retain every distinct tuple once. The map
-\texttt{recursive.tsv} records all assignments, checked
-independently in \texttt{partition78.py}. The nine families of changes and their
-parent profiles appear in \texttt{refinements.tsv}. The $2265$
+\WGTfile{verification/audit/recursive.tsv}{\texttt{recursive.tsv}} records all assignments, checked
+independently in \WGTfile{verification/audit/partition78.py}{\texttt{partition78.py}}. The nine families of changes and their
+parent profiles appear in \WGTfile{verification/audit/refinements.tsv}{\texttt{refinements.tsv}}. The $2265$
 distinct jobs have counts
 \[
 \begin{array}{c|rrrrrr|r}
@@ -46053,10 +46074,10 @@ exact flags. There is no upper cutoff on exponents.
 Use the recursion described in Sections~\ref{sq:census},
 \ref{sq:census76} and~\ref{sq:census77} with the current
 slot count and the following qualifications. The reader in
-\texttt{search.cpp} sets the data for each job afresh.
-The independent driver \texttt{switches78.py} invokes this
+\WGTfile{verification/rank/search.cpp}{\texttt{search.cpp}} sets the data for each job afresh.
+The independent driver \WGTfile{verification/audit/switches78.py}{\texttt{switches78.py}} invokes this
 reader, checks the scopes of the restrictions and tabulates
-its results in \texttt{switches.tsv}. In a mask, bits
+its results in \WGTfile{verification/audit/switches.tsv}{\texttt{switches.tsv}}. In a mask, bits
 are positions in the increasing list of prime factors.
 Thus mask three stands for two and three only when three
 is present. In the two cases without three where the
@@ -46139,7 +46160,7 @@ are $k\ge6$ and $k\le5$, respectively.
 300\,000\,000&4&4&511&0&0\\
 \end{array}
 \]
-The additional check \texttt{wide78.py} takes the first
+The additional check \WGTfile{verification/audit/wide78.py}{\texttt{wide78.py}} takes the first
 and last jobs of each of the $21$ pairs $(k,m)$ and
 adds jobs $51,574,669,725,775,784,1643,1729,1744$.
 It uses a different sequence of cutoffs beginning at
@@ -46163,9 +46184,9 @@ complete. We now give additional restrictions for the open
 case of rank $78$ with even square dimension, including some
 lemmas that hold without a rank cutoff. We keep the notation
 of Section~\ref{sq:census78}. In these sections the new
-calculation files are in \path{verification/frontier/rank}
+calculation files are in \WGTdir{verification/frontier/rank}{\path{verification/frontier/rank}}
 and the tables and independent checks are in
-\path{verification/frontier/audit}.
+\WGTdir{verification/frontier/audit}{\path{verification/frontier/audit}}.
 
 % egyptexponent79.tex
 \begin{lemma}\label{sq:egyptexponent79}
@@ -46373,7 +46394,7 @@ as does one extra packet index, for which we count
 only $f(11)-c_{14}$ beyond the charges made.
 Apply Corollary~\ref{sq:rectangles-test} and
 Lemma~\ref{sq:eight1317}. The exact comparisons are in
-\texttt{eights79.py}.
+\WGTfile{verification/frontier/rank/eights79.py}{\texttt{eights79.py}}.
 \end{proof}
 
 % mix2379.tex
@@ -46404,7 +46425,7 @@ after degree two and \(4,5\) after degree three. The pairs
 For \(j=2\) add \((91080,64)\). Since \(B=M/7\mid R\)
 and \(7\nmid B\), we have \(M=7B_0u\) for
 \(u\mid R/(7B_0)\). None satisfies \eqref{sq:j} at
-\(7,11,23\) with either sign. See \texttt{mix2379.py}.
+\(7,11,23\) with either sign. See \WGTfile{verification/frontier/rank/mix2379.py}{\texttt{mix2379.py}}.
 \end{proof}
 
 % fourend79.tex
@@ -46455,7 +46476,7 @@ Galois fixed. Test the subsets in \eqref{sq:trace} at
 Theorem~\ref{sq:qmom77}. In each list the second and
 fourth positions lie in both principal sets. Their
 respective gcds \(4,12\) violate Lemma~\ref{sq:joint-gcd}
-with \(2,3,5\). See \texttt{fourend79.py}.
+with \(2,3,5\). See \WGTfile{verification/frontier/rank/fourend79.py}{\texttt{fourend79.py}}.
 \end{proof}
 
 % joined713.tex
@@ -46496,7 +46517,7 @@ by \eqref{sq:joint} and the two other supports in \(H_{13}\).
 \paragraph{Two choices of periods.}
 Use the same modulus \(L_n\), thresholds \(a,b\), and
 lifts of the six terms as in Proposition~\ref{sq:joined77}.
-The seed \texttt{seed713.cpp} has \(13,12,456\) choices
+The seed \WGTfile{verification/frontier/rank/seed713.cpp}{\texttt{seed713.cpp}} has \(13,12,456\) choices
 for the distinguished \(W,Y,Z\) and \(975\) choices
 for any term. Matching sums gives \(2491\) rows.
 At every period, starting with \(36\), impose both
@@ -46509,7 +46530,7 @@ Theorem~\ref{sq:joined77none}. Merging equal representatives
 cannot increase the number of odd multiplicities, and
 the signs and coefficients are determined on representatives.
 
-Here are the counts from \texttt{joined713.py}. An exact
+Here are the counts from \WGTfile{verification/frontier/rank/joined713.py}{\texttt{joined713.py}}. An exact
 term has \(x<a,\ y<b\). The last column is the largest
 least degree among exact terms in a row, over rows having one.
 \[
@@ -46724,7 +46745,7 @@ $Q=\{19\}$ and $j_{19}=1$.
 \begin{proof}
 Apply exactly its first lift to three effective terms at seven,
 with $P=(2,3,5)$ and $Q=\{19\}$. The program
-\texttt{mix1979.py} calls the same routines. For $j_7=1,2$
+\WGTfile{verification/frontier/rank/mix1979.py}{\texttt{mix1979.py}} calls the same routines. For $j_7=1,2$
 the last grid gives respectively $4,9$ triples and the trace
 test leaves $3,7$. In each remaining triple with an inexact
 exponent the first degree $D_1$ is exact and
@@ -47083,7 +47104,7 @@ the largest case $(m,q,j_q)=(4,11,1)$. In its notation
 take the refinements of Theorem~\ref{sq:mix71178},
 allowing $39$ available slots, hence $s\le19$,
 $h\le39$. Here are the precise rules of
-\texttt{mix71179.py}. For $0\le x\le7$ take
+\WGTfile{verification/frontier/rank/mix71179.py}{\texttt{mix71179.py}}. For $0\le x\le7$ take
 $\max(3,7-2x)\le U\le16-2x$, omitting $(2,3)$
 as in the repeated-pair argument of that theorem.
 Replace $C$ by
@@ -47231,7 +47252,7 @@ of $g$ together with the other five positions in $v'$.
 This gives at least $\max(0,8+2y-U)$ further charges $c_{40}$
 outside $H$. In either count increase $r$ by the number
 of further charges taken. The integer comparison in
-\texttt{mix71179.py} gives a strict excess in every case,
+\WGTfile{verification/frontier/rank/mix71179.py}{\texttt{mix71179.py}} gives a strict excess in every case,
 with minimum greater than $0.000192$.
 \end{proof}
 
@@ -47338,7 +47359,7 @@ by Lemma~\ref{sq:sparse}. The congruences
              M/r\equiv s\bmod r,\qquad s=-\epsilon.
 \]
 First $2\le\alpha\le5$ is excluded in
-\texttt{mixsparse79.py}. For odd $3\le\gamma<40$ test
+\WGTfile{verification/frontier/rank/mixsparse79.py}{\texttt{mixsparse79.py}}. For odd $3\le\gamma<40$ test
 both signs and every $\beta\ge2$ with
 $3^\beta<(2^\alpha 5q^\gamma)^{r-2}$
 by Lemma~\ref{sq:proper-strong78}. For $\gamma\ge40$
@@ -47391,7 +47412,7 @@ Theorem~\ref{sq:single-active}. Consequently
 where $c,e,f\in\{\pm5,\pm r,\pm5r\}$ with
 $\gcd(c,e),\gcd(c,f)>1$.
 
-The second check in \texttt{mixsparse79.py} uses only
+The second check in \WGTfile{verification/frontier/rank/mixsparse79.py}{\texttt{mixsparse79.py}} uses only
 the first equation and the congruences at $q$ just obtained.
 Use periods $l=60,180,180q$,
 $P=(2,3,q)$ and respective thresholds
@@ -47413,7 +47434,7 @@ and $1,1,0$ in the last.
 
 \paragraph{Seven cubed.}
 The remaining case is $(q,r,\gamma)=(7,11,3)$.
-Use \texttt{mixcube79.py}. In both the odd triple and
+Use \WGTfile{verification/frontier/rank/mixcube79.py}{\texttt{mixcube79.py}}. In both the odd triple and
 the equations \eqref{sq:signed-equations79}, the
 individual terms $d$ off the vacuum have the form
 \[
@@ -47961,7 +47982,7 @@ $d\ge0$ one needs
 \]
 For $r=1$ replace the final two entries in the last
 list by $10,10,20$. None of these inequalities holds,
-as checked in \texttt{mix4low79.py}.
+as checked in \WGTfile{verification/frontier/rank/mix4low79.py}{\texttt{mix4low79.py}}.
 
 The four blocks are therefore forced. Write
 $\beta=v_3(M)$. As at the end of Theorem~\ref{sq:mixfour77}
@@ -48093,7 +48114,7 @@ impossible by rank. We verify again
         \alpha\equiv0\bmod12,\quad \beta\equiv0\bmod2
 \]
 as in Proposition~\ref{sq:jointlow78}.
-Here and below the arithmetic is in \texttt{single79.py}.
+Here and below the arithmetic is in \WGTfile{verification/frontier/rank/single79.py}{\texttt{single79.py}}.
 For $s=-\epsilon$ require
 \[
   35\cdot2^\alpha3^\beta\equiv s\bmod13^\gamma,\qquad
@@ -48300,7 +48321,7 @@ charges except the neutral fiber can use such a position.
 Among the denominators $10,10u,20u$ at most one has that
 greatest two-part. Hence we save at least
 $2c_{10}+c_{20}+c_{64}>0.03840$, a contradiction.
-The comparisons and residue test are in \texttt{quadpair79.py}.
+The comparisons and residue test are in \WGTfile{verification/frontier/rank/quadpair79.py}{\texttt{quadpair79.py}}.
 \end{proof}
 
 % quad79.tex
@@ -48564,7 +48585,7 @@ are exact. On the marked terms outside $P_5$ use the
 actual trace modulo $25$. The marking includes $A_3$
 and, by defect zero, all terms with five-exponent two, and cannot include
 a term omitting five by reduction modulo five in the
-respective relations. As checked in \texttt{quad79.py},
+respective relations. As checked in \WGTfile{verification/frontier/rank/quad79.py}{\texttt{quad79.py}},
 the only possibility in \eqref{sq:two-shifts} is
 \[
      (A_3,A_7,A_5,E_3,E_7)
@@ -48856,7 +48877,7 @@ amount by which $R'_0$ exceeds this cost.
  24&8(c_{10}+c_{50})+8c_{20}&-0.007
  \end{array}
 \]
-Here and below \texttt{quad79.py} checks the numerical
+Here and below \WGTfile{verification/frontier/rank/quad79.py}{\texttt{quad79.py}} checks the numerical
 bounds.
 
 
@@ -49095,7 +49116,7 @@ from zero through $\gamma-3$. Test
              2^\alpha3^\beta(jP+7R)\equiv\pm1\pmod{7P}
 \]
 by \eqref{sq:crt}. The two displayed cases with $R=3$ are
-the only matches, as checked in \texttt{quad579.py}.
+the only matches, as checked in \WGTfile{verification/frontier/rank/quad579.py}{\texttt{quad579.py}}.
 For the last assertion Proposition~\ref{sq:four-isolated73}
 forces $\alpha=2$.
 \end{proof}
@@ -49142,7 +49163,7 @@ two-prime calculation of Proposition~\ref{sq:lowcrt77}.
 The same test with $A_5\le3,A_7=1$ or
 $A_7\le2,A_5=1$ excludes all cases with a digit sum
 of one. For $(2,2)$ use the two-prime test in
-\path{fewtwo79.py}. To justify its bound put
+\WGTfile{verification/frontier/rank/fewtwo79.py}{\path{fewtwo79.py}}. To justify its bound put
 $U=2^\alpha3^\beta$ and $C=4U+1$. In the proof of
 Proposition~\ref{sq:sparse-common76}, before reaching
 the smaller of $M_5,M_7$ there are at most two
@@ -49253,8 +49274,8 @@ case they have equal degree greater than $p/2$ by the
 comparison with a different degree in the proof of
 Lemma~\ref{sq:proper-strong78}.
 
-Here are details of the finite check in \texttt{signed479.cpp}
-and \texttt{signed479.py}. Take periods
+Here are details of the finite check in \WGTfile{verification/frontier/rank/signed479.cpp}{\texttt{signed479.cpp}}
+and \WGTfile{verification/frontier/rank/signed479.py}{\texttt{signed479.py}}. Take periods
 \[
  n=60,120,360,1080,5400,27000,54000,162000,324000
 \]
@@ -49378,7 +49399,7 @@ therefore yields
 For two terms both omitting thirteen require twice their
 gcd to exceed $169$ by the same argument.
 
-In \texttt{odd51379.py} use the lifting rule of
+In \WGTfile{verification/frontier/rank/odd51379.py}{\texttt{odd51379.py}} use the lifting rule of
 Theorem~\ref{sq:dual75} with bases $D=\{3,5,13\}$,
 starting at exponent zero. Keep the signs and seven factors
 unchanged. Require the signed equation modulo $L_n$ and
@@ -49487,7 +49508,7 @@ $\alpha,\beta\ge120$ for $\gamma\ge n$.
 \begin{proof}
 Apply the proof of Lemma~\ref{sq:powers78} using
 Lemma~\ref{sq:egyptexponent79}. The same calculation,
-called by \texttt{large479.py}, has no solution with
+called by \WGTfile{verification/frontier/rank/large479.py}{\texttt{large479.py}}, has no solution with
 $n\le\gamma<50$ for $(p,K)=(5,1001)$, and over all
 rows the least possible representatives at modulus
 $p^{50}$ exceed $2^{79}$. The other rows require only
@@ -49519,7 +49540,7 @@ In the second case the \emph{largest} active pure denominator
 exceeds $300\,000\,000$ at both primes.
 \end{lemma}
 \begin{proof}
-Here are details of \texttt{double479.py}.
+Here are details of \WGTfile{verification/frontier/rank/double479.py}{\texttt{double479.py}}.
 First take both valuations below $51$, odd and at least
 three. Use Lemma~\ref{sq:project78} with $(U,V)=(60,38)$.
 Write $P=p^{\gamma_p}$, $Q=q^{\gamma_q}$ and $W=KPQ$.
@@ -49647,7 +49668,7 @@ even $\delta=0$ gives $C_p\le2$, $C_q=1$. The calculation of
 Lemma~\ref{sq:sparse-table76} with those bounds gives no
 solution for $2\le\alpha<17$, $2\le\beta<11$. Thus in both
 profiles $\delta\ge w-2/729^2$, giving $C_p=1$ as well.
-These arithmetic checks are in \texttt{mfour79.py}.
+These arithmetic checks are in \WGTfile{verification/frontier/rank/mfour79.py}{\texttt{mfour79.py}}.
 
 \begin{corollary}\label{sq:single479}
 With the supports and indices in Corollary~\ref{sq:singleshort477},
@@ -49696,7 +49717,7 @@ Theorem~\ref{sq:signed479} or Corollary~\ref{sq:signed5711}.
 \end{proof}
 
 \paragraph{Splits and use in the recursion.}
-The rules in \texttt{mfour79.py} use the preceding results as
+The rules in \WGTfile{verification/frontier/rank/mfour79.py}{\texttt{mfour79.py}} use the preceding results as
 follows. Keep the earlier exclusions that have no dependence
 on rank. For profiles not already exact and with every prime
 above three sparse or a packet, apply the exponent rectangles
@@ -49844,7 +49865,7 @@ and three with five. Then the rank is at least $79$.
 \begin{proof}
 Assume rank at most $78$, and use the last row argument of
 Proposition~\ref{sq:mix6r78}. All new comparisons are in
-\texttt{mix6r79.py}. Write $w=1/64$, $c_b=w-b^{-2}$,
+\WGTfile{verification/frontier/rank/mix6r79.py}{\texttt{mix6r79.py}}. Write $w=1/64$, $c_b=w-b^{-2}$,
 $v=10^{-8}$ and
 \[
  R=v+6/16+j/7+(71-7j)w-1,\quad D=2(j-1)c_{42},
@@ -50225,7 +50246,7 @@ are $4,4,6,44,484$, and at thirteen $13,2,1,1,0$.
 All final records at eleven have $s=1$, $u=v=-1$,
 $a,c,d,e\equiv0\bmod43560$ and $b\equiv45\bmod90$.
 This proves the lemma. The exact tests are in
-\texttt{sat479.py} and its helper \texttt{sat479.cpp}.
+\WGTfile{verification/frontier/rank/sat479.py}{\texttt{sat479.py}} and its helper \WGTfile{verification/frontier/rank/sat479.cpp}{\texttt{sat479.cpp}}.
 \end{proof}
 
 % mix679.tex
@@ -50237,7 +50258,7 @@ Proposition~\ref{sq:mix7r77} use $w=1/64$, $v=10^{-8}$,
 $c_b=w-1/b^2$, $L_5=0.1668$, $L_7=12(c_{14}+c_{98})$,
 $H=0.08999$, and $D,n,g,R,R_*$ as there, replacing $69w$
 in $R$ by $71w$. Thus both allowances increase by $2w$.
-The mixed-profile comparisons are in \texttt{mix679.py}.
+The mixed-profile comparisons are in \WGTfile{verification/frontier/rank/mix679.py}{\texttt{mix679.py}}.
 
 \begin{lemma}\label{sq:four6r79}
 Suppose $S=\{2,3,5,q\}$, with $q=7,11,13$ sparse,
@@ -50423,13 +50444,13 @@ The reduced power thresholds $16,27$ exceed $19/2$, so
 the same pair and individual tests apply. The lists have
 $1770$ odd and $271786$ even residues. One shifted triple
 remains before the six-term norm and pair tests, none
-afterwards. See \texttt{six79.py}.
+afterwards. See \WGTfile{verification/frontier/rank/six79.py}{\texttt{six79.py}}.
 \end{proof}
 
 \subsection{Exact sparse digits}
 
 \begin{lemma}\label{sq:sparsesix79}
-In each row of \texttt{cases} in \texttt{six79.py}
+In each row of \texttt{cases} in \WGTfile{verification/frontier/rank/six79.py}{\texttt{six79.py}}
 take two, three and the indicated sparse primes $p,q$
 and packet primes as the full support. A zero $q$
 means it is absent. A negated packet prime has index two,
@@ -50490,7 +50511,7 @@ there are at most three steps through the smaller of the
 two final sparse powers, since at most one earlier
 nonzero digit occurs at each prime. Thus this smaller
 power is bounded by $(4U+1)^4$, with $U=2^\alpha3^\beta$.
-The script \texttt{fewtwo79.py} lists each possible
+The script \WGTfile{verification/frontier/rank/fewtwo79.py}{\texttt{fewtwo79.py}} lists each possible
 smaller power and uses the same digit recurrence on
 the larger prime power, checking the smaller in turn.
 The filtering modulo the square of the other prime
@@ -50505,11 +50526,11 @@ Lemma~\ref{sq:sparsesix77}. In every row
    R-D-\min\{0.11091+(n-1)c_{20},\ 0.12653+g c_{20}\}.
 \]
 These exact comparisons and all low-exponent tests are
-in \texttt{six79.py}.
+in \WGTfile{verification/frontier/rank/six79.py}{\texttt{six79.py}}.
 \end{proof}
 
 \begin{lemma}\label{sq:joint679}
-In the rows of \texttt{cases} in \texttt{joint679.py}
+In the rows of \texttt{cases} in \WGTfile{verification/frontier/rank/joint679.py}{\texttt{joint679.py}}
 let $p$ be the first sparse prime, the second entry its
 exact digit sum, $q$ the second sparse prime (zero if
 absent) and the remaining dictionary the packet indices.
@@ -50562,14 +50583,14 @@ Require both sparse congruences where applicable and
 \eqref{sq:j} at each packet with the same sign, retaining
 the first displayed strict upper bound. If $u\ge50$
 use the discrete exponents modulo $p^{50}$ from
-\texttt{powers78.py} on the same congruence at $p$.
+\WGTfile{verification/frontier/rank/powers78.py}{\texttt{powers78.py}} on the same congruence at $p$.
 Any terms of $C$ of exponent at least fifty disappear.
 All least nonnegative solutions for $e$ exceed $2^{80}$.
 This is impossible since the proof of
 Lemma~\ref{sq:egyptexponent78} at rank $78$ bounds
 every exponent by $2^{80}$. The direct checks of the
 claimed bounds and of the remaining exceptions are in
-\texttt{joint679.py}.
+\WGTfile{verification/frontier/rank/joint679.py}{\texttt{joint679.py}}.
 \end{proof}
 
 \paragraph{Use in the prefix test.}
@@ -50627,7 +50648,7 @@ odd sparse exponents modulo the lcm of $r-1$ over the
 support primes $r\ge5$. Apply \eqref{sq:j} and reduce
 \eqref{sq:crt} at each sparse prime modulo that prime
 with final digit one through $x$ at $p$.
-The four counts in \texttt{six79.py} are
+The four counts in \WGTfile{verification/frontier/rank/six79.py}{\texttt{six79.py}} are
 $72,576,1944,300$. Apply Lemma~\ref{sq:high477} when
 the parity permits the stronger count.
 
@@ -50761,7 +50782,7 @@ $N/\lcm(y_i,y_j)\ge4$, $\gamma$ odd, and
 $C=(-7A N/P)^{-1}\bmod P$ of the prescribed digit form
 by \eqref{sq:crt}. The $71$ remaining lists all have
 $(\alpha,\beta,\gamma,C)=(8,8,3,2)$, already excluded.
-The computation is in \texttt{smallm79.py}.
+The computation is in \WGTfile{verification/frontier/rank/smallm79.py}{\texttt{smallm79.py}}.
 \end{proof}
 
 \begin{proposition}\label{sq:smallm79}
@@ -50867,7 +50888,7 @@ It avoids the high charges by support. Its cost at least
 $c_{25}$ gives $6c_{25}+4c_{125}>R_0-H+c_{12}$.
 Finally $n\ge2$ at $m>0$ by Lemma~\ref{sq:single-five-seven}.
 All comparisons and the exponent lists are checked in
-\texttt{smallm79.py}.
+\WGTfile{verification/frontier/rank/smallm79.py}{\texttt{smallm79.py}}.
 \end{proof}
 
 In the rank-$78$ search apply the first-run, mixed norm,
@@ -50931,7 +50952,7 @@ Finally for \(j_7=1\) use
  R(2,\{5,7,11\})<25c_{169},\qquad
  R(2,\{5,7,13\})<21c_{121}.
 \]
-These comparisons are checked in \texttt{low79.py}.
+These comparisons are checked in \WGTfile{verification/frontier/rank/low79.py}{\texttt{low79.py}}.
 \end{proof}
 
 \begin{lemma}\label{sq:digit79}
@@ -50946,7 +50967,7 @@ They have no exceptions.
 By Lemma~\ref{sq:egyptexponent79} the exponent bound suffices.
 The smallest packet prime is five and
 \((3^{119}p^{49}K)^5<2^{2500}\) in each case.
-The same tests, called in \texttt{low79.py}, give no result
+The same tests, called in \WGTfile{verification/frontier/rank/low79.py}{\texttt{low79.py}}, give no result
 in the small range. The three lifted minima in the large range
 all exceed \(2^{79}\).
 \end{proof}
@@ -51055,9 +51076,9 @@ For \(\gamma\ge n\), Lemmas~\ref{sq:powers78},
 For \(\gamma<n\), Lemma~\ref{sq:project78} with
 \(U=40,V=26\), digit sums from one to \(A\), leaves no
 tuple with \(\alpha\le3\). The checks are in
-\texttt{projection379.py}.
+\WGTfile{verification/frontier/rank/projection379.py}{\texttt{projection379.py}}.
 
-For a second check, \texttt{check379.py} takes
+For a second check, \WGTfile{verification/frontier/audit/check379.py}{\texttt{check379.py}} takes
 \(\alpha=2,3\) and each odd \(3\le\gamma<50\).
 With \(q=\min J\) the exponent at three satisfies
 \(3^\beta<(2^\alpha p^\gamma K)^{q-2}\)
@@ -51139,7 +51160,7 @@ Theorem~\ref{sq:single-active} at seven. List all $2561$ values
 $-dC_5(d)$, whose only odd value is $x=15547571644059$.
 A sum of four equal to one would require $1-x-y-z$ in the list
 for some $y\le z$ from it with $1-x-y-z\ge z$. None occurs.
-The check is \texttt{low71379.py}.
+The check is \WGTfile{verification/frontier/rank/low71379.py}{\texttt{low71379.py}}.
 \end{proof}
 
 In the search retain the simultaneous high lists of
@@ -51157,7 +51178,7 @@ We apply Theorem~\ref{sq:h7q78}(2) to four profiles with
 \(j_5=j_{13}=1\), \(j_7=2\), and eleven sparse, in the
 last enumeration. The theorem already excludes them at
 arbitrary rank. This second calculation uses signed degrees
-throughout. The program \texttt{check71179.py} does not
+throughout. The program \WGTfile{verification/frontier/audit/check71179.py}{\texttt{check71179.py}} does not
 import any search module.
 
 Let \(w_i=h_iD_i\) be the signed degrees in the three
@@ -51242,7 +51263,7 @@ with a choice of maximal mixed supports are
 \end{array}
 \]
 The independent enumeration of the allowed antichains
-in \texttt{coverage79.py} includes mixed supports of
+in \WGTfile{verification/frontier/audit/coverage79.py}{\texttt{coverage79.py}} includes mixed supports of
 more than two primes. The two preliminary profiles
 with such a support have $S=\{2,3,5,7\}$ and
 one triple $\{2,3,5\}$. At $m=4$ apply
@@ -51251,7 +51272,7 @@ apply Theorem~\ref{sq:packet71176}.
 Theorem~\ref{sq:eights79} covers all cases with $m=8$,
 including those removed in the support filters.
 
-The files \texttt{branches.tsv} and \texttt{updates.tsv}
+The files \WGTfile{verification/frontier/audit/branches.tsv}{\texttt{branches.tsv}} and \WGTfile{verification/frontier/audit/updates.tsv}{\texttt{updates.tsv}}
 record the preliminary exclusions, the increases in activity
 and required exponents, the corresponding source lines and
 the mathematical results justifying them. They count visits
@@ -51266,7 +51287,7 @@ and thirteen, the first digit sum one still requires
 $\alpha\ge5,\ \beta\ge55$ by Theorem~\ref{sq:three71113}.
 The other preliminary branch starts at digit sum two.
 
-The separate arithmetic in \texttt{reductions79.py}
+The separate arithmetic in \WGTfile{verification/frontier/audit/reductions79.py}{\texttt{reductions79.py}}
 checks the joint weight tests, then the local congruences
 and finally the pure-power restrictions after expansion of
 the exponent ranges. The counts are
@@ -51295,7 +51316,7 @@ short-run estimates in the search.
 \subsection{Profiles and exponent ranges}
 There are $4196$ preliminary profiles on $75$ supports.
 Of these $1720$ have a direct exclusion. The initial
-partition, in \texttt{late79.py} and its supporting modules,
+partition, in \WGTfile{verification/frontier/rank/late79.py}{\texttt{late79.py}} and its supporting modules,
 assigns $1716$ to the first applicable result in the driver.
 The references include the preliminary tests supplying the
 hypotheses. In particular, on six primes
@@ -51305,19 +51326,19 @@ of Proposition~\ref{sq:low79}.
 For the remaining four direct exclusions apply
 Theorem~\ref{sq:h7q78}(2), checked also in
 Section~\ref{sq:second71179}. These are profiles
-$3066,3067,3272,3273$ in \texttt{profiles.tsv}.
+$3066,3067,3272,3273$ in \WGTfile{verification/frontier/audit/profiles.tsv}{\texttt{profiles.tsv}}.
 They have $m=6$, prime support $\{2,3,5,7,11,13\}$,
 eleven sparse and indices $1,2,1$ at $5,7,13$.
 Their sole jobs have the respective numbers
 $1879,1880,2003,2004$ in the original list.
-The program \texttt{direct79.py} checks that list by
+The program \WGTfile{verification/frontier/audit/direct79.py}{\texttt{direct79.py}} checks that list by
 digest and the four tuples entry by entry. The check
-\texttt{directcheck79.py} reads the profiles and assignments
+\WGTfile{verification/frontier/audit/directcheck79.py}{\texttt{directcheck79.py}} reads the profiles and assignments
 separately, verifies the hypotheses, and checks that no
 other profile uses any of these jobs. All identifiers
 are zero-based and unchanged by this step.
 The table below uses the resulting classification in
-\texttt{final\_profiles.tsv}.
+\WGTfile{verification/frontier/audit/final_profiles.tsv}{\texttt{final\_profiles.tsv}}.
 \[
 \begin{array}{cr|cr}
  \text{result}&\text{profiles}&\text{result}&\text{profiles}\\\hline
@@ -51395,15 +51416,15 @@ $2661$ jobs. For example, profiles $1398$ and $1399$
 both give job $877$.
 
 The initial partition gives $2965$ assignments to $2665$
-jobs, listed in \texttt{recursive.tsv}. The file
-\texttt{refinements.tsv} describes the changed ranges.
+jobs, listed in \WGTfile{verification/frontier/audit/recursive.tsv}{\texttt{recursive.tsv}}. The file
+\WGTfile{verification/frontier/audit/refinements.tsv}{\texttt{refinements.tsv}} describes the changed ranges.
 After removing the four assignments covered by
-Theorem~\ref{sq:h7q78}(2), \texttt{dispositions79.py}
-writes the two lists \texttt{final\_assignments.tsv}
-and \texttt{final\_jobs.txt}.
+Theorem~\ref{sq:h7q78}(2), \WGTfile{verification/frontier/audit/dispositions79.py}{\texttt{dispositions79.py}}
+writes the two lists \WGTfile{verification/frontier/audit/final_assignments.tsv}{\texttt{final\_assignments.tsv}}
+and \WGTfile{verification/frontier/audit/final_jobs.txt}{\texttt{final\_jobs.txt}}.
 
 The independent check
-\texttt{partition79.py} tests the direct hypotheses of
+\WGTfile{verification/frontier/audit/partition79.py}{\texttt{partition79.py}} tests the direct hypotheses of
 the initial partition and reconstructs every refinement
 from the decoded data. It
 lists the exact smaller exponent cases by multiplying
@@ -51429,11 +51450,11 @@ The proposed recursion follows Sections~\ref{sq:census},
 with the present slot count. Every job has only pairs as
 nonsingleton maximal mixed supports and at most one
 odd pair. Below we specify the additional restrictions
-at rank $78$. The check \texttt{switches79.py} calls the
+at rank $78$. The check \WGTfile{verification/frontier/audit/switches79.py}{\texttt{switches79.py}} calls the
 C++ reader in forward and reverse job order, compares
 the outputs and checks the scope of the restrictions.
 It tabulates effective exponents and switches in
-\texttt{switches.tsv}. Prime masks use the positions
+\WGTfile{verification/frontier/audit/switches.tsv}{\texttt{switches.tsv}}. Prime masks use the positions
 in the increasing prime set. In particular, the first
 two positions need not stand for two and three. A test
 using this interpretation also requires the prime three
@@ -51453,7 +51474,7 @@ consequences of Theorem~\ref{sq:dual75} on its indicated
 branch. For four fours on more primes use
 Lemmas~\ref{sq:digit479} and~\ref{sq:power478}
 and the accompanying counts. The check
-\texttt{audit479.py} verifies the switches on $566$ jobs
+\WGTfile{verification/frontier/audit/audit479.py}{\texttt{audit479.py}} verifies the switches on $566$ jobs
 and checks coverage of the two alternatives where the
 digit can change. When two has no odd neighbor other
 than three and three has no odd neighbor also use
@@ -51478,7 +51499,7 @@ use GMP. Powers used solely for comparisons with a
 cutoff may be capped at $300000001$. There is no cap
 on the actual exponents of $M$ in the recursion.
 
-The separate check \texttt{wide79.py} takes the first
+The separate check \WGTfile{verification/frontier/audit/wide79.py}{\texttt{wide79.py}} takes the first
 and last jobs of each of the $21$ observed pairs $(k,m)$.
 It adds jobs $9,11,30,31,32,33,42,71,527,554,577,877,2438$.
 This includes all four jobs for the two digit pairs with
@@ -51528,6 +51549,16 @@ in even square dimension nor an example at that rank.
 The completed computation through rank $77$ in
 Section~\ref{sq:census78} is independent of this unfinished
 step.
+
+The GitHub records give the
+\WGTfile{verification/frontier/audit/final_profiles.tsv}{profile census},
+\WGTfile{verification/frontier/audit/final_jobs.txt}{remaining jobs},
+\WGTfile{verification/frontier/audit/complete79.log}{nine-range check}
+and \WGTfile{verification/frontier/audit/wide79.out}{sample transcript}.
+The \WGTfile{verification/frontier/census.partial.txt}{ordinary}
+and \WGTfile{verification/frontier/ubsan.partial.txt}{sanitized}
+partial logs stop before recursion.
+
 \begin{thebibliography}{99}
 \bibitem{ENOa}
 P.~Etingof, D.~Nikshych and V.~Ostrik,
