@@ -17,7 +17,7 @@ The rank-78 draft strengthens the general lower bound for **non-pointed simple i
 
 The [new rank collection](../papers/rank-bounds/README.md) compares the precise hypotheses and additional results. The complete paper's classification concerns **perfect weakly integral** modular categories; its simple-category rank theorem concerns **non-pointed simple integral** modular categories.
 
-For this investigation, as for the [dimension investigation](../papers/dimension-bounds.md), we tried to push the AI model to its limits through repeated theoretical improvements. Rank **78** in even square dimension and attainment of **217** in odd dimension remain undecided. [Rank-78 open cases](../papers/rank-bounds/rank78/OPEN-CASES.md)
+Rank **78** in even square dimension and attainment of **217** in odd dimension remain undecided. [Rank-78 open cases](../papers/rank-bounds/rank78/OPEN-CASES.md)
 
 ## Verification for the new manuscripts
 

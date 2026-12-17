@@ -2,7 +2,7 @@
 
 [Overview](../../README.md) · [All manuscripts](../README.md) · [Dimension bounds](../dimension-bounds.md) · [Rank guide](../../rank/README.md) · [Verification](../../VERIFICATION.md) · [Versions and citations](../VERSIONS.md)
 
-These manuscripts by **Sebastian Burciu, Jingcheng Dong and Sébastien Palcoux** improve the original [17-page rank-32 paper](../Rank32.pdf). The latest draft strengthens the general bound to **78**. The 98-page complete paper supplies the strongest odd-dimensional bounds and the classification of perfect categories. The focused proof has a [29 November revision with a complete package and proof picture](rank45/README.md); every edition retains its matching companion.
+These manuscripts by **Sebastian Burciu, Jingcheng Dong and Sébastien Palcoux** improve the original [17-page rank-32 paper](../Rank32.pdf). The latest draft strengthens the general bound to **78**. The 98-page complete paper supplies the strongest odd-dimensional bounds and the classification of perfect categories. The [29 November revision](rank45/README.md) contains the rank-45 proof diagram, the Lean project, and the matching verification package.
 
 ## Choose a manuscript
 
@@ -27,7 +27,7 @@ The focused revision is dated **29 November 2026** and is published with its exa
 | Odd dimension | **57**, in the 252-page project manuscript | **217**, in the 37-page and complete papers |
 | Odd nonsquare dimension | **75**, in the 252-page project manuscript | **219**, in the complete paper |
 
-For rank bounds, as for dimension bounds, the investigation deliberately tried to push the AI model to its limits by repeatedly seeking stronger theoretical restrictions. The remaining possibility at **rank 78** has even square dimension. Attainment of **217** in odd dimension remains open. [Rank-78 open cases](rank78/OPEN-CASES.md)
+The rank-78 draft excludes the rank-45 case left open for categories in the November editions. The remaining possibility at **rank 78** has even square dimension. Attainment of **217** in odd dimension remains open. [Rank-78 open cases](rank78/OPEN-CASES.md)
 
 The original [17-page manuscript](../Rank32.pdf), [source](../Rank32.tex), and [verification package](../rank-bound-supplement/README.md) remain a separate reading route.
 
