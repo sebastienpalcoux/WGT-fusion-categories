@@ -9,6 +9,9 @@ Use the **title and edition of the document actually consulted**. The repository
 | Document | Identity and relationship |
 | --- | --- |
 | [8-page overview](Overview.pdf) | *Investigating the weakly group-theoretical problem for fusion categories*, by Sebastian Burciu, Jingcheng Dong and Sébastien Palcoux. Results-only overview prepared on 7 December 2026, covering the later dimension and rank work as well as the broader project. Published as [Hexagon 2611.00233v4](https://hexagonmath.org/2611.00233v4). |
+| [Perfect categories through rank 77](rank-bounds/perfect77/Perfect.pdf) | *Perfect integral modular fusion categories through rank 77*, 18 December 2026. Theorem 1.1 extends Corollary 10.2 of the 98-page paper. Its 298 nontrivial classes include the 108 classes of the earlier result. |
+| [Infinite families](research-drafts/dimension-families/Families.pdf) | *Infinite families of dimensions for weak group-theoreticity*, 18 December 2026. The proof uses the dimension-216,000² draft. Corollary 2.2 of the families paper settles both earlier endpoints of the three-prime family. |
+| [Cube-free dimensions](https://hexagonmath.org/2612.01778v1) | T. A. Azzouz, S. Burciu, J. Dong and S. Palcoux, *Weakly integral braided fusion categories of cube-free dimension*, Hexagon 2612.01778v1. |
 | [Rank-78 research draft](rank-bounds/rank78/README.md) | *A rank bound for simple integral modular categories*. The general bound is 78 and the nonsquare bound is 79. The companion guide describes the open even-square case at rank 78. |
 | [Dimension-216,000² research draft](research-drafts/dimension-216000/START-HERE.md) | *Dimension bounds for weak group-theoreticity*. The theorem applies when the largest square-full divisor is below 216,000². The companion guide describes the ordinary case still open at the endpoint. |
 | [252-page project manuscript](Manuscript.pdf) | *Prime factors of fusion-category dimensions: weak group-theoreticity, rank and decomposition*, by Sebastian Burciu, Jingcheng Dong and Sébastien Palcoux. This is the proof manuscript recorded as **[Hexagon 2611.00233v3](https://hexagonmath.org/2611.00233v3)**; its original theorem numbering is preserved. |
@@ -25,7 +28,7 @@ The three **19/20 November rank editions** cite **[Hexagon 2611.00233v3](https:/
 
 The original 17-page paper proves the **general bound 32**. The earlier **odd-dimensional bound 57** belongs to the 252-page project manuscript. The November papers give **45** in general and **217** in odd dimension, with **219** in odd nonsquare dimension in the complete rank paper. The December rank draft raises the general bound to **78**.
 
-The overview cites the source snapshot [5b200e1ad74be2613e8036e7c9a50cec495d51f7](https://github.com/sebastienpalcoux/WGT-fusion-categories/tree/5b200e1ad74be2613e8036e7c9a50cec495d51f7). For the perfect-category classification, use Corollary 10.2 of the complete rank paper: its rank-37, dimension-7200 family corrects the older assertion following Proposition 17.2 of the 252-page manuscript. The overview records the correction and uses the later classification.
+The overview cites the source snapshot [5b200e1ad74be2613e8036e7c9a50cec495d51f7](https://github.com/sebastienpalcoux/WGT-fusion-categories/tree/5b200e1ad74be2613e8036e7c9a50cec495d51f7). For the perfect-category classification through rank 44 cited there, use Corollary 10.2 of the complete rank paper. In particular, its rank-37, dimension-7200 family corrects the older assertion following Proposition 17.2 of the 252-page manuscript. The overview records the correction and uses the later classification.
 
 ## Focused rank-45 release
 

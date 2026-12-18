@@ -5,6 +5,12 @@
 
 The larger manuscripts develop the broader project, record its theoretical restrictions, and explain the questions still open. The focused papers in the [catalogue](../README.md) provide shorter reading routes to individual results.
 
+## Classification and dimension families
+
+The [classification through rank 77](../rank-bounds/perfect77/Perfect.pdf) gives 298 nontrivial perfect integral modular categories up to braided equivalence. Its [companion](../rank-bounds/perfect77/README.md) includes a class census and the twelve simple-dimension multisets.
+
+The [dimension families paper](dimension-families/Families.pdf) allows two unrestricted exponents in three-prime dimensions when the third is at most four and gives further families with more repeated primes. For cube-free dimensions, see the [Hexagon paper of Azzouz, Burciu, Dong and Palcoux](https://hexagonmath.org/2612.01778v1).
+
 ## The joint dimension, rank and decomposition project
 
 **Prime factors of fusion-category dimensions: weak group-theoreticity, rank and decomposition** — 252 pages.
@@ -23,7 +29,7 @@ This is the broad manuscript recorded as **Hexagon 2611.00233v3**. It treats pri
 
 **Arithmetic restrictions on braided fusion categories of dimension p⁶q⁶r⁴** — 423 pages.
 
-The draft records more than 30 rounds of work with GPT-6 on this family, including the earlier endpoint **5400²**, now covered by the later dimension bound. Its theoretical discussion is unified in one manuscript. It distinguishes proved restrictions from stronger numerical conclusions whose complete computational coverage is not established by the compact release.
+The later [families paper](dimension-families/Families.pdf) covers both endpoints in this earlier investigation, including the odd solvability case. The 423-page draft distinguishes proved restrictions from stronger numerical conclusions that require additional computational evidence.
 
 The [47-page computer-free paper](../three-prime-dimensions/three_prime_dimensions.pdf) gives a self-contained treatment of the main family results. The accompanying [compact checks](p6q6r4/verification/README.md) reproduce specified bounded exact calculations. They do not establish the omitted large inventories or turn surviving arithmetic data into categories.
 

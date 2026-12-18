@@ -16,11 +16,17 @@ $$
 
 ## Infinite families
 
-Theorem 46.108 allows one to adjoin a new odd prime to any square-full base below the strict bound, with arbitrary exponent, outside a finite list depending on the base. Every prime on such a list is at most 26,083. The [lookup guide](research-drafts/dimension-216000/START-HERE.md) explains how to obtain the list for a given base.
+The [families paper](research-drafts/dimension-families/Families.pdf) gives weak group-theoreticity for braided categories of dimension dividing $p^a q^b r^4$, with three distinct primes and any nonnegative $a,b$. The same assertion for arbitrary fusion categories holds with $r^2$ in place of $r^4$, by taking Drinfeld centers. Section 2.4 records 17 simultaneous exponent bounds on the three small prime supports. Section 3 treats four or more repeated primes.
+
+The [families guide](research-drafts/dimension-families/README.md) links the source and the tables for varying an exponent, adjoining a prime, and replacing a prime.
+
+The [cube-free theorem of Azzouz, Burciu, Dong and Palcoux](https://hexagonmath.org/2612.01778v1) gives WGT for braided fusion categories of cube-free dimension, with no restriction on the number of primes. Every fusion category of square-free dimension is solvable, and every integral one is group-theoretical.
+
+Theorem 46.108 of the [dimension paper](research-drafts/dimension-216000/Dimension.pdf) allows one to adjoin a new odd prime to any square-full base below the strict bound, with arbitrary exponent, outside a finite list depending on the base. Every prime on such a list is at most 26,083. The [lookup guide](research-drafts/dimension-216000/START-HERE.md) explains how to obtain the list for a given base.
 
 Sharper thresholds hold for some factorizations. For example, $176400^2=2^8\cdot3^4\cdot5^4\cdot7^4$ and the families formed by replacing either $5^4$ or $7^4$ by any power of a prime at least 37 are covered. Sections 46–48 discuss the family bounds and the ordinary case at $216000^2$.
 
-[PDF](research-drafts/dimension-216000/Dimension.pdf) · [TeX](research-drafts/dimension-216000/Dimension.tex) · [Guide](research-drafts/dimension-216000/START-HERE.md) · [Verification files](research-drafts/dimension-216000/verification) · [Open cases](research-drafts/dimension-216000/OPEN-CASES.md)
+[Dimension paper](research-drafts/dimension-216000/Dimension.pdf) · [TeX](research-drafts/dimension-216000/Dimension.tex) · [Guide](research-drafts/dimension-216000/START-HERE.md) · [Verification files](research-drafts/dimension-216000/verification) · [Open cases](research-drafts/dimension-216000/OPEN-CASES.md)
 
 ## Focused proofs
 
@@ -32,7 +38,7 @@ Sharper thresholds hold for some factorizations. For example, $176400^2=2^8\cdot
 
 ### The three-prime family
 
-**Braided fusion categories with dimension dividing p⁶q⁶r⁴** — 47 pages. This paper proves weak group-theoreticity at proper divisors and gives necessary conditions for an obstruction at the full dimension. The later bound covers its sole possible even exception $2^6 3^6 5^4=5400^2$, so weak group-theoreticity holds throughout the even part of the family. Within the same three-prime family, odd-dimensional categories below $5^6 7^6 23^4=514,422,090,765,625$ are solvable. The odd solvability endpoint remains open.
+**Braided fusion categories with dimension dividing p⁶q⁶r⁴** — 47 pages. This paper proves weak group-theoreticity at proper divisors and gives necessary conditions for an obstruction at the full dimension. The [families paper](research-drafts/dimension-families/Families.pdf) settles the entire family and proves solvability for its odd-dimensional members. This includes $2^6 3^6 5^4=5400^2$ in the WGT result and $5^6 7^6 23^4=22{,}680{,}875^2$ in the solvability result.
 
 [PDF](three-prime-dimensions/three_prime_dimensions.pdf) · [TeX source](three-prime-dimensions/three_prime_dimensions.tex) · [Paper guide](three-prime-dimensions/README.md) · [Supporting checks](three-prime-dimensions/verification/README.md)
 

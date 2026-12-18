@@ -10,6 +10,10 @@
 
 <a id="where-to-start"></a>
 
+**18 December 2026 research drafts** · [Perfect categories through rank 77](papers/rank-bounds/perfect77/Perfect.pdf) · [Infinite families of dimensions](papers/research-drafts/dimension-families/Families.pdf)
+
+Both drafts await human verification.
+
 ## Dimension bounds
 
 Every weakly integral fusion category of Frobenius–Perron dimension **below 216,000** is WGT.
@@ -18,7 +22,9 @@ With a braiding, the bound rises to **216,000² = 46,656,000,000**. More general
 
 The first open dimensions are **216,000** without a braiding assumption and **216,000²** with one.
 
-[Dimension paper](papers/research-drafts/dimension-216000/Dimension.pdf) · [Infinite families and dimension lookup](papers/research-drafts/dimension-216000/START-HERE.md) · [Open case](papers/research-drafts/dimension-216000/OPEN-CASES.md)
+For distinct primes $p,q,r$ and nonnegative integers $a,b$, the [families paper](papers/research-drafts/dimension-families/README.md) gives WGT for braided fusion categories of dimension dividing $p^a q^b r^4$. For arbitrary fusion categories the corresponding family is $p^a q^b r^2$. The [cube-free theorem](https://hexagonmath.org/2612.01778v1) covers braided fusion categories with any number of prime divisors when every exponent is at most two.
+
+[Dimension paper](papers/research-drafts/dimension-216000/Dimension.pdf) · [Dimension lookup](papers/research-drafts/dimension-216000/START-HERE.md) · [Open case](papers/research-drafts/dimension-216000/OPEN-CASES.md)
 
 ## Rank bounds
 
@@ -36,11 +42,17 @@ Only an even square dimension could realize rank **78**.
 <a id="research-approach-and-open-frontiers"></a>
 <a id="three-prime-arithmetic-frontier"></a>
 
-## Classification and structure
+<a id="classification-and-structure"></a>
 
-A category is perfect if its only invertible simple object is the unit. The nontrivial perfect weakly integral modular categories through rank **44** form **108** braided equivalence classes. Their ranks are 22, 32, 37 and 44. The project also gives criteria for decomposing a modular category from its dimension or character table.
+## Perfect modular categories through rank 77
 
-[Classification](papers/rank-bounds/README.md#the-additional-classification) · [Prime families, character fields and decomposition](papers/README.md#broader-research-manuscripts)
+A fusion category is perfect if its only invertible simple object is the unit. Up to braided equivalence, the classification gives **298 nontrivial perfect weakly integral modular categories** through rank 77. All are integral and WGT. Exactly 244 are group-theoretical. The remaining 54 are $A_5$-gaugings at ranks 44 and 74.
+
+| Rank | 22 | 32 | 37 | 44 | 57 | 58 | 68 | 74 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Classes | 18 | 12 | 36 | 42 | 24 | 30 | 23 | 113 |
+
+[Proof guide](papers/rank-bounds/perfect77/Proof-guide.md) · [Class census](papers/rank-bounds/perfect77/companion/census.csv) · [Simple dimensions](papers/rank-bounds/perfect77/companion/types.csv) · [Verification](papers/rank-bounds/perfect77/README.md)
 
 <a id="short-self-contained-proofs"></a>
 <a id="focused-rank-45-revision"></a>
@@ -49,4 +61,4 @@ A category is perfect if its only invertible simple object is the unit. The nont
 
 ---
 
-[Manuscript catalogue](papers/README.md) · [Code, data and certificates](VERIFICATION.md) · [Earlier bounds and editions](papers/README.md#earlier-bounds-and-editions) · [Versions and citations](papers/VERSIONS.md)
+[Manuscript catalogue](papers/README.md) · [Decomposition results](papers/README.md#broader-research-manuscripts) · [Code, data and certificates](VERIFICATION.md) · [Earlier bounds and editions](papers/README.md#earlier-bounds-and-editions) · [Versions and citations](papers/VERSIONS.md)

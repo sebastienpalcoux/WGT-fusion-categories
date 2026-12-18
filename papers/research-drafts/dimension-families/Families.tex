@@ -1,0 +1,677 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=26mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape \shorttitle}
+\fancyhead[R]{\small Draft for review}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\raggedbottom
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,enumitem,needspace,xurl}
+\usepackage{xcolor}
+\definecolor{linkblue}{RGB}{24,65,132}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\newtheorem{theorem}{Theorem}[section]
+\newcommand{\C}{\mathcal C}
+\newcommand{\M}{\mathcal M}
+\newcommand{\one}{\mathbf1}
+\renewcommand{\Vec}{\mathrm{Vec}}
+\newcommand{\FPdim}{\operatorname{FPdim}}
+\newcommand{\Irr}{\operatorname{Irr}}
+\newcommand{\cond}{\operatorname{cond}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\FSexp}{\operatorname{FSexp}}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\repo}{https://github.com/sebastienpalcoux/WGT-fusion-categories}
+
+\setlist{itemsep=2pt,topsep=4pt}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\W}{\mathcal W}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Rep}{\operatorname{Rep}}
+\newcommand{\PSL}{\mathrm{PSL}}
+\newcommand{\papers}{\repo/blob/30a7dee50f0fa43f508dbd8d9617a4fa9f3df0b2/papers}
+\newcommand{\datahref}[2]{\href{\repo/blob/a4a10e3aa67b572c6fb5124ea3745ca80731f8db/papers/research-drafts/dimension-216000/#1}{#2}}
+\newcommand{\drafthead}{\thispagestyle{plain}\begin{center}\vspace*{3pt}
+{\LARGE\bfseries \longtitle\par}\vspace{9pt}
+{\small Research draft for review \quad\textperiodcentered\quad 18 December 2026\par}
+\vspace{5pt}{\footnotesize Prepared with AI. Human verification pending.\par}
+\end{center}}
+
+\newcommand{\shorttitle}{Dimension families and weak group-theoreticity}
+\newcommand{\longtitle}{Infinite families of dimensions for\\[3pt]weak group-theoreticity}
+\hypersetup{pdftitle={Infinite families of dimensions for weak group-theoreticity}}
+\begin{document}
+\drafthead
+\begin{abstract}
+For distinct primes \(p,q,r\), every weakly integral braided fusion
+category whose dimension divides \(p^a q^b r^4\) is weakly
+group-theoretical for arbitrary \(a,b\). This settles the entire
+\(p^6 q^6 r^4\) family, including its former odd exception. We extract
+this consequence and others from the dimension proof at \(216\,000^2\).
+We give rules for adjoining primes, raising squares to cubes, and
+passing from braided categories to arbitrary fusion categories. We also
+combine the cube-free theorem with a graph criterion for the existence
+of prime integral modular categories at squares of square-free integers.
+\end{abstract}
+
+\section{From divisibility to families}
+All categories are over \(\mathbb C\). Write \(D=\FPdim(\C)\).
+A fusion category is weakly integral if \(D\) is integral, and integral
+if every simple object has integral Frobenius--Perron dimension.
+It is weakly group-theoretical (WGT) if it is categorically Morita
+equivalent to a nilpotent fusion category. We use solvability as in
+\cite{ENO}. Put
+\[
+ Q(D)=\prod_{\substack{\ell\ \mathrm{prime}\\ v_\ell(D)\ge2}}
+       \ell^{v_\ell(D)}.
+\]
+Write \(\W(N)\) if every weakly integral braided fusion category
+with \(Q(D)\mid N\) is WGT. Thus every row of a family table permits
+lowering any displayed exponent and adjoining square-free factors
+prime to the displayed primes.
+
+\begin{lemma}\label{lem:min}
+The assertion \(\W(N)\) is equivalent to weak group-theoreticity in
+all braided dimensions dividing \(N\). If it fails, there is a
+divisor-minimal obstruction \(M\mid N\). It is square-full, has at
+least three prime divisors, and satisfies \(16\mid M\) whenever it is even.
+\end{lemma}
+\begin{proof}
+Among the divisors of a counterexample dimension choose the least
+dimension \(M\) of any braided counterexample. By
+\cite[Proposition~2.1 and Lemma~2.3]{Dim} it gives an ordinary
+modular table of dimension \(\Delta=M\) or a positive quotient
+of dimension \(\Delta=M/2\) in the slightly degenerate case.
+Every prime of \(\Delta\) occurs at least twice and there are
+at least three. In the second case \(\Delta\) is even
+\cite[\S4.4]{Dim}. Every even \(\Delta\) is divisible by \(16\)
+by \cite[Theorem~43.16]{Dim}. Thus \(M\) is square-full in both
+cases and divides \(Q(D)\), as required. In fact it suffices to
+know the result at the exact dimension \(N\). For a divisor \(d\mid N\),
+tensor a braided category of dimension \(d\) with the symmetric pointed
+category \(\Rep(C_{N/d})\). The first factor is a fusion subcategory of
+this Deligne product, and WGT passes to fusion subcategories
+\cite[Proposition~4.1]{ENO}.
+\end{proof}
+
+In particular \(\W(N)\) holds whenever \(Q(N)<216\,000^2\)
+by \cite[Theorem~A]{Dim}. The following arguments also use local
+restrictions independent of this cutoff.
+
+For the first dimension \(216\,000^2\) left open by the strict
+bound, see the last table of Section~\ref{sec:three-prime-families}.
+Section~\ref{sec:many-primes} treats larger supports, and
+Section~\ref{sec:many-audit} distinguishes varying a prime from
+varying its exponent.
+\clearpage
+\subsection{Cube-free dimensions and odd square factors}
+
+Let \(S_0=\{3,5,7,13,17\}\). For a finite set \(S\) of primes
+write \(P_S=\prod_{s\in S}s\), with \(P_\varnothing=1\).
+
+\begin{theorem}\label{thm:transfer}
+Let \(H\) be odd and suppose \(\W(H)\) holds. For every
+\(S\subseteq S_0\) with \(\gcd(P_S,H)=1\),
+\[
+                  \W(2^3 H P_S^2)
+\]
+holds. In particular, whenever \(v_2(D)\le3\) and the odd part of \(D\)
+is cube-free, every braided fusion category of dimension \(D\) is WGT.
+\end{theorem}
+\begin{proof}
+Lemma~\ref{lem:min} forces a minimal obstruction dividing
+\(2^3 H P_S^2\) to be odd. If any \(s\in S\) occurred, it would
+have valuation two. This is impossible by
+\cite[Proposition~43.32]{Dim}, which applies in odd dimension
+irrespective of the number of primes. The obstruction therefore
+divides \(H\). For the last assertion take \(S=\varnothing\) and
+apply the cube-free theorem \cite[Theorem~1.1]{Cube} to the odd part.
+\end{proof}
+
+In the cube-free case itself \cite[Theorem~1.1]{Cube} gives more.
+The category is solvable exactly when its M\"uger center is solvable.
+In particular this holds for a nondegenerate or slightly degenerate
+category. There is no bound on the number of repeated primes.
+The proof uses block orthogonality obtained by a \(p\)-adic limit
+of tensor powers and Teichm\"uller lifting. Comparing the distinguished
+twist-one orbits of principal blocks at different primes rules out
+a simple non-pointed integral modular obstruction
+\cite[Theorems~3.3 and~7.3]{Cube}.
+
+\section{Three repeated primes}\label{sec:three-prime-families}
+
+Let \(p,q,r\) be distinct primes. All exponents in this section are
+nonnegative integers. If \(\W(p^a q^b r^c)\) fails, then the minimal
+obstruction \(M\) dividing this product has exactly the three prime
+divisors \(p,q,r\). Thus a lower bound for any one of the three
+valuations of \(M\) immediately gives a family with the other two
+exponents unrestricted.
+
+\subsection{A fourth power in any position}
+
+\begin{proposition}\label{prop:three-quartic}
+For every \(a,b\) one has \(\W(p^a q^b r^4)\), in every ordering
+of the primes. Equivalently, \(\W(p^a q^b r^c)\) holds whenever
+\(\min(a,b,c)\le4\).
+\end{proposition}
+\begin{proof}
+Each prime divisor of a three-prime minimal obstruction occurs
+to exponent at least five in \(M\) by \cite[Proposition~10.1]{Dim}.
+This contradicts \(v_r(M)\le4\). The proposition cited here bounds
+the valuation in the category dimension \(M\), including when the
+positive quotient has dimension \(M/2\).
+\end{proof}
+
+Earlier results allowed a cube at any prime, a fourth power below
+a larger prime, and the exponent bounds \((7,5,4)\) in any order
+\cite[Theorems~4.16, 7.3 and~8.1]{Core}. The improvement concerns
+the largest prime in particular. Its fourth power now suffices
+without any comparison of the primes or bound on the other exponents.
+
+\begin{corollary}\label{cor:all-664}
+Every weakly integral braided fusion category with
+\(Q(D)\mid p^6 q^6 r^4\) is WGT. Every such category of odd
+dimension is solvable.
+\end{corollary}
+\begin{proof}
+Take \(a=b=6\) in Proposition~\ref{prop:three-quartic} and apply
+\cite[Proposition~7.1]{NP} in odd dimension.
+\end{proof}
+
+This resolves both endpoints in \cite[Theorem~1.1]{Three}. The second
+is solvable even though it lies above the uniform bound.
+\[
+  2^6 3^6 5^4=5\,400^2,\qquad
+  5^6 7^6 23^4=22\,680\,875^2.
+\]
+
+\subsection{A fifth power and two unrestricted exponents}
+
+\begin{proposition}\label{prop:three-fifth}
+Let \(p<q<r\). Then \(\W(p^5 q^b r^c)\) always holds.
+If the primes are odd, \(\W(p^a q^5 r^c)\) holds whenever
+\[
+ q<2p,\qquad\text{or}\qquad
+ q\equiv3\pmod4\ \text{ and }\ q^2<6p^2.
+\]
+For any three distinct primes \(s,u,v\),
+\(\W(s^5 u^a v^b)\) holds if \(s=3\) or \(s=7\), or if
+\(s=5\) and \(\{u,v\}\ne\{2,3\}\).
+On the exceptional support one still has
+\(\W(2^{25}3^b5^5)\).
+\end{proposition}
+\begin{proof}
+For the least prime use \cite[Theorem~8.3]{Core}.
+For the middle prime use \cite[Theorem~12.12]{Dim} with \(q\)
+in the role of the distinguished prime and \(p\) as its smaller
+companion. Either inequality there forces \(v_q(M)\ge6\).
+For \(s=3,7\), combine \cite[Proposition~10.1]{Dim} with
+\cite[Proposition~7.5 and Theorem~43.8]{Dim}, respectively.
+When \(s=5\) and a larger prime occurs, the first case of
+\cite[Theorem~12.12]{Dim} applies. Otherwise \(u,v\) are two and
+three in some order. At exact fifth valuation at five,
+\cite[Proposition~43.7]{Dim} forces \(v_2(M)\ge26\).
+\end{proof}
+
+The middle-prime criterion can be strengthened using
+\cite[Corollary~43.2 and Theorem~43.3]{Dim}. For odd \(p<q<r\)
+write \(\ell\) for the least prime divisor of \((q-1)/2\). It
+suffices that \(q^2<2\ell p^2\), since the power of \(p\) in
+the cited test is at least \(p\). For instance, \(p=7,\ q=23\)
+gives \(\ell=11\), so \(\W(7^a23^5r^c)\) holds for every prime
+\(r>23\). The full test uses a higher power when the crossing
+bound requires it. For \(p=3\) and
+\(q\in\{11,13,17,19,23\}\) that power is \(9\), giving
+\(\W(3^a q^5 r^c)\) for every prime \(r>q\)
+\cite[discussion following Theorem~43.3]{Dim}.
+
+\subsection{The exponent at two}
+
+\begin{proposition}\label{prop:three-dyadic}
+For \(2<q<r\), one has \(\W(2^h q^b r^c)\) for every \(b,c\)
+with \(h\) given by
+\[
+\begin{array}{c|ccc}
+r&5&7&\ge11\\
+\hline
+h&6&7&9
+\end{array}
+\]
+For \(r=5\) one may also take \(h=7\) if \(\min(b,c)\le11\).
+\end{proposition}
+\begin{proof}
+Write \(e=v_2(M)\). We have \(e\ge5\). In the ordinary case
+\cite[Propositions~10.2 and~11.2]{Dim} exclude \(e=5,6,7\).
+In the positive case \(v_2(\Delta)=e-1\). The argument immediately
+before \cite[Proposition~10.1]{Dim} excludes \(v_2(\Delta)=4\)
+and \cite[Proposition~10.2]{Dim} excludes \(v_2(\Delta)=5\).
+At \(e=7\), \cite[Proposition~43.5]{Dim} requires
+\((q,r)=(3,5)\) and both odd valuations at least twelve.
+Finally, \(e=8,9\) requires \(r\le7\) in either case by
+\cite[Theorem~31.41]{Dim}.
+\end{proof}
+
+\subsection{Simultaneous bounds on the small primes}
+
+In the following table a triple \((x,y,z)\) in the row \((p,q,r)\)
+means that \(\W(p^a q^b r^c)\) holds for \(a\le x,\ b\le y,\ c\le z\).
+A star permits every nonnegative exponent. A single triple must
+provide all three bounds.
+\begin{center}
+\small
+\begin{tabular}{@{}cl@{}}
+\toprule
+Primes & Simultaneous upper bounds\\
+\midrule
+\((2,3,5)\) & \((6,*,*),\ (7,11,*),\ (7,*,11),\ (8,8,*),\ (9,7,*)\)\\
+            & \((10,7,6),\ (11,6,6),\ (25,*,5),\ (*,5,*),\ (*,*,4)\)\\[3pt]
+\((2,3,7)\) & \((7,*,*),\ (9,7,*),\ (*,5,*),\ (*,*,5)\)\\[3pt]
+\((2,5,7)\) & \((7,*,*),\ (*,5,*),\ (*,*,5)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These are the maximal triples for the tests recorded in
+\cite[Proposition~43.10 and \S46.51]{Dim}. In particular,
+\cite[Theorem~46.92 and Corollary~46.105]{Dim} give \((8,8,*)\)
+and \((9,7,*)\) on \((2,3,5)\), and
+\cite[Proposition~46.91]{Dim} gives \((9,7,*)\) on \((2,3,7)\).
+For example, the two unrestricted families at \((8,8,*)\) and
+\((9,7,*)\) give no conclusion at \((9,8,*)\) by themselves.
+The triple \((12,6,6)\) on \((2,3,5)\) gives \(216\,000^2\).
+Every proper divisor is covered by the table, since decreasing
+the first, second or third exponent gives a triple bounded by
+\((11,6,6)\), \((*,5,*)\) or \((25,*,5)\), respectively.
+The full dimension remains open.
+
+\section{Four or more repeated primes}\label{sec:many-primes}
+
+We first collect some families that allow a choice of the primes or
+unrestricted variation of one or two exponents. In this section the
+letters \(p,q,r,t\) denote distinct odd primes within each formula.
+The letters \(a,b\) denote arbitrary nonnegative integers.
+
+\subsection{Families from the dimension proof}
+
+Each row gives \(\W(N)\). The references in the right column are to
+\cite{Dim}. The bounds on the exponents implicit in \(N\) are
+simultaneous.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}llr@{}}
+\toprule
+\(N\) & Conditions & Result\\
+\midrule
+\((6pq)^5\) & \(p,q>3\) & 43.28\\
+\(2^5p^2q^a r^b\) & All odd \(p,q,r\) & 43.30\\
+\(2^a3^b5^2 7^2\) & All \(a,b\) & 43.38\\
+\(2^9 3^7 p^2 q^a\) & \(p,q>3\) & 46.106\\
+\(2^5 3^7 5^5 7^a\) & All \(a\) & 46.80\\
+\(2^5 3^5 q^5 t^a\) & \((q,t)=(5,11),(5,13),(7,11)\) & 46.80\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In the second and third rows, the cited corollaries display exact
+squares. Their proofs cover divisors as well. In the second row,
+loss of the squared prime leaves \(2^5q^a r^b\), covered by
+Proposition~\ref{prop:three-dyadic}. In the third row, losing one
+of the two squared primes leaves at most three primes, with an
+exponent at most two if all three remain. In either row a minimal
+obstruction retaining a designated square must retain its full
+exponent. The fourth row is symmetric under exchanging the two
+variable primes together with their exponents. Equivalently one
+may use \(2^9 3^7 p^a q^b\) whenever \(\min(a,b)\le2\).
+
+\subsection{When a square can be replaced by a cube}
+
+\begin{proposition}\label{many:cube}
+Suppose a minimal obstruction \(M\) has four prime divisors and
+\(v_p(M)=3\) at an odd prime \(p\). Every other odd prime divisor
+of \(M\) has valuation at least five, and at least six if it is three.
+If \(M\) is even, then \(v_2(M)\ge6\).
+\end{proposition}
+\begin{proof}
+An exact square is impossible by \cite[Proposition~11.2]{Core}.
+We use the parts of the proof of \cite[Proposition~7.6]{Dim}
+that are independent of its numerical cutoff, as in
+\cite[proof of Proposition~46.107]{Dim}.
+
+In the full modular category the principal \(p\)-block has degrees
+prime to \(p\) by \cite[Lemma~4.9]{Dim}, since the valuation of the
+full dimension at \(p\) is three. No noninvertible degree is therefore
+supported on \(p\) and a single other odd prime
+\cite[Corollary~3.3]{Dim}. Also, every noninvertible degree has
+at least two prime factors \cite[Lemma~2.3 and the paragraph
+after Corollary~3.3]{Dim}. A second odd cube is impossible. Indeed,
+in its principal block, prime avoidance at an active column gives
+a noninvertible degree omitting one of the two remaining primes,
+chosen so that the other is odd. This degree must be supported on
+\(p\) and that odd prime, a contradiction
+\cite[Proposition~3.2 and the opening argument of Proposition~7.6]{Dim}.
+
+If \(M\) is even, write \(q,r\) for its other odd primes.
+We have \(v_2(\Delta)\ge4\) by \cite[Theorem~43.16]{Dim}.
+At equality the norm-four argument in the proof of
+\cite[Proposition~7.6]{Dim} applies in either table. Its hypothesis
+that every odd nonunit degree is divisible by \(qr\) follows from
+the support restriction just proved. If \(v_2(\Delta)=5\) in
+the ordinary case, every nonunit degree contains at least two odd
+primes by \cite[Proposition~8.3]{Dim}. But the principal \(p\)-block
+contains a nonunit of degree prime to \(q\) by prime avoidance, and
+its degree is also prime to \(p\). This is impossible. Thus
+\(v_2(M)\ge6\), since \(M=\Delta\) in the ordinary case and
+\(M=2\Delta\) in the other case.
+
+Every nonunit degree in the ordinary or positive table contains at
+least two of the three primes other than \(p\). For odd \(M\) this
+follows from the support restriction and the exclusion of prime-power
+degrees. In the even case one must also exclude support \(\{2,p\}\).
+As in \cite[proof of Proposition~7.6]{Dim}, a \(p\)-active label
+of this support would have a nonzero pairing with a noninvertible
+odd degree prime to \(p\) in the principal \(p\)-block
+by \cite[Proposition~3.2(2) with \(\ell=2\)]{Dim}, contradicting
+coprime vanishing. Such a label has formal codegree of \(p\)-valuation
+one, so even an inactive label would produce an active one with
+the same support by \cite[Proposition~6.6]{Dim}.
+Now \cite[Lemma~7.4 and Proposition~7.5]{Dim} exclude an exact
+fourth power at any other odd prime and an exact fifth power at
+three among those primes.
+\end{proof}
+
+\begin{corollary}\label{many:lift}
+One has
+\[
+ \W(2^5 p^3 q^a r^b),\qquad
+ \W(2^9 3^5 p^3 q^a),\qquad
+ \W(2^9 3^7 p^3 q^4).
+\]
+In the last two families \(p,q>3\). Moreover,
+\(\W(2^a3^b5^3 7^3)\) holds for all \(a,b\).
+\end{corollary}
+\begin{proof}
+For the first three families the table covers all divisors with
+\(p\)-valuation at most two. A minimal obstruction with an exact
+cube at \(p\) needs all four primes by
+Proposition~\ref{prop:three-quartic}. Proposition~\ref{many:cube}
+then contradicts, respectively, the exponent bound at two, at three,
+or at \(q\).
+
+For the last assertion start with \(2^a3^b5^2 7^2\). In
+\cite[Theorem~11.4]{Core} take the set of primes \(\{2,3,5,7\}\)
+and designate the squares at five and seven. Both may be raised
+simultaneously since \(2\cdot3\nmid5-1\). Alternatively, any
+obstruction requiring a cube at five or seven would need all four
+primes and contradict Proposition~\ref{many:cube} at the other prime.
+\end{proof}
+
+There is another refinement when \(a\le11\) or \(b\le7\).
+For \(\{u,v\}=\{5,7\}\), one then has
+\(\W(2^a3^b u^3 v^4)\).
+Indeed, a three-prime obstruction is impossible by
+Proposition~\ref{prop:three-quartic}. With four primes, the valuation
+at \(u\) cannot be three by Proposition~\ref{many:cube}. If it is
+two, the first case of \cite[Theorem~46.81]{Dim} applies since
+\(\Delta\mid M\), and both odd valuations at five and seven are
+unchanged on passing from \(M\) to \(\Delta\).
+
+\subsection{Odd primes with two free exponents}
+
+Here \(p,q,r,s,t\) are distinct odd primes. We can enlarge several
+odd families while keeping two exponents unrestricted.
+
+\begin{proposition}\label{prop:odd}
+One has \(\W(p^2 q^3 t^3 r^a s^b)\) for \(q,t\in S_0\).
+One also has
+\[
+                   \W(p^3 r^4 q^a t^b)
+\]
+if \(p\in S_0\), or if \(p=11\) and \(r\in\{3,5,7\}\).
+In this family the fourth power can be raised to a fifth power
+if \(r<\min(q,t)\), if \(r=5\), or if \(r=7\) and
+\(\{q,t\}=\{5,w\}\) for a prime \(w>7\).
+\end{proposition}
+\begin{proof}
+The first assertion is \cite[Corollary~43.34(1)]{Dim}. For the
+second family \cite[Corollary~43.34(2)]{Dim} treats the square at \(p\),
+including the stated fifth-power extensions. If the square disappears,
+the same conclusion on the three remaining primes follows from
+Propositions~\ref{prop:three-quartic} and~\ref{prop:three-fifth}.
+If \(p\) has exponent three, a minimal obstruction must retain all
+four primes. Proposition~\ref{many:cube} forces \(v_r(M)\ge5\).
+As in its proof, every nonunit degree contains at least two of
+\(r,q,t\). In each of the three cases, \cite[Theorem~43.18]{Dim}
+now excludes \(v_r(M)=5\).
+\end{proof}
+
+Theorem~\ref{thm:transfer} applies to both families. For example,
+one may take \(q=3,t=5\) in the first one and adjoin
+\(2^3(7\cdot13\cdot17)^2\) whenever \(p,r,s\) are outside \(S_0\).
+This gives a family with as many as nine repeated primes.
+
+\section{Varying the support and the exponents}\label{sec:many-audit}
+
+\subsection{What is uniform below the dimension bound?}
+
+Write \(p\) for an odd prime and \(j\) for a nonnegative integer.
+Let \(\mathcal D\) be the set of square-full integers
+\(A<216\,000^2\), including \(1\). Every member has a unique
+expression \(A=b^2L\) with \(L\) square-free and \(L\mid b\).
+The \datahref{verification/dimension/continuation/families/ledger.tsv.gz}
+{divisor table} contains \(464\,062\) such integers. Theorem~A
+of \cite{Dim} gives \(\W(A)\) for all of them.
+
+\paragraph{Varying exponents at fixed primes.}
+For a set \(U\) of prime divisors of \(A\), the assertion tested is
+\[
+ \W\left(\prod_{\substack{\ell\mid A\\\ell\notin U}}
+              \ell^{v_\ell(A)}
+         \prod_{\ell\in U}\ell^{j_\ell}\right)
+ \qquad\text{for all independent integers } j_\ell\ge0 ,
+\]
+where the products range over primes. The
+\datahref{verification/dimension/continuation/families/rays.tsv.gz}
+{exponent table} records the inclusion-maximal sets \(U\) certified
+by the tests in \cite[Proposition~46.107]{Dim}. Different sets in a
+row give separate families. Their union requires a separate proof.
+
+Of the \(464\,061\) nonunit bases, \(441\,063\) admit two
+simultaneously unrestricted exponents in this table. This is the sum
+of the five entries in the column for two exponents. At least
+\(464\,053\) bases admit one unrestricted exponent. The latter
+count includes five additions to the original \(464\,048\) by
+\cite[\S46.53]{Dim}. The eight other bases already satisfy \(\W(A)\).
+What remains undecided by this comparison is whether one of their
+existing prime exponents can be varied without an upper bound.
+
+\paragraph{Adding a prime.}
+For every \(A\in\mathcal D\) let \(E(A)\) denote its
+\datahref{verification/dimension/continuation/families/exceptions.tsv.gz}
+{list of exceptional odd primes}. By \cite[Theorem~46.108]{Dim},
+\[
+ p\nmid A,\qquad p\notin E(A)
+       \quad\Longrightarrow\quad
+       \W(Ap^j)\quad\text{for all }j\ge0 .
+\]
+Every listed prime is at most \(26\,083\), and \(433\,584\) lists
+are empty. The list records primes left undecided by this test.
+For instance, the list for \(176\,400^2\) has \(71\) entries, yet
+one can adjoin the square of every prime greater than seven.
+
+\subsection{Adjoining a prime versus replacing one}
+
+Write \(F=176\,400^2\), \(G=12\cdot54\,000^2\),
+\(H=5\cdot88\,200^2\) and \(B_0=216\,000^2\).
+The following conclusions all retain the indicated base, with
+\(j\ge0\) arbitrary. The references are to \cite{Dim}.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}llr@{}}
+\toprule
+\(N\) with \(\W(N)\) & Condition & Result\\
+\midrule
+\(Fp^2,\ Hp^2\) & \(p>7\) & 43.53, 43.57\\
+\(Fp^j\) & \(p>379\) & 46.59\\
+\(Gp^2\) & \(p>5\) & 43.56\\
+\(Gp^3\) & \(p\ge17\) & 46.40\\
+\((B_0/3)p^3,\ (B_0/5)p^3\) & \(p>5\) & 46.40, Theorem~A\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the last row a minimal obstruction must divide \(B_0\). It would
+then divide \(B_0/3\) or \(B_0/5\), respectively, contradicting
+the strict bound. For \(B_0p^3\) itself with \(p\ge17\), the
+same reduction leaves the case \(B_0\) open. The dimension
+\(15\cdot54\,000^2=2^8 3^7 5^7\) permits adjoining \(p^2\)
+for \(p>5\) by \cite[Corollary~46.106]{Dim}.
+
+To replace an exact prime power \(\ell^e\) in \(A\), apply the
+addition rule to \(A'=A/\ell^e\). The relevant list is \(E(A')\),
+which can be much smaller than \(E(A)\). For two varying primes
+let \(T\) denote the \(79\) ordered pairs left in
+\cite[Theorem~46.60]{Dim} after the four removals in
+\cite[Theorems~46.83--46.84]{Dim}. For distinct primes \(p,r\)
+we have
+\[
+                   \W(2^9 3^4 r^4 p^j)
+                   \qquad(p\ge37,\ r>3,\ (p,r)\notin T).
+\]
+No pair is omitted when
+\(p>151\) or \(r\in\{5,7\}\). In particular, in
+\(F=2^8 3^4 5^4 7^4\) one can replace either \(5^4\) or \(7^4\)
+by \(p^j\) for every \(p\ge37\), keeping the other fourth power.
+The \datahref{START-HERE.md}{dimension guide} explains how to retrieve
+the data for any base in \(\mathcal D\).
+
+\section{Consequences for arbitrary fusion categories}
+
+\begin{corollary}\label{cor:plain}
+For distinct primes within each row and integers \(a,b\ge0\),
+every fusion category of dimension dividing an entry in the
+first column is WGT.
+\[
+\begin{array}{@{}lll@{}}
+\toprule
+\text{Dimension divisor of}&\text{Conditions}&\text{Braided input}\\
+\midrule
+p^a q^b r^2&\text{any order}&\text{Proposition~\ref{prop:three-quartic}}\\
+2^3 q^a r^b&2<q<r&\text{Proposition~\ref{prop:three-dyadic}}\\
+2^4 q^a r^b&2<q<r,\ r\ge11&\text{Proposition~\ref{prop:three-dyadic}}\\
+2^2p q^a r^b&p,q,r\ \text{odd}&\text{Corollary~\ref{many:lift}}\\
+2^4 3^3 p q^a&p,q>3&\text{\cite[Corollary~46.106]{Dim}}\\
+2^a 3^b 5\cdot7&\text{all }a,b&\text{Corollary~\ref{many:lift}}\\
+\bottomrule
+\end{array}
+\]
+If \(p,q,r\) are odd, \(S\subseteq S_0\), and
+\(\gcd(pqr,P_S)=1\), every fusion category of dimension dividing
+\(2P_S p^a q^b r^2\) is solvable.
+\end{corollary}
+\begin{proof}
+For a category of dimension \(n\) the Drinfeld center has dimension
+\(n^2\). Thus \(\W(N)\) and \(n^2\mid N\) suffice, since weak
+group-theoreticity passes from a center to the category
+\cite[proof of Corollary~B]{Dim}. Square each entry in the table.
+For the last assertion use Theorem~\ref{thm:transfer} with
+\(H=p^{2a}q^{2b}r^4\) and Proposition~\ref{prop:three-quartic}.
+A WGT category of dimension indivisible by four
+is solvable \cite[proof of Corollary~15.4]{Core}. Indeed each group
+in a nilpotent realization has odd order or an odd-order subgroup
+of index two, and is solvable.
+\end{proof}
+
+A new prime in the dimension of a category occurs at least twice
+in the dimension of its center. Thus the free square-free factors
+in the braided results do not automatically pass to this table.
+
+\clearpage
+\subsection{An unconditional existence criterion}
+
+For composite square-free \(L\), partition its primes as \(S\sqcup T\)
+and assign \(\epsilon_t\in\{1,-1\}\) to each \(t\in T\). Join \(s\in S\)
+to \(t\in T\) exactly when \(s\mid t-\epsilon_t\).
+The sign belongs to the target and is shared by all incident edges.
+
+\begin{corollary}\label{cor:graph}
+A prime integral modular category of dimension \(L^2\) exists if
+and only if some such graph is connected. Requiring all signs to be
+positive gives the existence criterion for a tensor-prime integral
+fusion category of dimension \(L\). For any integral fusion category
+of dimension \(L\), tensor-primeness is equivalent to primeness
+of its center.
+\end{corollary}
+\begin{proof}
+Every braided category of dimension \(L^2\) is WGT by
+\cite[Theorem~1.1]{Cube}. All fusion categories of dimension \(L\)
+are solvable, and the integral ones are group-theoretical by
+\cite[Corollary~1.2]{Cube}. The hypotheses of \cite[Theorem~31.5]{Core}
+therefore hold for every composite square-free \(L\).
+\end{proof}
+
+For \(L=5\cdot7\cdot29\), there is no edge between five and seven.
+Connecting both to \(29\) requires opposite signs, since
+\(5\mid29+1\) and \(7\mid29-1\). Thus every integral modular
+category of dimension \(L^2\) decomposes nontrivially.
+
+\begin{thebibliography}{BDP-T}
+\small
+
+\bibitem[Cube]{Cube}
+T.~A.~Azzouz, S.~Burciu, J.~Dong and S.~Palcoux,
+\href{https://hexagonmath.org/2612.01778v1}{\emph{Weakly integral braided
+fusion categories of cube-free dimension}}, Hexagon 2612.01778v1.
+
+\bibitem[BDP]{Core}
+S.~Burciu, J.~Dong and S.~Palcoux,
+\href{\papers/Manuscript.pdf}{\emph{Prime factors of fusion-category dimensions:
+weak group-theoreticity, rank and decomposition}},
+252-page manuscript, 2026.
+\href{https://hexagonmath.org/2611.00233v3}{Hexagon 2611.00233v3}.
+
+\bibitem[BDP-T]{Three}
+S.~Burciu, J.~Dong and S.~Palcoux,
+\href{\papers/three-prime-dimensions/three_prime_dimensions.pdf}
+{\emph{Braided fusion categories with dimension dividing \(p^6q^6r^4\)}},
+47-page companion to the joint project, revised November 2026.
+
+\bibitem[Dim]{Dim}
+\href{\papers/research-drafts/dimension-216000/Dimension.pdf}
+{\emph{Dimension bounds for weak group-theoreticity}},
+research draft, December 2026.
+\href{\papers/research-drafts/dimension-216000/START-HERE.md}
+{Proof guide and accompanying computations}.
+
+\bibitem[ENO]{ENO}
+P.~Etingof, D.~Nikshych and V.~Ostrik,
+\href{https://doi.org/10.1016/j.aim.2010.06.009}
+{\emph{Weakly group-theoretical and solvable fusion categories}},
+Adv. Math. \textbf{226} (2011), 176--205.
+
+\bibitem[NP]{NP}
+S.~Natale and J.~Plavnik,
+\href{https://doi.org/10.2140/ant.2012.6.1171}
+{\emph{On fusion categories with few irreducible degrees}},
+Algebra Number Theory \textbf{6} (2012), 1171--1197.
+
+\end{thebibliography}
+\end{document}

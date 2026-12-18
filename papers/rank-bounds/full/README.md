@@ -12,7 +12,9 @@ The general bound substantially strengthens the original [17-page rank-32 paper]
 
 Section 10 classifies the nontrivial perfect weakly integral modular categories through rank **44**, up to braided equivalence, giving **108 classes**. At rank 44 it includes 24 twisted doubles of $A_6$ and 18 $A_5$-gaugings of the pointed category on the deleted binary permutation module. The latter are weakly group-theoretical and not group-theoretical.
 
-The first open simple-category ranks remain **45** in general and **217** in odd dimension. The manuscript records 204 general starting tuples with 462 refinements at rank 45, and 1,628 odd graph reservations at rank 217. These are configurations requiring further restrictions, not examples of categories.
+The [classification through rank 77](../perfect77/Perfect.pdf) extends Section 10 to 298 nontrivial classes.
+
+In this November edition the first open simple-category ranks were **45** in general and **217** in odd dimension. The later [rank bound](../rank78/README.md) raises the general threshold to **78**. The November manuscript records 204 general starting tuples with 462 refinements at rank 45, and 1,628 odd graph reservations at rank 217. These are configurations requiring further restrictions, not examples of categories.
 
 ## Compilation and file layout
 

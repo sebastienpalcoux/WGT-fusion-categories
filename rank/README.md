@@ -15,9 +15,13 @@ The rank-78 draft strengthens the general lower bound for **non-pointed simple i
 | Revised complete rank manuscript · 98 pages | Bounds 45 / 217 / 219, wider theory, perfect-category classification through rank 44 | [PDF](../papers/rank-bounds/full/Rank-modular-data.pdf) · [Guide](../papers/rank-bounds/full/README.md) |
 | Original general proof · 17 pages | Rank at least 32 | [PDF](../papers/Rank32.pdf) · [Original companion](../papers/rank-bound-supplement/README.md) |
 
-The [new rank collection](../papers/rank-bounds/README.md) compares the precise hypotheses and additional results. The complete paper's classification concerns **perfect weakly integral** modular categories; its simple-category rank theorem concerns **non-pointed simple integral** modular categories.
+The [rank collection](../papers/rank-bounds/README.md) compares the hypotheses of the rank theorems and explains how they apply to the classification of perfect categories.
 
 Rank **78** in even square dimension and attainment of **217** in odd dimension remain undecided. [Rank-78 open cases](../papers/rank-bounds/rank78/OPEN-CASES.md)
+
+## Classification through rank 77
+
+The [classification of perfect integral modular categories](../papers/rank-bounds/perfect77/Perfect.pdf) gives 298 nontrivial classes, including 190 beyond the previous range. It uses the rank-78 theorem for simple categories. See the [proof guide](../papers/rank-bounds/perfect77/Proof-guide.md), [class census](../papers/rank-bounds/perfect77/companion/census.csv) and [verification instructions](../papers/rank-bounds/perfect77/README.md).
 
 ## Verification for the new manuscripts
 

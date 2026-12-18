@@ -26,8 +26,7 @@ are absent. A twist order divisible by 30 gives the stronger bounds 112 and
 with the earlier full-graph degree budgets; it does not use the omitted
 source-certificate archives.
 
-Both endpoints remain unresolved. Arithmetic survivors are not fusion rings
-or categories.
+Both endpoints were unresolved in the November release. [Corollary 2.2 of the December families paper](papers/research-drafts/dimension-families/Families.pdf) gives weak group-theoreticity at $5400^2$ and solvability at $5^6 7^6 23^4$.
 
 The recovered revision was checked again on 17 November 2026. All eight
 default compact checks and all eight structural generator/auditor checks

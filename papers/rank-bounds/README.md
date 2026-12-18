@@ -2,13 +2,14 @@
 
 [Overview](../../README.md) · [All manuscripts](../README.md) · [Dimension bounds](../dimension-bounds.md) · [Rank guide](../../rank/README.md) · [Verification](../../VERIFICATION.md) · [Versions and citations](../VERSIONS.md)
 
-These manuscripts by **Sebastian Burciu, Jingcheng Dong and Sébastien Palcoux** improve the original [17-page rank-32 paper](../Rank32.pdf). The latest draft strengthens the general bound to **78**. The 98-page complete paper supplies the strongest odd-dimensional bounds and the classification of perfect categories. The [29 November revision](rank45/README.md) contains the rank-45 proof diagram, the Lean project, and the matching verification package.
+These manuscripts by **Sebastian Burciu, Jingcheng Dong and Sébastien Palcoux** improve the original [17-page rank-32 paper](../Rank32.pdf). The general rank draft gives **78**. The 98-page complete paper supplies the strongest odd-dimensional bounds. The [classification paper](perfect77/README.md) covers perfect categories through rank 77. The [29 November revision](rank45/README.md) contains the rank-45 proof diagram, the Lean project, and the matching verification package.
 
 ## Choose a manuscript
 
 | Edition | Pages | What it contains | Files |
 | --- | ---: | --- | --- |
 | **Rank-78 draft** — *A rank bound for simple integral modular categories* | 563 | General bound **78**, nonsquare bound **79**, and odd square bound **177** by its own arguments. | [PDF](rank78/Rank-78.pdf) · [TeX](rank78/Rank-78.tex) · [Guide](rank78/README.md) · [Open cases](rank78/OPEN-CASES.md) |
+| **Perfect categories through rank 77** | 76 | The 298 nontrivial braided equivalence classes and their twelve multisets of simple dimensions. | [PDF](perfect77/Perfect.pdf) · [TeX](perfect77/Perfect.tex) · [Guide](perfect77/README.md) · [Census](perfect77/companion/census.csv) |
 | **Focused revision** — *A rank bound for simple integral modular data* | 38 / 59 | Compact and expanded expositions of the same rank-45 theorem, with overview, diagram, revision letter and complete evidence. | [Compact PDF](rank45/package/compact.pdf) · [Expanded PDF](rank45/package/expanded.pdf) · [Dedicated page, TeX and ZIP](rank45/README.md) |
 | **Earlier general bound** — *A rank bound for simple integral modular data* | 24 | The earlier focused proof of rank at least **45**, retained unchanged. | [PDF](general/Rank_bound.pdf) · [TeX](general/Rank_bound.tex) · [Guide](general/README.md) · [Update](rank45/README.md) |
 | **General and odd bounds** — *Rank bounds for simple integral modular data* | 37 | A focused proof of rank at least **45**, and at least **217** in odd dimension. | [PDF](general-and-odd/Rank_bounds.pdf) · [TeX](general-and-odd/Rank_bounds.tex) · [Guide](general-and-odd/README.md) |
@@ -31,17 +32,22 @@ The rank-78 draft excludes the rank-45 case left open for categories in the Nove
 
 The original [17-page manuscript](../Rank32.pdf), [source](../Rank32.tex), and [verification package](../rank-bound-supplement/README.md) remain a separate reading route.
 
-## The additional classification
+<a id="the-additional-classification"></a>
 
-The complete paper classifies the **nontrivial perfect weakly integral modular categories through rank 44**, up to braided equivalence. It gives 108 classes in ranks 22, 32, 37 and 44. At rank 44, the 18 deleted-module $A_5$-gaugings are weakly group-theoretical and not group-theoretical. Thus the paper identifies 44 as the least rank for a perfect weakly integral modular category that is not group-theoretical.
+## Perfect modular categories through rank 77
 
-The classification concerns perfect categories. The simple-category rank bounds apply to non-pointed **simple integral** modular categories. See Section 10 of the [complete manuscript](full/Rank-modular-data.pdf) for the precise statements and proofs.
+[Perfect integral modular fusion categories through rank 77](perfect77/Perfect.pdf) gives all 298 nontrivial perfect weakly integral modular categories up to braided equivalence. Each is integral. In addition to the 108 classes through rank 44 from [Section 10 of the earlier paper](full/Rank-modular-data.pdf), there are 24 at rank 57, 30 at rank 58, 23 at rank 68 and 113 at rank 74.
+
+The 184 twisted doubles and 60 semion centralizers are group-theoretical. The 54 faithful $A_5$ gaugings are WGT but fail to be group-theoretical. There are 18 at rank 44 and 36 at rank 74. The latter have dimension 115,200, with 18 classes for each semion sign. The rank-78 bound for simple categories is an input to the proof.
+
+[TeX](perfect77/Perfect.tex) · [Proof guide](perfect77/Proof-guide.md) · [Class census](perfect77/companion/census.csv) · [Simple dimensions](perfect77/companion/types.csv) · [Verification](perfect77/README.md)
 
 ## Verification
 
 | Edition | Its own companion |
 | --- | --- |
 | Rank-78 draft | [Guide](rank78/README.md) · [Proof map](rank78/Proof-guide.md) · [Completed census through rank 77](rank78/verification/rank/replay.txt) · [File inventory](rank78/SHA256SUMS.txt) |
+| Perfect categories through rank 77 | [Proof guide](perfect77/Proof-guide.md) · [Verifier](perfect77/companion/verify.py) · [File inventory](perfect77/SHA256SUMS) |
 | Focused revision, 38 / 59 pages | [Package instructions](rank45/package/README.md) · [Integrity checks](rank45/package/checks/README.md) · [Lean checking and scope](rank45/package/lean/README.md) |
 | Earlier 24 pages | [Instructions](general/README.md#verification) · [Verifier](general/supplement/verify.py) · [Reference census](general/supplement/census/reference-census.zip) |
 | 37 pages | [Instructions](general-and-odd/README.md#verification) · [Verifier](general-and-odd/supplement/verify.py) · [Reference census](general-and-odd/supplement/census/reference-census.zip) |

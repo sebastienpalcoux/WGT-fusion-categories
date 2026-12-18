@@ -9,8 +9,9 @@
 
 This self-contained, computer-free paper treats braided fusion categories with
 dimension dividing $p^6q^6r^4$. The main theorem is unchanged by the revision.
-The endpoint dimensions remain unresolved; necessary arithmetic data do not
-construct a fusion ring or a category.
+This edition left two endpoints open. [Corollary 2.2 of the families paper](../research-drafts/dimension-families/Families.pdf)
+now gives weak group-theoreticity at $5400^2$ and solvability at $5^6 7^6 23^4$.
+The arithmetic data in the earlier proof give necessary conditions only.
 
 The [bounded arithmetic checks](verification/README.md) are supporting checks
 outside the proof. They do not certify categorical arguments or arbitrary-conductor

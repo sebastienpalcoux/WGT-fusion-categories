@@ -1,0 +1,13 @@
+Rank   Classes
+   1         1
+  22        18
+  32        12
+  37        36
+  44        42
+  57        24
+  58        30
+  68        23
+  74       113
+Nontrivial classes 298
+Group-theoretical among them 244
+All classes including Vec 299

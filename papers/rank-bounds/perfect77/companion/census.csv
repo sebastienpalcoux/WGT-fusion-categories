@@ -1,0 +1,300 @@
+id,rank,dimension,minimal_group,construction,moduli,representative,orbit_size,group_theoretical
+P000,1,1,,Vec,,,1,yes
+P001,22,3600,A5,Twisted double,"(2,3,5)","(0,0,0)",1,yes
+P002,22,3600,A5,Twisted double,"(2,3,5)","(0,0,1)",2,yes
+P003,22,3600,A5,Twisted double,"(2,3,5)","(0,0,2)",2,yes
+P004,22,3600,A5,Twisted double,"(2,3,5)","(0,1,0)",1,yes
+P005,22,3600,A5,Twisted double,"(2,3,5)","(0,1,1)",2,yes
+P006,22,3600,A5,Twisted double,"(2,3,5)","(0,1,2)",2,yes
+P007,22,3600,A5,Twisted double,"(2,3,5)","(0,2,0)",1,yes
+P008,22,3600,A5,Twisted double,"(2,3,5)","(0,2,1)",2,yes
+P009,22,3600,A5,Twisted double,"(2,3,5)","(0,2,2)",2,yes
+P010,22,3600,A5,Twisted double,"(2,3,5)","(1,0,0)",1,yes
+P011,22,3600,A5,Twisted double,"(2,3,5)","(1,0,1)",2,yes
+P012,22,3600,A5,Twisted double,"(2,3,5)","(1,0,2)",2,yes
+P013,22,3600,A5,Twisted double,"(2,3,5)","(1,1,0)",1,yes
+P014,22,3600,A5,Twisted double,"(2,3,5)","(1,1,1)",2,yes
+P015,22,3600,A5,Twisted double,"(2,3,5)","(1,1,2)",2,yes
+P016,22,3600,A5,Twisted double,"(2,3,5)","(1,2,0)",1,yes
+P017,22,3600,A5,Twisted double,"(2,3,5)","(1,2,1)",2,yes
+P018,22,3600,A5,Twisted double,"(2,3,5)","(1,2,2)",2,yes
+P019,32,28224,L2(7),Twisted double,(12),(0),1,yes
+P020,32,28224,L2(7),Twisted double,(12),(1),1,yes
+P021,32,28224,L2(7),Twisted double,(12),(2),1,yes
+P022,32,28224,L2(7),Twisted double,(12),(3),1,yes
+P023,32,28224,L2(7),Twisted double,(12),(4),1,yes
+P024,32,28224,L2(7),Twisted double,(12),(5),1,yes
+P025,32,28224,L2(7),Twisted double,(12),(6),1,yes
+P026,32,28224,L2(7),Twisted double,(12),(7),1,yes
+P027,32,28224,L2(7),Twisted double,(12),(8),1,yes
+P028,32,28224,L2(7),Twisted double,(12),(9),1,yes
+P029,32,28224,L2(7),Twisted double,(12),(10),1,yes
+P030,32,28224,L2(7),Twisted double,(12),(11),1,yes
+P031,37,7200,A5,Semion centralizer in SL2(5) double,(120),(1),2,yes
+P032,37,7200,A5,Semion centralizer in SL2(5) double,(120),(3),2,yes
+P033,37,7200,A5,Semion centralizer in SL2(5) double,(120),(5),1,yes
+P034,37,7200,A5,Semion centralizer in SL2(5) double,(120),(7),2,yes
+P035,37,7200,A5,Semion centralizer in SL2(5) double,(120),(9),2,yes
+P036,37,7200,A5,Semion centralizer in SL2(5) double,(120),(11),2,yes
+P037,37,7200,A5,Semion centralizer in SL2(5) double,(120),(13),2,yes
+P038,37,7200,A5,Semion centralizer in SL2(5) double,(120),(15),1,yes
+P039,37,7200,A5,Semion centralizer in SL2(5) double,(120),(17),2,yes
+P040,37,7200,A5,Semion centralizer in SL2(5) double,(120),(19),2,yes
+P041,37,7200,A5,Semion centralizer in SL2(5) double,(120),(21),2,yes
+P042,37,7200,A5,Semion centralizer in SL2(5) double,(120),(23),2,yes
+P043,37,7200,A5,Semion centralizer in SL2(5) double,(120),(25),1,yes
+P044,37,7200,A5,Semion centralizer in SL2(5) double,(120),(29),2,yes
+P045,37,7200,A5,Semion centralizer in SL2(5) double,(120),(31),2,yes
+P046,37,7200,A5,Semion centralizer in SL2(5) double,(120),(33),2,yes
+P047,37,7200,A5,Semion centralizer in SL2(5) double,(120),(35),1,yes
+P048,37,7200,A5,Semion centralizer in SL2(5) double,(120),(39),2,yes
+P049,37,7200,A5,Semion centralizer in SL2(5) double,(120),(41),2,yes
+P050,37,7200,A5,Semion centralizer in SL2(5) double,(120),(43),2,yes
+P051,37,7200,A5,Semion centralizer in SL2(5) double,(120),(45),1,yes
+P052,37,7200,A5,Semion centralizer in SL2(5) double,(120),(51),2,yes
+P053,37,7200,A5,Semion centralizer in SL2(5) double,(120),(53),2,yes
+P054,37,7200,A5,Semion centralizer in SL2(5) double,(120),(55),1,yes
+P055,37,7200,A5,Semion centralizer in SL2(5) double,(120),(61),2,yes
+P056,37,7200,A5,Semion centralizer in SL2(5) double,(120),(63),2,yes
+P057,37,7200,A5,Semion centralizer in SL2(5) double,(120),(65),1,yes
+P058,37,7200,A5,Semion centralizer in SL2(5) double,(120),(71),2,yes
+P059,37,7200,A5,Semion centralizer in SL2(5) double,(120),(73),2,yes
+P060,37,7200,A5,Semion centralizer in SL2(5) double,(120),(75),1,yes
+P061,37,7200,A5,Semion centralizer in SL2(5) double,(120),(83),2,yes
+P062,37,7200,A5,Semion centralizer in SL2(5) double,(120),(85),1,yes
+P063,37,7200,A5,Semion centralizer in SL2(5) double,(120),(93),2,yes
+P064,37,7200,A5,Semion centralizer in SL2(5) double,(120),(95),1,yes
+P065,37,7200,A5,Semion centralizer in SL2(5) double,(120),(105),1,yes
+P066,37,7200,A5,Semion centralizer in SL2(5) double,(120),(115),1,yes
+P067,44,57600,A5,Gauging of P,"(2,3,5)","(0,0,0)",1,no
+P068,44,57600,A5,Gauging of P,"(2,3,5)","(0,0,1)",2,no
+P069,44,57600,A5,Gauging of P,"(2,3,5)","(0,0,2)",2,no
+P070,44,57600,A5,Gauging of P,"(2,3,5)","(0,1,0)",1,no
+P071,44,57600,A5,Gauging of P,"(2,3,5)","(0,1,1)",2,no
+P072,44,57600,A5,Gauging of P,"(2,3,5)","(0,1,2)",2,no
+P073,44,57600,A5,Gauging of P,"(2,3,5)","(0,2,0)",1,no
+P074,44,57600,A5,Gauging of P,"(2,3,5)","(0,2,1)",2,no
+P075,44,57600,A5,Gauging of P,"(2,3,5)","(0,2,2)",2,no
+P076,44,57600,A5,Gauging of P,"(2,3,5)","(1,0,0)",1,no
+P077,44,57600,A5,Gauging of P,"(2,3,5)","(1,0,1)",2,no
+P078,44,57600,A5,Gauging of P,"(2,3,5)","(1,0,2)",2,no
+P079,44,57600,A5,Gauging of P,"(2,3,5)","(1,1,0)",1,no
+P080,44,57600,A5,Gauging of P,"(2,3,5)","(1,1,1)",2,no
+P081,44,57600,A5,Gauging of P,"(2,3,5)","(1,1,2)",2,no
+P082,44,57600,A5,Gauging of P,"(2,3,5)","(1,2,0)",1,no
+P083,44,57600,A5,Gauging of P,"(2,3,5)","(1,2,1)",2,no
+P084,44,57600,A5,Gauging of P,"(2,3,5)","(1,2,2)",2,no
+P085,44,129600,A6,Twisted double,"(4,3,5)","(0,0,0)",1,yes
+P086,44,129600,A6,Twisted double,"(4,3,5)","(0,0,1)",2,yes
+P087,44,129600,A6,Twisted double,"(4,3,5)","(0,0,2)",2,yes
+P088,44,129600,A6,Twisted double,"(4,3,5)","(0,1,0)",2,yes
+P089,44,129600,A6,Twisted double,"(4,3,5)","(0,1,1)",4,yes
+P090,44,129600,A6,Twisted double,"(4,3,5)","(0,1,2)",4,yes
+P091,44,129600,A6,Twisted double,"(4,3,5)","(1,0,0)",1,yes
+P092,44,129600,A6,Twisted double,"(4,3,5)","(1,0,1)",2,yes
+P093,44,129600,A6,Twisted double,"(4,3,5)","(1,0,2)",2,yes
+P094,44,129600,A6,Twisted double,"(4,3,5)","(1,1,0)",2,yes
+P095,44,129600,A6,Twisted double,"(4,3,5)","(1,1,1)",4,yes
+P096,44,129600,A6,Twisted double,"(4,3,5)","(1,1,2)",4,yes
+P097,44,129600,A6,Twisted double,"(4,3,5)","(2,0,0)",1,yes
+P098,44,129600,A6,Twisted double,"(4,3,5)","(2,0,1)",2,yes
+P099,44,129600,A6,Twisted double,"(4,3,5)","(2,0,2)",2,yes
+P100,44,129600,A6,Twisted double,"(4,3,5)","(2,1,0)",2,yes
+P101,44,129600,A6,Twisted double,"(4,3,5)","(2,1,1)",4,yes
+P102,44,129600,A6,Twisted double,"(4,3,5)","(2,1,2)",4,yes
+P103,44,129600,A6,Twisted double,"(4,3,5)","(3,0,0)",1,yes
+P104,44,129600,A6,Twisted double,"(4,3,5)","(3,0,1)",2,yes
+P105,44,129600,A6,Twisted double,"(4,3,5)","(3,0,2)",2,yes
+P106,44,129600,A6,Twisted double,"(4,3,5)","(3,1,0)",2,yes
+P107,44,129600,A6,Twisted double,"(4,3,5)","(3,1,1)",4,yes
+P108,44,129600,A6,Twisted double,"(4,3,5)","(3,1,2)",4,yes
+P109,57,56448,L2(7),Semion centralizer in SL2(7) double,"(16,3)","(1,0)",1,yes
+P110,57,56448,L2(7),Semion centralizer in SL2(7) double,"(16,3)","(1,1)",1,yes
+P111,57,56448,L2(7),Semion centralizer in SL2(7) double,"(16,3)","(1,2)",1,yes
+P112,57,56448,L2(7),Semion centralizer in SL2(7) double,"(16,3)","(3,0)",1,yes
+P113,57,56448,L2(7),Semion centralizer in SL2(7) double,"(16,3)","(3,1)",1,yes
+P114,57,56448,L2(7),Semion centralizer in SL2(7) double,"(16,3)","(3,2)",1,yes
+P115,57,56448,L2(7),Semion centralizer in SL2(7) double,"(16,3)","(5,0)",1,yes
+P116,57,56448,L2(7),Semion centralizer in SL2(7) double,"(16,3)","(5,1)",1,yes
+P117,57,56448,L2(7),Semion centralizer in SL2(7) double,"(16,3)","(5,2)",1,yes
+P118,57,56448,L2(7),Semion centralizer in SL2(7) double,"(16,3)","(7,0)",1,yes
+P119,57,56448,L2(7),Semion centralizer in SL2(7) double,"(16,3)","(7,1)",1,yes
+P120,57,56448,L2(7),Semion centralizer in SL2(7) double,"(16,3)","(7,2)",1,yes
+P121,57,56448,L2(7),Semion centralizer in SL2(7) double,"(16,3)","(9,0)",1,yes
+P122,57,56448,L2(7),Semion centralizer in SL2(7) double,"(16,3)","(9,1)",1,yes
+P123,57,56448,L2(7),Semion centralizer in SL2(7) double,"(16,3)","(9,2)",1,yes
+P124,57,56448,L2(7),Semion centralizer in SL2(7) double,"(16,3)","(11,0)",1,yes
+P125,57,56448,L2(7),Semion centralizer in SL2(7) double,"(16,3)","(11,1)",1,yes
+P126,57,56448,L2(7),Semion centralizer in SL2(7) double,"(16,3)","(11,2)",1,yes
+P127,57,56448,L2(7),Semion centralizer in SL2(7) double,"(16,3)","(13,0)",1,yes
+P128,57,56448,L2(7),Semion centralizer in SL2(7) double,"(16,3)","(13,1)",1,yes
+P129,57,56448,L2(7),Semion centralizer in SL2(7) double,"(16,3)","(13,2)",1,yes
+P130,57,56448,L2(7),Semion centralizer in SL2(7) double,"(16,3)","(15,0)",1,yes
+P131,57,56448,L2(7),Semion centralizer in SL2(7) double,"(16,3)","(15,1)",1,yes
+P132,57,56448,L2(7),Semion centralizer in SL2(7) double,"(16,3)","(15,2)",1,yes
+P133,58,435600,L2(11),Twisted double,"(2,3,5)","(0,0,0)",1,yes
+P134,58,435600,L2(11),Twisted double,"(2,3,5)","(0,0,1)",1,yes
+P135,58,435600,L2(11),Twisted double,"(2,3,5)","(0,0,2)",1,yes
+P136,58,435600,L2(11),Twisted double,"(2,3,5)","(0,0,3)",1,yes
+P137,58,435600,L2(11),Twisted double,"(2,3,5)","(0,0,4)",1,yes
+P138,58,435600,L2(11),Twisted double,"(2,3,5)","(0,1,0)",1,yes
+P139,58,435600,L2(11),Twisted double,"(2,3,5)","(0,1,1)",1,yes
+P140,58,435600,L2(11),Twisted double,"(2,3,5)","(0,1,2)",1,yes
+P141,58,435600,L2(11),Twisted double,"(2,3,5)","(0,1,3)",1,yes
+P142,58,435600,L2(11),Twisted double,"(2,3,5)","(0,1,4)",1,yes
+P143,58,435600,L2(11),Twisted double,"(2,3,5)","(0,2,0)",1,yes
+P144,58,435600,L2(11),Twisted double,"(2,3,5)","(0,2,1)",1,yes
+P145,58,435600,L2(11),Twisted double,"(2,3,5)","(0,2,2)",1,yes
+P146,58,435600,L2(11),Twisted double,"(2,3,5)","(0,2,3)",1,yes
+P147,58,435600,L2(11),Twisted double,"(2,3,5)","(0,2,4)",1,yes
+P148,58,435600,L2(11),Twisted double,"(2,3,5)","(1,0,0)",1,yes
+P149,58,435600,L2(11),Twisted double,"(2,3,5)","(1,0,1)",1,yes
+P150,58,435600,L2(11),Twisted double,"(2,3,5)","(1,0,2)",1,yes
+P151,58,435600,L2(11),Twisted double,"(2,3,5)","(1,0,3)",1,yes
+P152,58,435600,L2(11),Twisted double,"(2,3,5)","(1,0,4)",1,yes
+P153,58,435600,L2(11),Twisted double,"(2,3,5)","(1,1,0)",1,yes
+P154,58,435600,L2(11),Twisted double,"(2,3,5)","(1,1,1)",1,yes
+P155,58,435600,L2(11),Twisted double,"(2,3,5)","(1,1,2)",1,yes
+P156,58,435600,L2(11),Twisted double,"(2,3,5)","(1,1,3)",1,yes
+P157,58,435600,L2(11),Twisted double,"(2,3,5)","(1,1,4)",1,yes
+P158,58,435600,L2(11),Twisted double,"(2,3,5)","(1,2,0)",1,yes
+P159,58,435600,L2(11),Twisted double,"(2,3,5)","(1,2,1)",1,yes
+P160,58,435600,L2(11),Twisted double,"(2,3,5)","(1,2,2)",1,yes
+P161,58,435600,L2(11),Twisted double,"(2,3,5)","(1,2,3)",1,yes
+P162,58,435600,L2(11),Twisted double,"(2,3,5)","(1,2,4)",1,yes
+P163,68,254016,L2(8),Twisted double,"(2,7,9)","(1,0,0)",1,yes
+P164,68,254016,L2(8),Twisted double,"(2,7,9)","(1,0,1)",3,yes
+P165,68,254016,L2(8),Twisted double,"(2,7,9)","(1,0,2)",3,yes
+P166,68,254016,L2(8),Twisted double,"(2,7,9)","(1,0,3)",1,yes
+P167,68,254016,L2(8),Twisted double,"(2,7,9)","(1,0,6)",1,yes
+P168,68,254016,L2(8),Twisted double,"(2,7,9)","(1,1,0)",3,yes
+P169,68,254016,L2(8),Twisted double,"(2,7,9)","(1,1,1)",3,yes
+P170,68,254016,L2(8),Twisted double,"(2,7,9)","(1,1,2)",3,yes
+P171,68,254016,L2(8),Twisted double,"(2,7,9)","(1,1,3)",3,yes
+P172,68,254016,L2(8),Twisted double,"(2,7,9)","(1,1,4)",3,yes
+P173,68,254016,L2(8),Twisted double,"(2,7,9)","(1,1,5)",3,yes
+P174,68,254016,L2(8),Twisted double,"(2,7,9)","(1,1,6)",3,yes
+P175,68,254016,L2(8),Twisted double,"(2,7,9)","(1,1,7)",3,yes
+P176,68,254016,L2(8),Twisted double,"(2,7,9)","(1,1,8)",3,yes
+P177,68,254016,L2(8),Twisted double,"(2,7,9)","(1,3,0)",3,yes
+P178,68,254016,L2(8),Twisted double,"(2,7,9)","(1,3,1)",3,yes
+P179,68,254016,L2(8),Twisted double,"(2,7,9)","(1,3,2)",3,yes
+P180,68,254016,L2(8),Twisted double,"(2,7,9)","(1,3,3)",3,yes
+P181,68,254016,L2(8),Twisted double,"(2,7,9)","(1,3,4)",3,yes
+P182,68,254016,L2(8),Twisted double,"(2,7,9)","(1,3,5)",3,yes
+P183,68,254016,L2(8),Twisted double,"(2,7,9)","(1,3,6)",3,yes
+P184,68,254016,L2(8),Twisted double,"(2,7,9)","(1,3,7)",3,yes
+P185,68,254016,L2(8),Twisted double,"(2,7,9)","(1,3,8)",3,yes
+P186,74,115200,A5,Gauging of P times semion +i,"(2,3,5)","(0,0,0)",1,no
+P187,74,115200,A5,Gauging of P times semion +i,"(2,3,5)","(0,0,1)",2,no
+P188,74,115200,A5,Gauging of P times semion +i,"(2,3,5)","(0,0,2)",2,no
+P189,74,115200,A5,Gauging of P times semion +i,"(2,3,5)","(0,1,0)",1,no
+P190,74,115200,A5,Gauging of P times semion +i,"(2,3,5)","(0,1,1)",2,no
+P191,74,115200,A5,Gauging of P times semion +i,"(2,3,5)","(0,1,2)",2,no
+P192,74,115200,A5,Gauging of P times semion +i,"(2,3,5)","(0,2,0)",1,no
+P193,74,115200,A5,Gauging of P times semion +i,"(2,3,5)","(0,2,1)",2,no
+P194,74,115200,A5,Gauging of P times semion +i,"(2,3,5)","(0,2,2)",2,no
+P195,74,115200,A5,Gauging of P times semion +i,"(2,3,5)","(1,0,0)",1,no
+P196,74,115200,A5,Gauging of P times semion +i,"(2,3,5)","(1,0,1)",2,no
+P197,74,115200,A5,Gauging of P times semion +i,"(2,3,5)","(1,0,2)",2,no
+P198,74,115200,A5,Gauging of P times semion +i,"(2,3,5)","(1,1,0)",1,no
+P199,74,115200,A5,Gauging of P times semion +i,"(2,3,5)","(1,1,1)",2,no
+P200,74,115200,A5,Gauging of P times semion +i,"(2,3,5)","(1,1,2)",2,no
+P201,74,115200,A5,Gauging of P times semion +i,"(2,3,5)","(1,2,0)",1,no
+P202,74,115200,A5,Gauging of P times semion +i,"(2,3,5)","(1,2,1)",2,no
+P203,74,115200,A5,Gauging of P times semion +i,"(2,3,5)","(1,2,2)",2,no
+P204,74,115200,A5,Gauging of P times semion -i,"(2,3,5)","(0,0,0)",1,no
+P205,74,115200,A5,Gauging of P times semion -i,"(2,3,5)","(0,0,1)",2,no
+P206,74,115200,A5,Gauging of P times semion -i,"(2,3,5)","(0,0,2)",2,no
+P207,74,115200,A5,Gauging of P times semion -i,"(2,3,5)","(0,1,0)",1,no
+P208,74,115200,A5,Gauging of P times semion -i,"(2,3,5)","(0,1,1)",2,no
+P209,74,115200,A5,Gauging of P times semion -i,"(2,3,5)","(0,1,2)",2,no
+P210,74,115200,A5,Gauging of P times semion -i,"(2,3,5)","(0,2,0)",1,no
+P211,74,115200,A5,Gauging of P times semion -i,"(2,3,5)","(0,2,1)",2,no
+P212,74,115200,A5,Gauging of P times semion -i,"(2,3,5)","(0,2,2)",2,no
+P213,74,115200,A5,Gauging of P times semion -i,"(2,3,5)","(1,0,0)",1,no
+P214,74,115200,A5,Gauging of P times semion -i,"(2,3,5)","(1,0,1)",2,no
+P215,74,115200,A5,Gauging of P times semion -i,"(2,3,5)","(1,0,2)",2,no
+P216,74,115200,A5,Gauging of P times semion -i,"(2,3,5)","(1,1,0)",1,no
+P217,74,115200,A5,Gauging of P times semion -i,"(2,3,5)","(1,1,1)",2,no
+P218,74,115200,A5,Gauging of P times semion -i,"(2,3,5)","(1,1,2)",2,no
+P219,74,115200,A5,Gauging of P times semion -i,"(2,3,5)","(1,2,0)",1,no
+P220,74,115200,A5,Gauging of P times semion -i,"(2,3,5)","(1,2,1)",2,no
+P221,74,115200,A5,Gauging of P times semion -i,"(2,3,5)","(1,2,2)",2,no
+P222,74,254016,L2(8),Twisted double,"(2,7,9)","(0,0,0)",1,yes
+P223,74,254016,L2(8),Twisted double,"(2,7,9)","(0,0,1)",3,yes
+P224,74,254016,L2(8),Twisted double,"(2,7,9)","(0,0,2)",3,yes
+P225,74,254016,L2(8),Twisted double,"(2,7,9)","(0,0,3)",1,yes
+P226,74,254016,L2(8),Twisted double,"(2,7,9)","(0,0,6)",1,yes
+P227,74,254016,L2(8),Twisted double,"(2,7,9)","(0,1,0)",3,yes
+P228,74,254016,L2(8),Twisted double,"(2,7,9)","(0,1,1)",3,yes
+P229,74,254016,L2(8),Twisted double,"(2,7,9)","(0,1,2)",3,yes
+P230,74,254016,L2(8),Twisted double,"(2,7,9)","(0,1,3)",3,yes
+P231,74,254016,L2(8),Twisted double,"(2,7,9)","(0,1,4)",3,yes
+P232,74,254016,L2(8),Twisted double,"(2,7,9)","(0,1,5)",3,yes
+P233,74,254016,L2(8),Twisted double,"(2,7,9)","(0,1,6)",3,yes
+P234,74,254016,L2(8),Twisted double,"(2,7,9)","(0,1,7)",3,yes
+P235,74,254016,L2(8),Twisted double,"(2,7,9)","(0,1,8)",3,yes
+P236,74,254016,L2(8),Twisted double,"(2,7,9)","(0,3,0)",3,yes
+P237,74,254016,L2(8),Twisted double,"(2,7,9)","(0,3,1)",3,yes
+P238,74,254016,L2(8),Twisted double,"(2,7,9)","(0,3,2)",3,yes
+P239,74,254016,L2(8),Twisted double,"(2,7,9)","(0,3,3)",3,yes
+P240,74,254016,L2(8),Twisted double,"(2,7,9)","(0,3,4)",3,yes
+P241,74,254016,L2(8),Twisted double,"(2,7,9)","(0,3,5)",3,yes
+P242,74,254016,L2(8),Twisted double,"(2,7,9)","(0,3,6)",3,yes
+P243,74,254016,L2(8),Twisted double,"(2,7,9)","(0,3,7)",3,yes
+P244,74,254016,L2(8),Twisted double,"(2,7,9)","(0,3,8)",3,yes
+P245,74,1192464,L2(13),Twisted double,"(2,3,7)","(0,0,0)",1,yes
+P246,74,1192464,L2(13),Twisted double,"(2,3,7)","(0,0,1)",1,yes
+P247,74,1192464,L2(13),Twisted double,"(2,3,7)","(0,0,2)",1,yes
+P248,74,1192464,L2(13),Twisted double,"(2,3,7)","(0,0,3)",1,yes
+P249,74,1192464,L2(13),Twisted double,"(2,3,7)","(0,0,4)",1,yes
+P250,74,1192464,L2(13),Twisted double,"(2,3,7)","(0,0,5)",1,yes
+P251,74,1192464,L2(13),Twisted double,"(2,3,7)","(0,0,6)",1,yes
+P252,74,1192464,L2(13),Twisted double,"(2,3,7)","(0,1,0)",1,yes
+P253,74,1192464,L2(13),Twisted double,"(2,3,7)","(0,1,1)",1,yes
+P254,74,1192464,L2(13),Twisted double,"(2,3,7)","(0,1,2)",1,yes
+P255,74,1192464,L2(13),Twisted double,"(2,3,7)","(0,1,3)",1,yes
+P256,74,1192464,L2(13),Twisted double,"(2,3,7)","(0,1,4)",1,yes
+P257,74,1192464,L2(13),Twisted double,"(2,3,7)","(0,1,5)",1,yes
+P258,74,1192464,L2(13),Twisted double,"(2,3,7)","(0,1,6)",1,yes
+P259,74,1192464,L2(13),Twisted double,"(2,3,7)","(0,2,0)",1,yes
+P260,74,1192464,L2(13),Twisted double,"(2,3,7)","(0,2,1)",1,yes
+P261,74,1192464,L2(13),Twisted double,"(2,3,7)","(0,2,2)",1,yes
+P262,74,1192464,L2(13),Twisted double,"(2,3,7)","(0,2,3)",1,yes
+P263,74,1192464,L2(13),Twisted double,"(2,3,7)","(0,2,4)",1,yes
+P264,74,1192464,L2(13),Twisted double,"(2,3,7)","(0,2,5)",1,yes
+P265,74,1192464,L2(13),Twisted double,"(2,3,7)","(0,2,6)",1,yes
+P266,74,1192464,L2(13),Twisted double,"(2,3,7)","(1,0,0)",1,yes
+P267,74,1192464,L2(13),Twisted double,"(2,3,7)","(1,0,1)",1,yes
+P268,74,1192464,L2(13),Twisted double,"(2,3,7)","(1,0,2)",1,yes
+P269,74,1192464,L2(13),Twisted double,"(2,3,7)","(1,0,3)",1,yes
+P270,74,1192464,L2(13),Twisted double,"(2,3,7)","(1,0,4)",1,yes
+P271,74,1192464,L2(13),Twisted double,"(2,3,7)","(1,0,5)",1,yes
+P272,74,1192464,L2(13),Twisted double,"(2,3,7)","(1,0,6)",1,yes
+P273,74,1192464,L2(13),Twisted double,"(2,3,7)","(1,1,0)",1,yes
+P274,74,1192464,L2(13),Twisted double,"(2,3,7)","(1,1,1)",1,yes
+P275,74,1192464,L2(13),Twisted double,"(2,3,7)","(1,1,2)",1,yes
+P276,74,1192464,L2(13),Twisted double,"(2,3,7)","(1,1,3)",1,yes
+P277,74,1192464,L2(13),Twisted double,"(2,3,7)","(1,1,4)",1,yes
+P278,74,1192464,L2(13),Twisted double,"(2,3,7)","(1,1,5)",1,yes
+P279,74,1192464,L2(13),Twisted double,"(2,3,7)","(1,1,6)",1,yes
+P280,74,1192464,L2(13),Twisted double,"(2,3,7)","(1,2,0)",1,yes
+P281,74,1192464,L2(13),Twisted double,"(2,3,7)","(1,2,1)",1,yes
+P282,74,1192464,L2(13),Twisted double,"(2,3,7)","(1,2,2)",1,yes
+P283,74,1192464,L2(13),Twisted double,"(2,3,7)","(1,2,3)",1,yes
+P284,74,1192464,L2(13),Twisted double,"(2,3,7)","(1,2,4)",1,yes
+P285,74,1192464,L2(13),Twisted double,"(2,3,7)","(1,2,5)",1,yes
+P286,74,1192464,L2(13),Twisted double,"(2,3,7)","(1,2,6)",1,yes
+P287,74,6350400,A7,Twisted double,(12),(0),1,yes
+P288,74,6350400,A7,Twisted double,(12),(1),1,yes
+P289,74,6350400,A7,Twisted double,(12),(2),1,yes
+P290,74,6350400,A7,Twisted double,(12),(3),1,yes
+P291,74,6350400,A7,Twisted double,(12),(4),1,yes
+P292,74,6350400,A7,Twisted double,(12),(5),1,yes
+P293,74,6350400,A7,Twisted double,(12),(6),1,yes
+P294,74,6350400,A7,Twisted double,(12),(7),1,yes
+P295,74,6350400,A7,Twisted double,(12),(8),1,yes
+P296,74,6350400,A7,Twisted double,(12),(9),1,yes
+P297,74,6350400,A7,Twisted double,(12),(10),1,yes
+P298,74,6350400,A7,Twisted double,(12),(11),1,yes

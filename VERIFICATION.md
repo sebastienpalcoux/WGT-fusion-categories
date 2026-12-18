@@ -10,6 +10,8 @@ Choose the companion belonging to the **paper and edition you are reading**. The
 | --- | --- | --- |
 | Dimension bound below 216,000² | [Guide](papers/research-drafts/dimension-216000/START-HERE.md) · [Verification files](papers/research-drafts/dimension-216000/verification) · [Open cases](papers/research-drafts/dimension-216000/OPEN-CASES.md) | Dimension and prime-exponent tables, arithmetic programs, completed checks, and the partial record for the ordinary endpoint. |
 | Rank-78 draft | [Guide](papers/rank-bounds/rank78/README.md) · [Proof map](papers/rank-bounds/rank78/Proof-guide.md) · [Census transcript](papers/rank-bounds/rank78/verification/rank/replay.txt) · [Open cases](papers/rank-bounds/rank78/OPEN-CASES.md) | The completed square census through rank 77, nonsquare exclusions through rank 78, and preliminary data for the unfinished even square case at rank 78. |
+| Perfect categories through rank 77 | [Guide](papers/rank-bounds/perfect77/README.md) · [Proof guide](papers/rank-bounds/perfect77/Proof-guide.md) · [Class census](papers/rank-bounds/perfect77/companion/census.csv) · [Simple dimensions](papers/rank-bounds/perfect77/companion/types.csv) | The verifier regenerates six text outputs and both CSV files and checks the two manuscript tables. GAP checks the ordinary group tables separately. |
+| Infinite families of dimensions | [Manuscript](papers/research-drafts/dimension-families/Families.pdf) · [Guide and tables](papers/research-drafts/dimension-families/README.md) · [Family lookup](papers/research-drafts/dimension-216000/START-HERE.md) | The deductions use the dimension proof and its family indices. |
 | 29-page dimension theorem | [Manuscript](papers/Below_5400_squared.pdf) | A computer-free proof. No computational certificate is needed for this paper. |
 | 47-page three-prime theorem | [Bounded arithmetic checks](papers/three-prime-dimensions/verification/README.md) | Supporting exact checks outside the computer-free proof. |
 | Focused rank-45 revision, 38 / 59 pages | [Package guide](papers/rank-bounds/rank45/package/README.md) · [Checks](papers/rank-bounds/rank45/package/checks/README.md) · [Lean checking](papers/rank-bounds/rank45/package/lean/README.md) | Exact revised manuscripts, census and checking evidence, preserved formal project and successful kernel record, shared overview and diagram. |
@@ -24,9 +26,13 @@ Choose the companion belonging to the **paper and edition you are reading**. The
 
 Follow the commands in the selected edition's guide. The original rank-32 companion, the earlier extracts, the focused rank-45 revision and the revised complete rank manuscript have different drivers. In particular, `--full` does not have a universal meaning across these packages.
 
-For the two 17 December drafts, the following commands check file integrity from the repository root.
+For the perfect classification, run `python3 papers/rank-bounds/perfect77/companion/verify.py` from the repository root with Python 3.10 or later. It checks the finite parts described in the [guide](papers/rank-bounds/perfect77/README.md). The earlier rank theorem is a separate input.
+
+To check the integrity of the four December drafts, run the following commands from the repository root.
 
 ```sh
+(cd papers/research-drafts/dimension-families && sha256sum --quiet -c SHA256SUMS)
+(cd papers/rank-bounds/perfect77 && sha256sum --quiet -c SHA256SUMS)
 (cd papers/research-drafts/dimension-216000 && sha256sum --quiet -c SHA256SUMS)
 (cd papers/rank-bounds/rank78 && sha256sum --quiet -c SHA256SUMS.txt)
 ```

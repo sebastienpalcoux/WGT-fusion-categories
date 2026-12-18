@@ -22,9 +22,10 @@ are explicitly conditional in the manuscript. Retained source code is not,
 by itself, evidence of a completed exhaustive computation.
 
 The family theorem and the general theoretical arguments are distinguished
-from those conditional numerical conclusions. The dimension $5400^2$
-remains unresolved. Necessary field-and-duality states are not constructed
-fusion rings or categories.
+from those conditional numerical conclusions. This draft left $5400^2$ open.
+[Corollary 2.2 of the families paper](../dimension-families/Families.pdf)
+now covers that dimension as part of the entire $p^6 q^6 r^4$ family.
+The earlier field-and-duality tests give necessary conditions only.
 
 ## Integrity and size
 
