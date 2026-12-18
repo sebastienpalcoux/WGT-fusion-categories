@@ -1,10 +1,8 @@
-# Hexagon overview update
+# Overview of the WGT project
 
-**Publication:** [Hexagon 2611.00233v4](https://hexagonmath.org/2611.00233v4).
+[11-page PDF](Overview.pdf) · [LaTeX](Overview.tex) · [Revision notes](overview-revision-notes.md) · [Hexagon record](https://hexagonmath.org/2611.00233)
 
-**Record:** [Hexagon 2611.00233](https://hexagonmath.org/2611.00233)
-
-**Manuscript date:** 7 December 2026
+Manuscript dated 18 December 2026.
 
 ## Title
 
@@ -12,16 +10,12 @@ Investigating the weakly group-theoretical problem for fusion categories
 
 ## Authors
 
-Sebastian Burciu; Jingcheng Dong; Sébastien Palcoux
+Sebastian Burciu, Jingcheng Dong and Sébastien Palcoux
 
 ## Abstract
 
-How small could a weakly integral fusion category be without being weakly group-theoretical? We survey dimension bounds, rank bounds and structural results from a joint research project. Every weakly integral braided fusion category of dimension below $5400^2$ is weakly group-theoretical; without a braiding, the bound is $5400$. A non-pointed simple integral modular category has rank at least $45$, at least $217$ in odd dimension, and at least $219$ in odd nonsquare dimension. The nontrivial perfect weakly integral modular categories through rank $44$ are classified: their ranks are $22,32,37,44$, and among perfect categories group-theoreticity first fails at rank $44$. We also describe infinite families of dimensions, restrictions on character fields and twists, and arithmetic criteria for braided decomposition. The first unresolved dimensions and ranks are identified throughout. The source manuscripts and their available computational companions are linked.
+Is every weakly integral fusion category weakly group-theoretical? We survey results that bound the size of a possible counterexample. Its Frobenius–Perron dimension must be at least $216\,000$. With a braiding, even the largest square-full divisor of the dimension must be at least $216\,000^2$. A non-pointed simple integral modular category would have rank at least $78$, or $79$ in nonsquare dimension. In odd dimension the corresponding bounds are $217$ and $219$. We explain the cube-free theorem and the WGT result for braided dimensions dividing $p^a q^b r^4$ with arbitrary $a,b$. The classification through rank $77$ gives exactly $298$ nontrivial perfect integral modular categories up to braided equivalence. All are WGT, and $54$ fail to be group-theoretical.
 
-## AI assistance and verification
+## Acknowledgement
 
-Prepared with GPT-6 Astra; human verification pending.
-
-## Revision summary for the author
-
-The eight-page overview gives a short, proof-free account organized around dimension bounds, rank bounds and classification, character arithmetic, and decomposition. It incorporates the newer rank bounds 45/217/219 and the classification of perfect weakly integral modular categories through rank 44, alongside the broader dimension families and structural results. The rank-37 semion-centralizer family corrects the older assertion that below dimension 14,400 only the A5 twisted doubles occur. Precise references and fixed repository links lead to the detailed proofs and computational companions, with conditional claims and unresolved endpoints clearly identified.
+Prepared with AI. Human verification pending.

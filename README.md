@@ -10,9 +10,11 @@
 
 <a id="where-to-start"></a>
 
-**18 December 2026 research drafts** · [Perfect categories through rank 77](papers/rank-bounds/perfect77/Perfect.pdf) · [Infinite families of dimensions](papers/research-drafts/dimension-families/Families.pdf)
+**[Read the 11-page overview](papers/Overview.pdf)** · [LaTeX](papers/Overview.tex) · [What changed on 18 December 2026](papers/overview-revision-notes.md)
 
-Both drafts await human verification.
+**Companion drafts** · [Perfect categories through rank 77](papers/rank-bounds/perfect77/Perfect.pdf) · [Infinite families of dimensions](papers/research-drafts/dimension-families/Families.pdf)
+
+The overview and both drafts await human verification.
 
 ## Dimension bounds
 

@@ -2,6 +2,14 @@
 
 [Current bounds](../README.md) · [Verification guide](../VERIFICATION.md) · [Versions and citations](VERSIONS.md) · [Earlier editions](#earlier-bounds-and-editions)
 
+## Project overview
+
+**[Investigating the weakly group-theoretical problem for fusion categories](Overview.pdf)** · 11 pages · 18 December 2026
+
+Sections 2–3 give the dimension families, rank bounds and classification through rank 77. Sections 4–5 discuss characters, twists and decomposition. Section 6 separates the open cases from the completed calculations and links to the code and data.
+
+[LaTeX](Overview.tex) · [Abstract](overview-metadata.md) · [Revision notes](overview-revision-notes.md) · [Hexagon record](https://hexagonmath.org/2611.00233)
+
 ## Dimension bounds
 
 **[Dimension bounds for weak group-theoreticity](research-drafts/dimension-216000/Dimension.pdf)** · 887 pages
@@ -53,9 +61,7 @@ The papers and companions below retain their original numbering. Statements abou
 
 ### Short overview
 
-The eight-page overview of 7 December 2026 reports the dimension and rank bounds then available. Numbered citations to the 252-page project manuscript refer to version 3.
-
-[Hexagon v4](https://hexagonmath.org/2611.00233v4) · [PDF](Overview.pdf) · [TeX](Overview.tex) · [Revision notes](overview-revision-notes.md) · [Metadata](overview-metadata.md)
+The [eight-page overview of 7 December 2026](https://hexagonmath.org/2611.00233v4) records the bounds available then. Its [PDF](https://github.com/sebastienpalcoux/WGT-fusion-categories/blob/207f4420d13afbf747f9012a11850d9722440415/papers/Overview.pdf) and [LaTeX source](https://github.com/sebastienpalcoux/WGT-fusion-categories/blob/207f4420d13afbf747f9012a11850d9722440415/papers/Overview.tex) remain available. For the results of 18 December, see the [revised overview](#project-overview).
 
 ### Earlier proofs
 

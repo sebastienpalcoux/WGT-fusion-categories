@@ -8,7 +8,7 @@ Use the **title and edition of the document actually consulted**. The repository
 
 | Document | Identity and relationship |
 | --- | --- |
-| [8-page overview](Overview.pdf) | *Investigating the weakly group-theoretical problem for fusion categories*, by Sebastian Burciu, Jingcheng Dong and Sébastien Palcoux. Results-only overview prepared on 7 December 2026, covering the later dimension and rank work as well as the broader project. Published as [Hexagon 2611.00233v4](https://hexagonmath.org/2611.00233v4). |
+| [11-page overview](Overview.pdf) | *Investigating the weakly group-theoretical problem for fusion categories*, by Sebastian Burciu, Jingcheng Dong and Sébastien Palcoux. The [18 December 2026 revision](overview-revision-notes.md) includes the dimension families and the classification through rank 77. The [Hexagon record](https://hexagonmath.org/2611.00233) also preserves the [eight-page overview](https://hexagonmath.org/2611.00233v4) of 7 December. |
 | [Perfect categories through rank 77](rank-bounds/perfect77/Perfect.pdf) | *Perfect integral modular fusion categories through rank 77*, 18 December 2026. Theorem 1.1 extends Corollary 10.2 of the 98-page paper. Its 298 nontrivial classes include the 108 classes of the earlier result. |
 | [Infinite families](research-drafts/dimension-families/Families.pdf) | *Infinite families of dimensions for weak group-theoreticity*, 18 December 2026. The proof uses the dimension-216,000² draft. Corollary 2.2 of the families paper settles both earlier endpoints of the three-prime family. |
 | [Cube-free dimensions](https://hexagonmath.org/2612.01778v1) | T. A. Azzouz, S. Burciu, J. Dong and S. Palcoux, *Weakly integral braided fusion categories of cube-free dimension*, Hexagon 2612.01778v1. |
@@ -28,7 +28,7 @@ The three **19/20 November rank editions** cite **[Hexagon 2611.00233v3](https:/
 
 The original 17-page paper proves the **general bound 32**. The earlier **odd-dimensional bound 57** belongs to the 252-page project manuscript. The November papers give **45** in general and **217** in odd dimension, with **219** in odd nonsquare dimension in the complete rank paper. The December rank draft raises the general bound to **78**.
 
-The overview cites the source snapshot [5b200e1ad74be2613e8036e7c9a50cec495d51f7](https://github.com/sebastienpalcoux/WGT-fusion-categories/tree/5b200e1ad74be2613e8036e7c9a50cec495d51f7). For the perfect-category classification through rank 44 cited there, use Corollary 10.2 of the complete rank paper. In particular, its rank-37, dimension-7200 family corrects the older assertion following Proposition 17.2 of the 252-page manuscript. The overview records the correction and uses the later classification.
+The overview links to the [18 December companion papers and verification files](https://github.com/sebastienpalcoux/WGT-fusion-categories/tree/207f4420d13afbf747f9012a11850d9722440415/papers) and cites earlier results at their original revisions, including [5b200e1ad74be2613e8036e7c9a50cec495d51f7](https://github.com/sebastienpalcoux/WGT-fusion-categories/tree/5b200e1ad74be2613e8036e7c9a50cec495d51f7). For the perfect-category classification through rank 44 cited there, use Corollary 10.2 of the complete rank paper. In particular, its rank-37, dimension-7200 family corrects the older assertion following Proposition 17.2 of the 252-page manuscript. The overview records the correction and uses the later classification.
 
 ## Focused rank-45 release
 
@@ -42,7 +42,7 @@ The dated revision letter records the then-pending public deposit. Publication h
 
 ## Hexagon history
 
-The [Hexagon version history](https://hexagonmath.org/2611.00233v3) distinguishes a **229-page version 1**, a **252-page version 2**, and a **252-page version 3**. Version 3 records the improved earlier general rank bound 32 and its verification through rank 31. The eight-page overview is [version 4](https://hexagonmath.org/2611.00233v4). A page or theorem reference to a previous edition should continue to use that edition.
+The [Hexagon version history](https://hexagonmath.org/2611.00233#history) distinguishes a **229-page version 1**, a **252-page version 2**, and a **252-page version 3**. Version 3 records the improved earlier general rank bound 32 and its verification through rank 31. The eight-page overview is [version 4](https://hexagonmath.org/2611.00233v4). A page or theorem reference to a previous edition should continue to use that edition.
 
 ## Fixed code and manuscript snapshots
 

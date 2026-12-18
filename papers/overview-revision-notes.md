@@ -1,41 +1,19 @@
-# Overview revision — 7 December 2026
+# Overview revision of 18 December 2026
 
-## Deliverable
+[Read the overview](Overview.pdf) · [LaTeX source](Overview.tex) · [Abstract and authors](overview-metadata.md) · [Previous edition on Hexagon](https://hexagonmath.org/2611.00233v4)
 
-**Investigating the weakly group-theoretical problem for fusion categories** is an eight-page overview, without proofs, by Sebastian Burciu, Jingcheng Dong and Sébastien Palcoux.
+## Changes since 7 December
 
-[PDF](Overview.pdf) · [Single-file TeX](Overview.tex) · [Hexagon metadata](overview-metadata.md)
+- The dimension bounds are strict. They cover all weakly integral fusion categories below 216,000 and all weakly integral braided fusion categories with largest square-full divisor below 216,000².
+- The [families paper](https://github.com/sebastienpalcoux/WGT-fusion-categories/blob/207f4420d13afbf747f9012a11850d9722440415/papers/research-drafts/dimension-families/Families.pdf) covers every divisor of $p^a q^b r^4$ with distinct primes and no bound on $a,b$. It resolves the former odd solvability exception as well as the even case. The overview gives further families and explains how to adjoin and replace primes.
+- The [cube-free paper](https://hexagonmath.org/2612.01778v1) of Azzouz, Burciu, Dong and Palcoux is cited in Sections 2.2 and 5.2. The criterion for existence of a prime integral modular category in dimension $L^2$ now applies to every composite square-free $L$.
+- For non-pointed simple integral modular categories, the rank bounds are 78 in general and 79 in nonsquare dimension. The stronger odd-dimensional bounds remain 217 and 219.
+- The [classification](https://github.com/sebastienpalcoux/WGT-fusion-categories/blob/207f4420d13afbf747f9012a11850d9722440415/papers/rank-bounds/perfect77/Perfect.pdf) extends the 108 nontrivial classes through rank 44 to 298 through rank 77. Pages 6–7 give the twelve rows and the rank-74 construction. The discussion of open cases now concerns the dimension and simple-category rank bounds.
 
-The overview submitted on 7 December 2026 is available as [Hexagon 2611.00233v4](https://hexagonmath.org/2611.00233v4). The existing 252-page proof manuscript remains available as [Hexagon 2611.00233v3](https://hexagonmath.org/2611.00233v3), with its original numbered references.
+The references to the [252-page manuscript](https://hexagonmath.org/2611.00233v3) retain its version-specific numbering. The two companion manuscripts and the accompanying data are available at [the cited WGT revision](https://github.com/sebastienpalcoux/WGT-fusion-categories/tree/207f4420d13afbf747f9012a11850d9722440415). The overview links directly to the [dimension tables](https://github.com/sebastienpalcoux/WGT-fusion-categories/blob/207f4420d13afbf747f9012a11850d9722440415/papers/research-drafts/dimension-families/README.md), [class census](https://github.com/sebastienpalcoux/WGT-fusion-categories/blob/207f4420d13afbf747f9012a11850d9722440415/papers/rank-bounds/perfect77/companion/census.csv) and [verification instructions](https://github.com/sebastienpalcoux/WGT-fusion-categories/blob/207f4420d13afbf747f9012a11850d9722440415/papers/rank-bounds/perfect77/README.md).
 
-## Editorial changes
+## Open cases and verification
 
-- Adopted the title “Investigating the weakly group-theoretical problem for fusion categories”.
-- Removed the descriptive subtitle below the date, leaving the AI assistance note as the only note before the abstract.
-- Wrote a new abstract and introduction around the size of a possible counterexample and the categories already classified.
-- Organized the material into six sections: questions; dimensions and families; rank and classification; characters, twists and fusion rings; decomposition; endpoints and sources.
-- Used compact tables for exact dimension hypotheses, infinite families, the five perfect-category families, and the endpoint rank bounds.
-- Added a guide to the five principal proof sources and the shorter rank papers.
-- Made project citations direct GitHub hyperlinks throughout the paper and added links to the dimension guide, comparison code, arithmetic checks, rank companion, classification checks, proof map, census instructions and manuscript catalogue.
-- Preserved the three-author byline and simplified the note to: “Prepared with GPT-6 Astra; human verification pending.”
+Section 6 records the unfinished work at dimension 216,000² and rank 78 separately from the calculations used in the bounds. For the status of individual cases, see the [dimension record](research-drafts/dimension-216000/OPEN-CASES.md) and [rank record](rank-bounds/rank78/OPEN-CASES.md).
 
-## Mathematical updates and scope
-
-- Replaced the earlier simple modular rank bounds by **45 / 217 / 219**.
-- Included the classification through rank **44**, totaling **108 braided equivalence classes** in five families.
-- Included the **36 rank-37 categories of dimension 7200**. This later result corrects the older small-dimension classification used in the 252-page manuscript; it is not omitted or reconciled by retaining the obsolete assertion.
-- Preserved the stronger square-full-part dimension hypotheses, all strict inequalities, the unbraided bounds, and the odd-dimensional solvability statements.
-- Distinguished the universal odd-dimensional threshold from the larger threshold restricted to the three-prime family.
-- Included character conductors, twist and exponent divisibilities, the new codegree restrictions, fixed-cofactor finiteness, and fusion-ring reconstruction.
-- Included the arithmetic component graph, the signed-graph existence criterion, and the character-table criterion for coprime splitting.
-- Included the unconditional endpoint bounds **106 / 130 / 112 / 142**, and length **11** under the stated simple-center/source hypotheses.
-- Kept the stronger enumeration-dependent source conclusions explicitly conditional. Bounded checks are not described as complete global verification.
-- Retained the general non-WGT rank bounds separately from the simple modular bounds. Their hypotheses are different.
-
-## Sources and checks
-
-Source snapshot: [5b200e1ad74be2613e8036e7c9a50cec495d51f7](https://github.com/sebastienpalcoux/WGT-fusion-categories/tree/5b200e1ad74be2613e8036e7c9a50cec495d51f7).
-
-Statements, hypotheses, constants and theorem numbers were checked against the source TeX and matching PDFs. The overview was compiled and its pages visually inspected. This editorial verification does not constitute a new audit of all underlying proofs or a rerun of the full computational censuses.
-
-The source is self-contained apart from standard LaTeX packages. Compile by running pdfLaTeX twice or Tectonic once.
+The overview and the two companion drafts were prepared with AI. Human verification is pending. To rebuild the 11-page overview with TeX Live, run `pdflatex -no-shell-escape -halt-on-error Overview.tex` three times.
