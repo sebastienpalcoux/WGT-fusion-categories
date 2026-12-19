@@ -8,6 +8,7 @@ Use the **title and edition of the document actually consulted**. The repository
 
 | Document | Identity and relationship |
 | --- | --- |
+| [Character rings](research-drafts/character-rings/CharacterRings.pdf) | S. Palcoux, *Categorifications of the character rings of non-abelian finite simple groups*. This separate research draft links its computer-assisted proofs to the [fixed verification files](https://github.com/sebastienpalcoux/WGT-fusion-categories/tree/4b5d0dd00d666a2cc253533e9c31685ac922ba40/papers/research-drafts/character-rings/verification). |
 | [11-page overview](Overview.pdf) | *Investigating the weakly group-theoretical problem for fusion categories*, by Sebastian Burciu, Jingcheng Dong and Sébastien Palcoux. The [18 December 2026 revision](overview-revision-notes.md) includes the dimension families and the classification through rank 77. The [Hexagon record](https://hexagonmath.org/2611.00233) also preserves the [eight-page overview](https://hexagonmath.org/2611.00233v4) of 7 December. |
 | [Perfect categories through rank 77](rank-bounds/perfect77/Perfect.pdf) | *Perfect integral modular fusion categories through rank 77*, 18 December 2026. Theorem 1.1 extends Corollary 10.2 of the 98-page paper. Its 298 nontrivial classes include the 108 classes of the earlier result. |
 | [Infinite families](research-drafts/dimension-families/Families.pdf) | *Infinite families of dimensions for weak group-theoreticity*, 18 December 2026. The proof uses the dimension-216,000² draft. Corollary 2.2 of the families paper settles both earlier endpoints of the three-prime family. |
@@ -48,6 +49,7 @@ The [Hexagon version history](https://hexagonmath.org/2611.00233#history) distin
 
 | Reference | Purpose |
 | --- | --- |
+| [Character ring calculations, 4b5d0dd0](https://github.com/sebastienpalcoux/WGT-fusion-categories/tree/4b5d0dd00d666a2cc253533e9c31685ac922ba40/papers/research-drafts/character-rings/verification) | The 21 programs, driver, dependencies and reference output cited in the [character ring paper](research-drafts/character-rings/CharacterRings.pdf). |
 | [December verification snapshot](https://github.com/sebastienpalcoux/WGT-fusion-categories/tree/a4a10e3aa67b572c6fb5124ea3745ca80731f8db) | Code, inputs and recorded results for the rank-78 and dimension-216,000² drafts. The linked editions of both manuscripts cite this snapshot. The package guides explain which endpoint calculations were completed. |
 | [rank45-2026-11-29](https://github.com/sebastienpalcoux/WGT-fusion-categories/tree/7eebe1158950bdd7f6842fa60a1c89495e7ac299/papers/rank-bounds/rank45) | Exact focused rank-45 revision, published on 7 December 2026; commit `7eebe1158950bdd7f6842fa60a1c89495e7ac299` preserves the ZIP and all 42 extracted package files. |
 | [433d1c45795202991f1693e00d9770e4cccf05f6](https://github.com/sebastienpalcoux/WGT-fusion-categories/tree/433d1c45795202991f1693e00d9770e4cccf05f6) | The exact code commit cited throughout the 252-page manuscript and by the 17-page rank-32 paper. |

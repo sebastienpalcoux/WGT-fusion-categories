@@ -41,6 +41,14 @@ The algebraic hypotheses of the second paper also give results on based-simple f
 
 [TeX](rank-bounds/perfect77/Perfect.tex) · [Proof guide](rank-bounds/perfect77/Proof-guide.md) · [Class census](rank-bounds/perfect77/companion/census.csv) · [Simple dimensions](rank-bounds/perfect77/companion/types.csv) · [Verification](rank-bounds/perfect77/README.md)
 
+## Character rings
+
+**[Categorifications of the character rings of non-abelian finite simple groups](research-drafts/character-rings/CharacterRings.pdf)** · Sébastien Palcoux · 154 pages
+
+Theorem 1.1 gives uniqueness of complex categorification up to tensor equivalence for the based character rings of $A_n$ with $n\ge 5$, all 26 sporadic groups and several families of Lie type. Proposition 2.1 connects this question to weak group-theoreticity. Complete human verification is pending.
+
+[TeX](research-drafts/character-rings/CharacterRings.tex) · [Groups and proof sections](research-drafts/character-rings/README.md#finding-a-proof) · [Calculations by section](research-drafts/character-rings/verification/README.md#guide-to-the-calculations)
+
 <a id="research-drafts"></a>
 
 ## Broader research manuscripts
