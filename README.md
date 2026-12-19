@@ -58,7 +58,7 @@ A fusion category is perfect if its only invertible simple object is the unit. U
 
 ## Character rings of non-abelian finite simple groups
 
-**Does the character ring $\operatorname{ch}(G)$ with its basis of irreducible characters determine the tensor category of complex representations of $G$?** A new draft by Sébastien Palcoux gives an affirmative answer for $A_n$ with $n\ge 5$, all 26 sporadic groups and several families of Lie type. The Drinfeld center of a counterexample would be a non-pointed simple integral modular category.
+**Up to tensor equivalence, is Rep(G) the only complex fusion category with based Grothendieck ring ch(G)?** A new draft by Sébastien Palcoux gives an affirmative answer for $A_n$ with $n\ge 5$, all 26 sporadic groups and several families of Lie type. The Drinfeld center of a counterexample would be a non-pointed simple integral modular category.
 
 **[Read the 154-page draft](papers/research-drafts/character-rings/CharacterRings.pdf)** · [LaTeX](papers/research-drafts/character-rings/CharacterRings.tex) · [Find a group](papers/research-drafts/character-rings/README.md#finding-a-proof) · [21 verification programs](papers/research-drafts/character-rings/verification/README.md) · Human verification pending.
 

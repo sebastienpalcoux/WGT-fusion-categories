@@ -4,9 +4,9 @@
 
 [Read the paper](CharacterRings.pdf) · [LaTeX source](CharacterRings.tex) · [Verification guide](verification/README.md) · [Recorded output](verification/checks/expected.txt) · [All manuscripts](../../README.md)
 
-For a non-abelian finite simple group $G$, does the character ring $\operatorname{ch}(G)$ with its basis of irreducible characters determine the category of complex representations up to tensor equivalence?
+Let $G$ be a non-abelian finite simple group and $\mathcal C$ a complex fusion category. If $K_0(\mathcal C)$ is isomorphic as a based ring to the character ring ch(G), must $\mathcal C$ be tensor equivalent to Rep(G)?
 
-Theorem 1.1 answers this question for the groups below. A complex fusion category $\mathcal C$ with a based-ring isomorphism $K_0(\mathcal C)\cong\operatorname{ch}(G)$ is tensor equivalent to $\operatorname{Rep}_{\mathbb C}(G)$. The theorem assumes neither a braiding nor a fiber functor. Conjecture 1.2 asks for the same conclusion for every non-abelian finite simple group.
+Theorem 1.1 gives an affirmative answer for the groups below. It assumes neither a braiding nor a fiber functor on $\mathcal C$. Conjecture 1.2 asks for the same conclusion for every non-abelian finite simple group.
 
 ## How this relates to weak group-theoreticity
 
