@@ -1,0 +1,180 @@
+START verify_alternating.py
+SO(3) rational roots in d [-1, 0, 1, 2]
+ABA rational roots in d [0]
+G2 rational roots in d [-1, 0, 2, 3]
+Q23 rational roots in d [-1, 0, 2, 3]
+Q45 rational roots in d [-1, 0, 3]
+Q812 rational roots in d [-1, 0, 1, 3]
+Cyclic Gram inverse and quadratic equations verified.
+Trace identity verified.
+PASS verify_alternating.py
+START verify_baby.py
+positive checked
+negative checked
+infinity checked
+degree 72 obstruction checked
+Baby Monster checks passed
+PASS verify_baby.py
+START verify_co1.py
+Verified the rotation calculation in rank 1
+Verified the rotation calculation in rank 2
+Verified the rotation calculation in rank 3
+Co1: moments, rotation and slide equations checked
+PASS verify_co1.py
+START verify_co2.py
+Co2: character identities, multiplicities, frequencies and scalars verified.
+PASS verify_co2.py
+START verify_co3.py
+-7776 passed 0 cuts and a final contradiction
+-10350 empty lattice projection
+-11340 passed 0 cuts and a final contradiction
+-14904 passed 1 cuts and a final contradiction
+27945 passed 2 cuts and a final contradiction
+40250 passed 1 cuts and a final contradiction
+558900 passed 4 cuts and a final contradiction
+Individual choices 149 125
+Degree calculations Counter({'degree': 466, '23': 406, 'blocks': 57, '7': 47, 'div': 45, 'projection': 29})
+Exclusions by character inequalities Counter({40250: 7, -14904: 5, 27945: 5, -10350: 4, -11340: 4, 558900: 2, -7776: 1})
+Remaining [(-368000, (-670680, 26082, 91125, 185472), (0, 0, 0, -1, 0))]
+PASS verify_co3.py
+START verify_crossings.py
+HN character and scalar checks passed
+Th character and scalar checks passed
+J4 tensor square and cube verified
+PASS verify_crossings.py
+START verify_fi22.py
+Eleven 272 219 [(582400, (-2555904, -13650, 1360800, 1791153)), (582400, (-460800, -398034, -349920, 1791153)), (1548288, (-189540, -179200, -42525, 1959552))]
+Thirteen Counter({'degree': 169, 'block': 11, 'at seven': 3}) [(-19464192, -19464192), (-1013760, -1013760), (-15206400,)]
+Seven (-19464192, -19464192) 0 []
+Seven (-1013760, -1013760) 2 []
+Seven (-15206400,) 11 [(2555904, -15206400, 715, 133120, 386100, 12130560), (2555904, -15206400, 5720, 1737450, 3088800, 7818525)]
+PASS verify_fi22.py
+START verify_fi23.py
+Fi23: class constraint, rotation, five-point equations and signs checked
+PASS verify_fi23.py
+START verify_fi24_one.py
+Affine multiplicities in characteristic zero 360
+Degenerate rotations excluded
+Rank one excluded
+Boundary jet bounds checked
+Disjoint simple cuts at infinity checked
+Closed fiber boundary length 360
+Closed fiber affine length 360
+Exceptional cases and rank-three calculation checked.
+PASS verify_fi24_one.py
+START verify_fi24_two.py
+Checked input character products, rational matrix and five-point slide
+Residue checks with maximal first diagonal passed
+Residue checks with smaller first diagonal passed
+Last plane checks passed
+Reduced basis consists of 15 translated coordinates
+Rank two and slide checks complete.
+PASS verify_fi24_two.py
+START verify_held.py
+Signed divisor counts 46 42 49
+Pair sums 987 and maximum remaining degree 230400
+Degree 4725 successive counts [53, 0]
+Degree 15435 successive counts [13820, 730, 118, 19, 0]
+Degree 11025 successive counts [621, 54, 5, 0]
+PASS verify_held.py
+START verify_local_tests.py
+PSU4(3), G2(3), PSL4(3) and PSL5(2) arithmetic passed.
+Sp6(2) tensor square passed.
+Sp6(2) signed sums and residue calculations passed.
+All Sp6(2) character inequalities and equality cases passed.
+PASS verify_local_tests.py
+START verify_ly.py
+31 129
+37 90
+67 66
+11 8
+7 2
+(0, -43110144, (-115660224, -4997664, 120064, 120064, 77307615))
+(0, -43110144, (-117920000, -4997664, 120064, 2379840, 77307615))
+Lyons checks passed
+PASS verify_ly.py
+START verify_m24_mcl.py
+M24 identities on all 26 classes passed.
+McL: eight signed triples, all excluded by principal block sums.
+PASS verify_m24_mcl.py
+START verify_monster_one.py
+Verified the five-point system and slide.
+Norm calculation 1 1
+Norm calculation 1 -1
+Norm calculation -1 1
+Norm calculation -1 -1
+Checked the exceptional factor of degree 1
+Checked the exceptional factor of degree 13
+Monster: rank-one calculation complete.
+PASS verify_monster_one.py
+START verify_monster_two.py
+Verified rank three and degenerate rank two over Q.
+Verified the affine dimensions and boundary calculations.
+Verified the rank obstruction for a
+Verified the rank obstruction for e
+Verified residue dimensions for m
+Verified residue dimensions for n
+Verified residue dimensions for z
+Local dimensions 0000 [24, 64, 108]
+Local dimensions 0001 [8, 20, 28]
+Local dimensions 0010 [14, 20, 40]
+Local dimensions 0011 [8, 16, 24]
+Local dimensions 0100 [8, 20, 28]
+Local dimensions 0101 [8, 16, 24]
+Local dimensions 0110 [8, 16, 24]
+Local dimensions 0111 [14, 28, 40]
+Monster: rank-two calculation complete.
+PASS verify_monster_two.py
+START verify_rudvalis.py
+-232000 passed 1 cuts and a final contradiction
+-108576 passed 1 cuts and a final contradiction
+-84825 passed 1 cuts and a final contradiction
+-43875 empty lattice projection
+-29000 empty lattice projection
+-20880 passed 0 cuts and a final contradiction
+-18850 empty lattice projection
+-8700 empty lattice projection
+-5655 empty lattice projection
+-4640 empty lattice projection
+-3625 empty lattice projection
+-3016 empty lattice projection
+-2610 empty lattice projection
+27000 empty lattice projection
+47125 empty lattice projection
+60320 passed 0 cuts and a final contradiction
+97875 passed 2 cuts and a final contradiction
+179712 passed 7 cuts and a final contradiction
+At 29, terms and distinct pair sums 60 1705
+At 7, single, double and odd single terms 151 155 8
+Coefficient counts Counter({'six': 2557, 'character': 67, '29': 60})
+PASS verify_rudvalis.py
+START verify_sporadic.py
+M11, M12 and M22 arithmetic passed.
+J1 arithmetic passed.
+J2 tensor square passed.
+J2 degree arithmetic passed.
+PASS verify_sporadic.py
+START verify_supplements.py
+M23 arithmetic passed.
+Tits arithmetic passed.
+HS divisor, projection and matrix arithmetic passed.
+J3 intersection and signed sums passed.
+PASS verify_supplements.py
+START verify_suz_on.py
+-175616 empty lattice projection
+-1069376 passed 0 cuts and a final contradiction
+174592 empty lattice projection
+-291060 empty lattice projection
+-22528 empty lattice projection
+-102400 empty lattice projection
+-9450 empty lattice projection
+601425 passed 1 cuts and a final contradiction
+ON Counter({'degree': 35, 'overlaps': 28, 'mixed': 23, 'block': 20, -175616: 17, -1069376: 4, 174592: 1, -291060: 1})
+Suz Counter({'degree': 296, 'overlaps': 159, 'block': 24, 'mixed': 15, -102400: 8, -22528: 4, 601425: 1, -9450: 1})
+Suz at 7 1 109 112 Counter({'degree': 73, 'overlap': 39, 'remaining': 4})
+Suz at 7 -6 141 145 Counter()
+PASS verify_suz_on.py
+START verify_weil.py
+The two signed rotation identities hold.
+All three unitary moment polynomials agree.
+PASS verify_weil.py
