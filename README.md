@@ -16,12 +16,6 @@
 
 The overview and both drafts await human verification.
 
-## Character rings of non-abelian finite simple groups
-
-**Does the character ring $\operatorname{ch}(G)$ with its basis of irreducible characters determine the tensor category of complex representations of $G$?** A new draft by Sébastien Palcoux gives an affirmative answer for $A_n$ with $n\ge 5$, all 26 sporadic groups and several families of Lie type. The Drinfeld center of a counterexample would be a non-pointed simple integral modular category.
-
-**[Read the 154-page draft](papers/research-drafts/character-rings/CharacterRings.pdf)** · [LaTeX](papers/research-drafts/character-rings/CharacterRings.tex) · [Find a group](papers/research-drafts/character-rings/README.md#finding-a-proof) · [21 verification programs](papers/research-drafts/character-rings/verification/README.md) · Human verification pending.
-
 ## Dimension bounds
 
 Every weakly integral fusion category of Frobenius–Perron dimension **below 216,000** is WGT.
@@ -61,6 +55,12 @@ A fusion category is perfect if its only invertible simple object is the unit. U
 | Classes | 18 | 12 | 36 | 42 | 24 | 30 | 23 | 113 |
 
 [Proof guide](papers/rank-bounds/perfect77/Proof-guide.md) · [Class census](papers/rank-bounds/perfect77/companion/census.csv) · [Simple dimensions](papers/rank-bounds/perfect77/companion/types.csv) · [Verification](papers/rank-bounds/perfect77/README.md)
+
+## Character rings of non-abelian finite simple groups
+
+**Does the character ring $\operatorname{ch}(G)$ with its basis of irreducible characters determine the tensor category of complex representations of $G$?** A new draft by Sébastien Palcoux gives an affirmative answer for $A_n$ with $n\ge 5$, all 26 sporadic groups and several families of Lie type. The Drinfeld center of a counterexample would be a non-pointed simple integral modular category.
+
+**[Read the 154-page draft](papers/research-drafts/character-rings/CharacterRings.pdf)** · [LaTeX](papers/research-drafts/character-rings/CharacterRings.tex) · [Find a group](papers/research-drafts/character-rings/README.md#finding-a-proof) · [21 verification programs](papers/research-drafts/character-rings/verification/README.md) · Human verification pending.
 
 <a id="short-self-contained-proofs"></a>
 <a id="focused-rank-45-revision"></a>
